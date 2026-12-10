@@ -84,14 +84,23 @@ a {
   text-decoration: none;
 }
 
-main a {
-  color: var(--muted);
+/* Links vs plain text: every link carries a thin underline that brightens on hover,
+   plain text never does. Same colour as text so the columns stay calm. */
+main a,
+.footer a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  transition: text-decoration-color 0.15s ease;
 }
 
 main a:hover,
-main a:focus-visible {
-  color: var(--fg);
-  text-decoration: underline;
+main a:focus-visible,
+.footer a:hover,
+.footer a:focus-visible {
+  text-decoration-color: var(--fg);
 }
 
 img,
@@ -171,10 +180,6 @@ svg {
 
 .row {
   margin-bottom: 10px;
-}
-
-.row .ev a {
-  color: var(--fg);
 }
 
 @media (min-width: 1024px) {
