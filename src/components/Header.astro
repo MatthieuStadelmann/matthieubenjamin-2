@@ -78,7 +78,8 @@ const nav = [
     position: fixed;
     z-index: 30;
     top: 0;
-    right: 8px;
+    /* The bars end exactly on the gutter line, whatever the gutter is. */
+    right: calc(var(--gutter) - 7.5px);
     width: 44px;
     height: var(--header-h);
     margin: 0;

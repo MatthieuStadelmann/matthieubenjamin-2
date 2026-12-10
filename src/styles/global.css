@@ -212,6 +212,12 @@ svg {
   min-height: calc(100svh - 70px);
 }
 
+@media (max-width: 700px) {
+  :root {
+    --gutter: 10px;
+  }
+}
+
 /* Phones: hairlines run edge to edge (like Bandcamp), text keeps its gutter. */
 @media (max-width: 700px) {
   .full-rule {
