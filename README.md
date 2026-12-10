@@ -43,7 +43,7 @@ src/
   pages/        index.astro
   styles/       global.css (tokens, 12-col grid, lists)
 public/
-  fonts/        Suisse Int'l Regular, ABC Areal (variable, incl. Mono)
+  fonts/        Suisse Int'l Regular, ABC Areal Mono (subset)
   images/       Temporal Variation logo (SVG), OG image
 ```
 
@@ -51,7 +51,7 @@ Design principles carried over from the original WordPress theme: black backgrou
 
 ## Fonts & licences
 
-The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal (Dinamo). Because this repo is public, the font files are **git-ignored**: copy `SuisseIntl-Regular-WebM.woff2` and `ABCArealSuperfamilyVariable.woff2` into `public/fonts/` locally. For deployment, either make the repo private and commit them, or upload them to your host separately. Check that your licences cover web use on this domain.
+The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal Mono (Dinamo) — the latter trimmed to capitals + space for the opening screen. If you add text in that font, regenerate the subset with fontTools (`instancer` → MONO=100, wght=400, then `pyftsubset`). Because this repo is public, the font files are **git-ignored**: copy `SuisseIntl-Regular-WebM.woff2` and `ABCArealMono-Regular-subset.woff2` into `public/fonts/` locally. For deployment, either make the repo private and commit them, or upload them to your host separately. Check that your licences cover web use on this domain.
 
 ## Deploying
 

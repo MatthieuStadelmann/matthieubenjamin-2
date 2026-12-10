@@ -9,12 +9,14 @@
   src: url('/fonts/SuisseIntl-Regular-WebM.woff2') format('woff2');
 }
 
+/* ABC Areal Mono Regular, capitals + space only (~2.5 KB) — just what the opening screen needs.
+   `block` is safe at this size: the text waits a few ms for the font instead of flashing a fallback. */
 @font-face {
-  font-family: 'ABC Areal';
+  font-family: 'ABC Areal Mono';
   font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/ABCArealSuperfamilyVariable.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/ABCArealMono-Regular-subset.woff2') format('woff2');
 }
 
 /* ------------------------------------------------------------------
@@ -32,7 +34,7 @@
   --gutter: 15px;
   --header-h: 50px;
   --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'ABC Areal', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: 'ABC Areal Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --lg: 1024px;
 }
 
@@ -200,7 +202,6 @@ svg {
   *,
   *::before,
   *::after {
-    animation: none !important;
     transition: none !important;
   }
 }

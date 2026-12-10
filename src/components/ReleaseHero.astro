@@ -11,11 +11,11 @@ import { nextRelease } from '../data/site';
 
   <a class="hero" href={nextRelease.url} target="_blank" rel="noopener" aria-label={`Pre-order ${nextRelease.title} on Bandcamp`}>
     <div class="art" aria-hidden="true">
-      <div class="mono name-a reveal">MAT{'\n'}THI{'\n'}EU</div>
-      <div class="mono name-b reveal">BEN{'\n'}JAM{'\n'}IN</div>
-      <div class="mono title reveal"> BETWEEN{'\n'}    THE DEVIL{'\n'}AND THE DEEP</div>
+      <div class="mono name-a">MAT{'\n'}THI{'\n'}EU</div>
+      <div class="mono name-b">BEN{'\n'}JAM{'\n'}IN</div>
+      <div class="mono title"> BETWEEN{'\n'}    THE DEVIL{'\n'}AND THE DEEP</div>
     </div>
-    <img class="logo reveal" src="/images/temporal-variation-vertical.svg" alt="" width="237" height="1010" />
+    <img class="logo" src="/images/temporal-variation-vertical.svg" alt="" width="237" height="1010" />
   </a>
 
   <div class="g caption">
@@ -57,31 +57,21 @@ import { nextRelease } from '../data/site';
     white-space: pre;
     line-height: 0.95;
     font-family: var(--font-mono);
-    font-variation-settings: 'MONO' 100;
     font-weight: 400;
     font-size: min(10.5vh, 7vw, 110px);
   }
 
   .name-a { left: 0; top: 0; color: var(--red); }
-  .name-b { left: 50%; top: 24%; color: var(--red); animation-delay: 0.15s; }
-  .title { left: 0; bottom: 0; color: var(--green); animation-delay: 0.3s; }
+  .name-b { left: 50%; top: 24%; color: var(--red); }
+  .title { left: 0; bottom: 0; color: var(--green); }
 
   .logo {
     flex-shrink: 0;
     height: 100%;
     width: auto;
     max-width: none;
-    animation-delay: 0.45s;
   }
 
-  .reveal {
-    animation: reveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  @keyframes reveal {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
 
   .caption {
     padding-top: 6px;
