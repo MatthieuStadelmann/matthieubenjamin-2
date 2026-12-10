@@ -28,8 +28,8 @@ export const nextRelease = {
 
 export const featuredSet = {
   title: 'Matthieu Benjamin | HÖR',
-  subtitle: 'Live from HÖR Berlin',
-  youtubeId: 'cVFzblT5VPE',
+  subtitle: 'Live from HÖR Berlin, 10.12.2024',
+  youtubeId: 'IzO_8uo7WBo',
 };
 
 export const bio: string[] = [
