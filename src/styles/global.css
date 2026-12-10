@@ -51,7 +51,8 @@ html {
   color: var(--fg);
   background: var(--bg);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 10px);
+  /* The header scrolls away, so a section lands flush with the top of the screen. */
+  scroll-padding-top: 0;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -84,23 +85,21 @@ a {
   text-decoration: none;
 }
 
-/* Links vs plain text: every link carries a thin underline that brightens on hover,
-   plain text never does. Same colour as text so the columns stay calm. */
+/* Links: grey like the original site, white + underline on hover. Plain text stays white. */
 main a,
 .footer a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  color: var(--muted);
+  text-decoration: none;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
-  transition: text-decoration-color 0.15s ease;
+  text-decoration-thickness: 1px;
 }
 
 main a:hover,
 main a:focus-visible,
 .footer a:hover,
 .footer a:focus-visible {
-  text-decoration-color: var(--fg);
+  color: var(--fg);
+  text-decoration: underline;
 }
 
 img,
@@ -204,4 +203,9 @@ svg {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Let the last section reach the top of the screen when picked in the menu. */
+.section:last-of-type {
+  min-height: calc(100svh - 70px);
 }
