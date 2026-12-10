@@ -5,8 +5,8 @@ export const releases: Release[] = [
   // Albums & EPs
   { kind: 'ep', year: '2027', title: 'Between the Devil and the Deep', label: 'Temporal Variation', catalog: 'TVDGTL002', url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' },
   { kind: 'ep', year: '2025', title: 'Sex Drive', label: 'Temporal Variation', catalog: 'TV003', url: 'https://temporalvariation.bandcamp.com/album/sex-drive' },
-  { kind: 'ep', year: '2024', title: 'Olympian 55 (split EP)', label: 'Olympian', catalog: 'OLY055', url: 'https://modularz.bandcamp.com/album/olympian-55' },
-  { kind: 'ep', year: '2024', title: 'Olympian 47, w/ Obscur', label: 'Olympian', catalog: 'OLY047', url: 'https://modularz.bandcamp.com/album/olympian-47-2' },
+  { kind: 'ep', year: '2024', title: 'Olympian 55', label: 'Olympian', catalog: 'OLY055', url: 'https://modularz.bandcamp.com/album/olympian-55' },
+  { kind: 'ep', year: '2024', title: 'Olympian 47 (split EP w/ Obscur)', label: 'Olympian', catalog: 'OLY047', url: 'https://modularz.bandcamp.com/album/olympian-47-2' },
   { kind: 'ep', year: '2023', title: 'Depraved EP', label: 'Adroit Recordings', catalog: 'ADT020', url: 'https://adroitrecordings.bandcamp.com/album/matthieu-benjamin-depraved' },
   { kind: 'ep', year: '2023', title: 'The Devil Takes You Home', label: 'Illegal Alien Records', catalog: 'IAR335', url: 'https://illegalalienrecords.bandcamp.com/album/the-devil-takes-you-home' },
   { kind: 'ep', year: '2023', title: 'Fear of Change (album)', label: 'Eclectic Digital Codec', catalog: 'Codec 052', url: 'https://eclecticlimited.bandcamp.com/album/fear-of-change-eclectic-digital-codec-052' },
