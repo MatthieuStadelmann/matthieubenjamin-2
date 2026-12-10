@@ -1,0 +1,146 @@
+---
+import { site } from '../data/site';
+
+const nav = [
+  { label: 'About', href: '#about' },
+  { label: 'Support', href: '#support' },
+  { label: 'Dates', href: '#dates' },
+  { label: 'Discography', href: '#discography' },
+  { label: 'Mixes', href: '#mixes' },
+];
+---
+
+<header class="header">
+  <div class="bar">
+    <a class="brand" href="#top">{site.name}</a>
+    <nav class="nav" aria-label="Primary">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="burger-bar top"></span>
+      <span class="burger-bar mid"></span>
+      <span class="burger-bar bot"></span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
+    <ul>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    height: var(--header-h);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    height: var(--header-h);
+    margin: 0 var(--gutter);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brand {
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: none;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .nav a {
+    padding: 0 10px;
+  }
+
+  .nav a:last-child {
+    padding-right: 0;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* Burger, as in the original theme: three 1.6px bars turning into an X */
+  .burger {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    right: 8px;
+    width: 44px;
+    height: var(--header-h);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .burger-bar {
+    position: absolute;
+    left: 7.5px;
+    right: 7.5px;
+    top: 50%;
+    height: 1.6px;
+    margin-top: -1px;
+    border-radius: 2px;
+    background: var(--fg);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .burger-bar.top { transform: translateY(-8px); }
+  .burger-bar.bot { transform: translateY(8px); }
+
+  :global(.nav-open) .burger-bar.top { transform: rotate(45deg); }
+  :global(.nav-open) .burger-bar.mid { opacity: 0; }
+  :global(.nav-open) .burger-bar.bot { transform: rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    padding: calc(var(--header-h) + 8px) 24px 24px;
+    background: var(--bg);
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .mobile-menu li {
+    padding: 2.5px 0;
+  }
+
+  @media (min-width: 1024px) {
+    .nav {
+      display: flex;
+    }
+
+    .burger,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('mobile-menu');
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      document.body.classList.toggle('nav-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden));
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) setOpen(false);
+    });
+  }
+</script>

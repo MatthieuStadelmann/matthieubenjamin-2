@@ -1,0 +1,35 @@
+---
+import { site, socials } from '../data/site';
+---
+
+<footer class="g footer">
+  <div class="c6"><a href={`mailto:${site.email}`}>{site.email}</a></div>
+  <div class="c6 r links">
+    {socials.map((s, i) => (
+      <>
+        <a href={s.url} target="_blank" rel="noopener">{s.label}</a>{i < socials.length - 1 && ', '}
+      </>
+    ))}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin: 0 var(--gutter);
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+    row-gap: 4px;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 1024px) {
+    .footer {
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 0;
+    }
+  }
+</style>

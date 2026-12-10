@@ -1,0 +1,26 @@
+---
+import Row from './Row.astro';
+import { mixes } from '../data/mixes';
+import type { MixKind } from '../data/types';
+
+const groups: { kind: MixKind; label: string }[] = [
+  { kind: 'club', label: 'Club recordings' },
+  { kind: 'podcast', label: 'Podcasts' },
+];
+---
+
+<section id="mixes" class="section">
+  <h2 class="section-title">Mixes</h2>
+
+  {groups.map(({ kind, label }) => {
+    const items = mixes.filter((m) => m.kind === kind);
+    return items.length > 0 && (
+      <>
+        <span class="list-label">{label}</span>
+        <ul class="list">
+          {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} />)}
+        </ul>
+      </>
+    );
+  })}
+</section>

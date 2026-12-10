@@ -1,0 +1,45 @@
+import type { Url } from './types';
+
+export const site = {
+  name: 'Matthieu Benjamin',
+  title: 'Matthieu Benjamin — Techno DJ & Producer',
+  description:
+    'Swiss techno DJ and producer based in Berlin. Founder of Temporal Variation. Dark, atmospheric and psychedelic techno.',
+  email: 'info@matthieubenjamin.com',
+  ogImage: '/images/og-between-the-devil.jpg',
+};
+
+/** Footer links, in display order. */
+export const socials: { label: string; url: Url }[] = [
+  { label: 'Soundcloud', url: 'https://soundcloud.com/matthieubenjamin' },
+  { label: 'Bandcamp', url: 'https://matthieubenjamin.bandcamp.com' },
+  { label: 'Instagram', url: 'https://www.instagram.com/matthieubenjamin_' },
+  { label: 'Resident Advisor', url: 'https://ra.co/dj/matthieubenjamin' },
+];
+
+/** Opening screen: the next release. Remove or swap after release. */
+export const nextRelease = {
+  title: 'Between the Devil and the Deep',
+  label: 'Temporal Variation',
+  catalog: 'TVDGTL002',
+  date: '15.01.2027',
+  url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' as Url,
+};
+
+export const featuredSet = {
+  title: 'Matthieu Benjamin | HÖR',
+  subtitle: 'Live from HÖR Berlin',
+  youtubeId: 'cVFzblT5VPE',
+};
+
+export const bio: string[] = [
+  'Matthieu Benjamin is a Swiss techno DJ and producer based in Berlin. Driven by a search for rare and unconventional sounds, he plays and produces dark, atmospheric and psychedelic techno. His path took a decisive turn in 2019, when he started playing Swiss clubs and founded Temporal Variation.',
+  'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin, and is a resident of the Zurich label Adroit. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
+  'As a producer, he has released on Olympian, Newrhythmic, Illegal Alien, Anaøh, Immaterial.Archives, Eclectic Limited and Adroit, with close to 50 tracks out in a single year. His music has been played at Awakenings, Berghain, Fabric and Bassiani, and supported by Richie Hawtin, DVS1, Rødhåd, Adriana Lopez, Kr!z and Laurent Garnier.',
+  'Temporal Variation began as an event series and grew into a label run as a space for collaboration. Its next release is his own EP, Between the Devil and the Deep, out on 15 January 2027.',
+];
+
+export const supportedBy = [
+  'Richie Hawtin', 'DJ Nobu', 'Rødhåd', 'Rene Wise', 'Ben Sims', 'Freddy K', 'DVS1', 'Psyk',
+  'Wata Igarashi', 'Setaoc Mass', 'Marcel Fengler', 'Mary Yuzovskaya', 'Adriana Lopez', 'Laurent Garnier',
+];

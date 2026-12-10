@@ -1,0 +1,22 @@
+---
+import Row from './Row.astro';
+import { upcoming, past } from '../data/gigs';
+---
+
+<section id="dates" class="section">
+  <h2 class="section-title">Dates</h2>
+
+  {upcoming.length > 0 && (
+    <>
+      <span class="list-label">Next</span>
+      <ul class="list">
+        {upcoming.map((g) => <Row first={g.date} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
+      </ul>
+    </>
+  )}
+
+  <span class="list-label">Past (selected)</span>
+  <ul class="list">
+    {past.map((g) => <Row first={g.date} title={g.event} third={g.venue} fourth={g.city} />)}
+  </ul>
+</section>

@@ -1,0 +1,24 @@
+---
+/**
+ * One line of a list (dates, releases, support, mixes).
+ * Every list shares the same 2 / 5 / 3 / 2 column split so columns line up across sections.
+ */
+interface Props {
+  first: string;
+  title: string;
+  href?: string;
+  third: string;
+  fourth?: string;
+}
+
+const { first, title, href, third, fourth = '' } = Astro.props;
+---
+
+<li class="g row">
+  <div class="c2">{first}</div>
+  <div class="c5 ev">
+    {href ? <a href={href} target="_blank" rel="noopener">{title}</a> : title}
+  </div>
+  <div class="c3">{third}</div>
+  <div class="c2">{fourth}</div>
+</li>

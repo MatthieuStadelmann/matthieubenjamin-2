@@ -1,0 +1,23 @@
+---
+import Row from './Row.astro';
+import { support } from '../data/support';
+import { supportedBy } from '../data/site';
+---
+
+<section id="support" class="section">
+  <h2 class="section-title">Support</h2>
+
+  <span class="list-label">Supported by</span>
+  <p class="ev supported">{supportedBy.join(', ')}</p>
+
+  <span class="list-label">Heard in</span>
+  <ul class="list">
+    {support.map((s) => <Row first={s.year} title={s.dj} href={s.url} third={s.show} fourth={s.track} />)}
+  </ul>
+</section>
+
+<style>
+  .supported {
+    margin: 5px 0 40px;
+  }
+</style>

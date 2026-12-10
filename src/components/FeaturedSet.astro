@@ -1,0 +1,102 @@
+---
+/**
+ * HÖR set. Shows YouTube's thumbnail and only loads the YouTube player on click
+ * (fast page, no YouTube cookies until the visitor asks for it).
+ * V2: drop a short muted loop at /public/video/hor-loop.mp4 and set `loop` below.
+ */
+import { featuredSet } from '../data/site';
+
+const { youtubeId, title, subtitle } = featuredSet;
+const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
+const poster = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
+---
+
+<section id="set" class="section">
+  <h2 class="section-title">HÖR set</h2>
+
+  <div class="player" data-youtube-id={youtubeId}>
+    {loop
+      ? <video class="media" src={loop} poster={poster} autoplay muted loop playsinline aria-hidden="true"></video>
+      : <img class="media" src={poster} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
+    <button class="play" type="button" aria-label={`Play ${title} on YouTube`}>
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2 L26 16 L3 30 Z" fill="#fff" /></svg>
+    </button>
+  </div>
+
+  <div class="g caption">
+    <div class="c7 caption-title">{title} — {subtitle}</div>
+    <div class="c5 r"><a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
+  </div>
+</section>
+
+<style>
+  .player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .media,
+  .player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 96px;
+    height: 96px;
+    margin: -48px 0 0 -48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--fg);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .play:hover {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .caption {
+    padding-top: 10px;
+  }
+
+  .caption-title {
+    color: var(--fg);
+  }
+
+  @media (max-width: 700px) {
+    .play {
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.player[data-youtube-id]').forEach((player) => {
+    const button = player.querySelector('button');
+    button?.addEventListener('click', () => {
+      const id = player.dataset.youtubeId;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = 'Matthieu Benjamin at HÖR Berlin';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+    });
+  });
+</script>

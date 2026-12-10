@@ -1,0 +1,30 @@
+import type { Gig } from './types';
+
+/** Upcoming gigs. Leave empty to hide the "Next" list. */
+export const upcoming: Gig[] = [];
+
+/** Selected past gigs, newest first. */
+export const past: Gig[] = [
+  { date: '19.09.2026', event: 'SENSO NACHT, b2b James Cherry', venue: 'Sensorium', city: 'Berlin (DE)' },
+  { date: '31.10.2025', event: 'BFF Vol.3, f2f Gioski', venue: 'Zoo', city: 'Geneva (CH)' },
+  { date: '02.08.2024', event: 'ANIMAL FARM', venue: 'Giri', city: 'Berlin (DE)' },
+  { date: '01.06.2024', event: "Bear'lin Station 026, w/ Philippa Pacho", venue: 'Heat Club', city: 'Sion (CH)' },
+  { date: '03.05.2024', event: 'Techno, w/ Helena Hauff', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '20.04.2024', event: 'Electron Festival, closing set w/ John Collins', venue: 'Sonic Meteor', city: 'Geneva (CH)' },
+  { date: '23.02.2024', event: 'Mad Katz x Adroit, w/ Oscar Mulero', venue: 'Hive Club', city: 'Zurich (CH)' },
+  { date: '10.11.2023', event: 'Techno Legends, w/ Shed', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)' },
+  { date: '20.10.2023', event: 'RESET, w/ Adriana Lopez', venue: 'La Gravière', city: 'Geneva (CH)' },
+  { date: '02.06.2023', event: 'Chocolate Festival, w/ Len Faki', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '31.03.2023', event: 'Modul, w/ Freddy K', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)' },
+  { date: '17.02.2023', event: 'w/ Paranoid London (live)', venue: 'La Gravière', city: 'Geneva (CH)' },
+  { date: '14.01.2023', event: 'Adroit x Zinkbad, w/ Henning Baer, MARRØN', venue: 'Zinkbad Eventhalle', city: 'Zurich (CH)' },
+  { date: '11.11.2022', event: 'Techno, opening for Marcel Dettmann', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '26.08.2022', event: 'Techno, w/ Dax J', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '14.05.2022', event: 'INDUS, w/ Tim Tama', venue: 'Zoo', city: 'Geneva (CH)' },
+  { date: '28.01.2022', event: 'Adroit, w/ Nastia', venue: 'Nordstern', city: 'Basel (CH)' },
+  { date: '21.01.2022', event: 'Techno!, w/ Kobosil', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '14.01.2022', event: 'Temporal Variation x Emphasis', venue: 'Folklor', city: 'Lausanne (CH)' },
+  { date: '18.11.2021', event: 'Temporal Variation, w/ Ieva', venue: 'Folklor', city: 'Lausanne (CH)' },
+  { date: '05.11.2021', event: 'Opening for Jeff Mills', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '29.08.2021', event: 'Adroit Welcome Back Marathon, closing set', venue: 'Amboss Rampe', city: 'Zurich (CH)' },
+];

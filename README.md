@@ -1,0 +1,64 @@
+# matthieubenjamin.com
+
+Artist website of **Matthieu Benjamin** — techno DJ & producer, founder of Temporal Variation.
+
+One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu and the click-to-load YouTube player.
+
+## Getting started
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static site in ./dist
+npm run preview   # serve ./dist locally
+```
+
+Requires Node 20+.
+
+## Editing content
+
+All content lives in typed data files — no need to touch the components:
+
+| File | What |
+|---|---|
+| `src/data/site.ts` | Name, email, socials, bio, "Supported by" line, next release (opening screen), featured HÖR set |
+| `src/data/gigs.ts` | `upcoming` (shown as "Next" when not empty) and `past` (selected) dates |
+| `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to Bandcamp/SoundCloud |
+| `src/data/support.ts` | Mixes by other DJs featuring your tracks |
+| `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'` |
+
+Lists render in the order of the arrays.
+
+### After the EP is out
+
+`src/components/ReleaseHero.astro` is the opening screen built from the *Between the Devil and the Deep* cover. Once the release has had its moment, remove `<ReleaseHero />` from `src/pages/index.astro` so the HÖR set leads the page again, or update `nextRelease` in `site.ts` for the next record.
+
+## Structure
+
+```
+src/
+  components/   Header, ReleaseHero, FeaturedSet, About, SupportSection, Dates, Discography, Mixes, Footer, Row
+  data/         content (see above) + types.ts
+  layouts/      Base.astro (meta, OG, fonts)
+  pages/        index.astro
+  styles/       global.css (tokens, 12-col grid, lists)
+public/
+  fonts/        Suisse Int'l Regular, ABC Areal (variable, incl. Mono)
+  images/       Temporal Variation logo (SVG), OG image
+```
+
+Design principles carried over from the original WordPress theme: black background, white 1px rules, one weight of Suisse Int'l at 18px, 15px gutters, a 12-column grid that stacks below 1024px, and every list on the same 2 / 5 / 3 / 2 column split.
+
+## Fonts & licences
+
+The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal (Dinamo). Because this repo is public, the font files are **git-ignored**: copy `SuisseIntl-Regular-WebM.woff2` and `ABCArealSuperfamilyVariable.woff2` into `public/fonts/` locally. For deployment, either make the repo private and commit them, or upload them to your host separately. Check that your licences cover web use on this domain.
+
+## Deploying
+
+The output is plain static files, so any static host works. Recommended: **Cloudflare Pages**, **Netlify** or **Vercel** — connect this repo, build command `npm run build`, output directory `dist`, then point `matthieubenjamin.com` at it.
+
+## Roadmap
+
+- **V2 — track player.** Add a persistent player (React island via `@astrojs/react`) fed by a `tracks.ts` data file, mounted in the layout with `transition:persist` so playback survives navigation if more pages are added later.
+- **HÖR loop.** Drop a short muted loop at `public/video/hor-loop.mp4` and set `loop` in `FeaturedSet.astro`; it becomes the moving thumbnail before the YouTube player loads.
+- French version, if needed (Astro i18n routing).

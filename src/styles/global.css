@@ -1,0 +1,202 @@
+/* ------------------------------------------------------------------
+   Fonts
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Suisse Int';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url('/fonts/SuisseIntl-Regular-WebM.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'ABC Areal';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/ABCArealSuperfamilyVariable.woff2') format('woff2');
+}
+
+/* ------------------------------------------------------------------
+   Tokens
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #bfbfbf;
+  --rule: #fff;
+  --red: #e2404f;
+  --green: #2f8f5b;
+  --logo-grey: #1e1e1e;
+
+  --gutter: 15px;
+  --header-h: 50px;
+  --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'ABC Areal', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --lg: 1024px;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  line-height: 1.66667;
+  color: var(--fg);
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 10px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  font-size: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main a {
+  color: var(--muted);
+}
+
+main a:hover,
+main a:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------
+   12-column grid (stacks below 1024px, like the original theme)
+   ------------------------------------------------------------------ */
+.g {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.g > * {
+  grid-column: span 12;
+}
+
+@media (min-width: 1024px) {
+  .c2 { grid-column: span 2; }
+  .c3 { grid-column: span 3; }
+  .c4 { grid-column: span 4; }
+  .c5 { grid-column: span 5; }
+  .c6 { grid-column: span 6; }
+  .c7 { grid-column: span 7; }
+  .r { text-align: right; }
+}
+
+/* Section titles: white hairline + small label */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  padding: 20px 0;
+  font-size: 20px;
+  line-height: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.list-label {
+  display: block;
+}
+
+.list {
+  margin: 5px 0 40px;
+}
+
+.list:last-child {
+  margin-bottom: 20px;
+}
+
+/* Prominent cell in a row: bigger on mobile, same size on desktop */
+.ev {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.row {
+  margin-bottom: 10px;
+}
+
+.row .ev a {
+  color: var(--fg);
+}
+
+@media (min-width: 1024px) {
+  .row {
+    margin-bottom: 0;
+  }
+
+  .ev {
+    font-size: 18px;
+    line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
