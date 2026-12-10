@@ -110,8 +110,8 @@ import { nextRelease } from '../data/site';
       font-size: calc((100vw - 2 * var(--gutter)) / 11);
     }
 
-    /* Like the printed cover: the logo bleeds off the right edge of the screen,
-       so only the lower half of the letters shows. Desktop keeps it whole. */
+    /* Like the printed cover, only the lower half of the letters shows; the cut
+       lines up with the right edge of the burger. Desktop keeps the logo whole. */
     .hero {
       --logo-h: calc(var(--hero-h) - var(--pad-top) - var(--pad-bottom));
       --logo-w: calc(var(--logo-h) * 237 / 1010);
@@ -119,9 +119,8 @@ import { nextRelease } from '../data/site';
     }
 
     .logo-wrap {
-      width: calc(var(--logo-w) * 0.55 + var(--gutter));
+      width: calc(var(--logo-w) * 0.55);
       height: var(--logo-h);
-      margin-right: calc(-1 * var(--gutter));
       overflow: hidden;
     }
   }
