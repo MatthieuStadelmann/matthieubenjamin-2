@@ -52,6 +52,7 @@ html {
   line-height: 1.66667;
   color: var(--fg);
   background: var(--bg);
+  color-scheme: dark;
   scroll-behavior: smooth;
   /* The header scrolls away, so a section lands flush with the top of the screen. */
   scroll-padding-top: 0;

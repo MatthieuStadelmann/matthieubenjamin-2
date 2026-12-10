@@ -13,9 +13,11 @@ const ogImage = new URL(site.ogImage, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#000;color-scheme:dark">
   <head>
     <meta charset="utf-8" />
+    <!-- Paint black from the very first frame, before the stylesheet arrives. -->
+    <meta name="color-scheme" content="dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
