@@ -15,7 +15,9 @@ import { nextRelease } from '../data/site';
       <div class="mono name-b">BEN{'\n'}JAM{'\n'}IN</div>
       <div class="mono title"> BETWEEN{'\n'}    THE DEVIL{'\n'}AND THE DEEP</div>
     </div>
-    <img class="logo" src="/images/temporal-variation-vertical.svg" alt="" width="237" height="1010" />
+    <span class="logo-wrap" aria-hidden="true">
+      <img class="logo" src="/images/temporal-variation-vertical.svg" alt="" width="237" height="1010" />
+    </span>
   </a>
 
   <div class="g caption">
@@ -71,8 +73,12 @@ import { nextRelease } from '../data/site';
   .name-b { left: 50%; top: 24%; color: var(--red); }
   .title { left: 0; bottom: 0; color: var(--green); }
 
-  .logo {
+  .logo-wrap {
     flex-shrink: 0;
+    display: block;
+  }
+
+  .logo {
     display: block;
     height: calc(var(--hero-h) - var(--pad-top) - var(--pad-bottom));
     width: auto;
@@ -102,6 +108,21 @@ import { nextRelease } from '../data/site';
 
     .mono {
       font-size: calc((100vw - 2 * var(--gutter)) / 11);
+    }
+
+    /* Like the printed cover: the logo bleeds off the right edge of the screen,
+       so only the lower half of the letters shows. Desktop keeps it whole. */
+    .hero {
+      --logo-h: calc(var(--hero-h) - var(--pad-top) - var(--pad-bottom));
+      --logo-w: calc(var(--logo-h) * 237 / 1010);
+      overflow: visible;
+    }
+
+    .logo-wrap {
+      width: calc(var(--logo-w) * 0.55 + var(--gutter));
+      height: var(--logo-h);
+      margin-right: calc(-1 * var(--gutter));
+      overflow: hidden;
     }
   }
 </style>
