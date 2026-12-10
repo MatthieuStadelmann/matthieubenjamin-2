@@ -22,4 +22,3 @@ pnpm-debug.log*
 
 # Commercial fonts (Suisse Int'l, ABC Areal) — licensed, not redistributable.
 # Copy them into public/fonts/ locally and on your host (see README).
-public/fonts/*.woff2

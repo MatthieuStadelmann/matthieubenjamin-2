@@ -1,8 +1,8 @@
 # Fonts
 
-These licensed font files are **not** committed (the repo is public). Add them here locally and in your deploy:
+Licensed font files used by the site:
 
-- `SuisseIntl-Regular-WebM.woff2` — Suisse Int'l Regular (Swiss Typefaces)
-- `ABCArealMono-Regular-subset.woff2` — ABC Areal Mono Regular (Dinamo), trimmed to capitals + space (~2.5 KB)
+- `SuisseIntl-Regular-WebM.woff2` (Swiss Typefaces)
+- `ABCArealMono-Regular-subset.woff2` (Dinamo, capitals + space only)
 
-Without them the site falls back to Helvetica / the system monospace.
+They are committed so Netlify can build the site. Keep the repo private.
