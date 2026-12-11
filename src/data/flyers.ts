@@ -5,6 +5,7 @@ export const flyers: Flyer[] = [
   { date: '19.09.2026', event: 'SENSO NACHT, b2b James Cherry', venue: 'Sensorium', city: 'Berlin (DE)', slug: '2026-09-19-sensorium-senso-nacht', width: 800, height: 1000 },
   { date: '31.10.2025', event: 'BFF Vol.3, f2f Gioski', venue: 'Zoo', city: 'Geneva (CH)', slug: '2025-10-31-zoo-bff-vol3', width: 800, height: 998 },
   { date: '02.08.2024', event: 'ANIMAL FARM, b2b Marsch', venue: 'Giri', city: 'Berlin (DE)', slug: '2024-08-02-giri-animal-farm', width: 800, height: 1422 },
+  { date: '21.06.2024', event: 'w/ Alex Nantaya, b2b Posiir', venue: 'Le Bourg', city: 'Lausanne (CH)', slug: '2024-06-21-le-bourg-b2b-posiir', width: 800, height: 1000 },
   { date: '01.06.2024', event: 'Bear\'lin Station 026, w/ Philippa Pacho', venue: 'Heat Club', city: 'Sion (CH)', slug: '2024-06-01-heat-club-bearlin-station', width: 800, height: 419 },
   { date: '03.05.2024', event: 'Techno, w/ Helena Hauff', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2024-05-03-d-club-helena-hauff', width: 800, height: 417 },
   { date: '23.02.2024', event: 'Mad Katz x Adroit, w/ Oscar Mulero', venue: 'Hive Club', city: 'Zurich (CH)', slug: '2024-02-23-hive-mad-katz-adroit', width: 800, height: 800 },
