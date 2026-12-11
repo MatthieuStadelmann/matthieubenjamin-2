@@ -3,24 +3,23 @@ export interface Student {
   name: string;
   /** SoundCloud profile. Leave empty until known. */
   url: string;
-  who: string;
-  work: string;
-  /** The line shown big. */
+  /** Collective or club and city, a few words. */
+  tag: string;
+  /** The short line shown big. */
   quote: string;
   /** The full Q&A, in the order it was asked. */
   qa: { q: string; a: string }[];
 }
 
 export const classesIntro =
-  'One-on-one techno production classes in Ableton Live: from a first track to mixing and a workflow that makes producing fun. Here is what some of my students say.';
+  'One-on-one techno production classes in Ableton Live.';
 
 export const students: Student[] = [
   {
     name: 'Gioski',
     url: 'https://soundcloud.com/gioskimusic',
-    who: 'DJ and producer from Lausanne, resident at Le Zoo in Geneva and co-founder of Club François.',
-    work: '5 sessions, 10 hours: simplifying a highly technical workflow and making production more efficient and enjoyable.',
-    quote: 'Discovering a much more elegant workflow that changed how I approach music production.',
+    tag: 'Le Zoo · Geneva',
+    quote: 'A much more elegant workflow that changed how I approach music production.',
     qa: [
       { q: 'Why one-on-one classes?', a: 'I was stuck both in the artistic and mixing process. I needed a fresh perspective to break through.' },
       { q: 'What did you enjoy most?', a: 'Discovering a much more elegant workflow that changed how I approach music production.' },
@@ -32,9 +31,8 @@ export const students: Student[] = [
   {
     name: 'ANouch',
     url: 'https://soundcloud.com/anouchdj',
-    who: 'Belgian DJ and producer based in Lausanne, curator of Electric Playground at Folklor.',
-    work: 'Switching from Logic to Ableton, and building confidence in the production process.',
-    quote: 'When I switched from Logic to Ableton, I realized I needed help. Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!',
+    tag: 'Electric Playground · Lausanne',
+    quote: 'I regret not signing up for classes earlier!',
     qa: [
       { q: 'Why one-on-one classes?', a: 'When I switched from Logic to Ableton, I realized I needed help. Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!' },
       { q: 'What did you enjoy most?', a: 'The studio and Matthieu’s teaching skills.' },
@@ -47,9 +45,8 @@ export const students: Student[] = [
   {
     name: 'Prismal',
     url: '',
-    who: 'Portuguese DJ and producer based in Lausanne, co-founder of the Le Dojo collective.',
-    work: 'From complete beginner to finding his own sound and a workflow he enjoys.',
-    quote: 'The insights, vision about techno production, advice on refining your workflow, learning to work with limitations, and the knowledge of an actual audio professional were where I found the most value.',
+    tag: 'Le Dojo · Lausanne',
+    quote: 'Each session allowed me to make huge leaps.',
     qa: [
       { q: 'Why one-on-one classes?', a: 'I probably opened Ableton 4 or 5 times in the past few years. Each time, I got discouraged after a few hours because everything seemed so complex. I had already listened to and played Matthieu’s music, so when I saw that he was offering 1-on-1 production classes, I set it as my yearly goal to learn Ableton and start searching for my own sound.' },
       { q: 'What did you enjoy most?', a: 'I loved that the classes weren’t too technically focused. The technical stuff, like the basics of Ableton and various production techniques, can be easily learned online. However, the insights, vision about techno production, advice on refining your workflow, learning to work with limitations, and the knowledge of an actual audio professional were where I found the most value. I also liked that I had time to work on my own between sessions. Each session allowed me to make huge leaps in my learning journey, as it was easy to identify which areas to work on. The book recommendations were the cherry on top.' },
@@ -62,9 +59,8 @@ export const students: Student[] = [
   {
     name: 'POSIIR',
     url: '',
-    who: 'DJ from Vevey, member of the Nachtfalter collective and resident at Club François.',
-    work: '5 sessions, 10 hours: a track made from scratch, ready to play at a club night, and a base to keep producing alone.',
-    quote: 'Matthieu is an enthusiastic teacher who takes the time to show things off and explain how things work. I can only recommend.',
+    tag: 'Nachtfalter · Vevey',
+    quote: 'An enthusiastic teacher who takes the time to explain how things work.',
     qa: [
       { q: 'Why one-on-one classes?', a: 'I wanted to discover production with someone who could guide me from the start, so that I’d have the right reflexes and a solid base right from the start.' },
       { q: 'What did you enjoy most?', a: 'I loved doing one track from start to finish and being able to play it. And discovering the production with Matthieu’s skills.' },
@@ -77,9 +73,8 @@ export const students: Student[] = [
   {
     name: 'art.ic',
     url: '',
-    who: 'Resident DJ at Nebula Collectiv, known for deep, psychedelic techno.',
-    work: 'A year of classes, lately on mixing and workflow, ahead of his EP Abyssal Jungle.',
-    quote: 'I go from a track that sounds pretty good to a track that sounds great. He takes the time needed to get to the desired result.',
+    tag: 'Nebula Collectiv',
+    quote: 'From a track that sounds pretty good to a track that sounds great.',
     qa: [
       { q: 'Why one-on-one classes?', a: 'To improve faster on Ableton. Later, I took some lessons when I was struggling with mixing, for example.' },
       { q: 'What did you enjoy most?', a: 'Matthieu’s experience in mixing is incredible. Every lesson I learn new things. I go from a track that sounds pretty good to a track that sounds great. He takes the time needed to get to the desired result.' },

@@ -15,8 +15,7 @@ import { site } from '../data/site';
       <li class="student">
         <div class="who">
           {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : <span>{s.name}</span>}
-          <p class="muted">{s.who}</p>
-          <p class="muted">{s.work}</p>
+          <p class="muted">{s.tag}</p>
         </div>
         <div class="said">
           <blockquote>“{s.quote}”</blockquote>
@@ -60,22 +59,22 @@ import { site } from '../data/site';
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 30px;
     row-gap: 12px;
-    padding: 20px 0 30px;
+    padding: 20px 0 24px;
     border-top: 1px solid #333;
   }
 
   .who {
-    grid-column: span 4;
+    grid-column: span 3;
   }
 
   .said {
-    grid-column: span 8;
+    grid-column: span 9;
   }
 
   .who p {
     font-size: 14px;
     line-height: 1.5;
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   .muted {
@@ -89,7 +88,7 @@ import { site } from '../data/site';
   }
 
   details {
-    margin-top: 14px;
+    margin-top: 8px;
   }
 
   summary {
@@ -138,6 +137,10 @@ import { site } from '../data/site';
     .who,
     .said {
       grid-column: span 12;
+    }
+
+    .student {
+      row-gap: 8px;
     }
 
     blockquote {
