@@ -18,6 +18,7 @@ export const flyers: Flyer[] = [
   { date: '02.06.2023', event: 'Chocolate Festival, w/ Len Faki', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2023-06-02-chocolate-festival', width: 800, height: 1131 },
   { date: '31.03.2023', event: 'Modul, w/ Freddy K', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)', slug: '2023-03-31-zoo-modul', width: 800, height: 419 },
   { date: '17.02.2023', event: 'GRANUM, w/ Paranoid London (live)', venue: 'La Gravière', city: 'Geneva (CH)', slug: '2023-02-17-graviere-granum', width: 800, height: 421 },
+  { date: '15.01.2023', event: 'Adroit x Bagatelle Afterhours, w/ Alex Nantaya', venue: 'Bagatelle', city: 'Zurich (CH)', slug: '2023-01-15-bagatelle-adroit-afterhours', width: 800, height: 450 },
   { date: '14.01.2023', event: 'Adroit x Zinkbad, w/ Henning Baer, MARRØN', venue: 'Zinkbad Eventhalle', city: 'Zurich (CH)', slug: '2023-01-14-zinkbad-adroit', width: 800, height: 450 },
   { date: '11.11.2022', event: 'Techno, opening for Marcel Dettmann', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2022-11-11-d-club-marcel-dettmann', width: 800, height: 419 },
   { date: '29.07.2022', event: 'Temporal Variation, w/ Alex Nantaya, Jelena', venue: 'Folklor', city: 'Lausanne (CH)', slug: '2022-07-29-folklor-temporal-variation', width: 800, height: 450 },
