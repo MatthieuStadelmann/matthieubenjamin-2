@@ -19,6 +19,6 @@ export const flyers: Flyer[] = [
   { date: '21.01.2022', event: 'Techno!, w/ Kobosil', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2022-01-21-d-club-kobosil', width: 800, height: 419 },
   { date: '14.01.2022', event: 'Temporal Variation x Emphasis', venue: 'Folklor', city: 'Lausanne (CH)', slug: '2022-01-14-folklor-temporal-variation-emphasis', width: 800, height: 450 },
   { date: '18.11.2021', event: 'Temporal Variation, w/ Ieva', venue: 'Folklor', city: 'Lausanne (CH)', slug: '2021-11-18-folklor-temporal-variation-ieva', width: 800, height: 450 },
-  { date: '05.11.2021', event: 'Opening for Jeff Mills', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2021-11-05-d-club-jeff-mills', width: 724, height: 1024 },
+  { date: '05.11.2021', event: 'Opening for Jeff Mills', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2021-11-05-d-club-jeff-mills', width: 724, height: 1024, featured: true },
   { date: '28.08.2021', event: 'Adroit Welcome Back Marathon', venue: 'Amboss Rampe', city: 'Zurich (CH)', slug: '2021-08-28-amboss-rampe-adroit-marathon', width: 800, height: 450 },
 ];

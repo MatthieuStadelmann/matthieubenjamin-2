@@ -56,4 +56,6 @@ export interface Flyer {
   /** Thumbnail size in pixels, so the grid doesn't jump while images load. */
   width: number;
   height: number;
+  /** Shown larger than the rest of its row. */
+  featured?: boolean;
 }

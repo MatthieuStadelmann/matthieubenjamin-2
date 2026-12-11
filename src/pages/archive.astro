@@ -17,7 +17,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
         <p class="intro">Flyers from {first} to today.</p>
         <ul class="flyers">
           {flyers.map((f) => (
-            <li class="flyer" style={`--ratio: ${f.width / f.height}`}>
+            <li class="flyer" style={`--ratio: ${(f.width / f.height) * (f.featured ? 1.9 : 1)}`}>
               <a href={`/flyers/${f.slug}.webp`} class="open" data-alt={`${f.event}, ${f.venue}, ${f.date}`}>
                 <img src={`/flyers/${f.slug}-thumb.webp`} alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`} width={f.width} height={f.height} loading="lazy" decoding="async" />
               </a>
@@ -63,11 +63,14 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 
   /* Justified rows (like Flickr or Google Photos): every flyer keeps its own
      shape, each row fills the full width at one height, and the order reads
-     left to right. Wide banners take more room, posters less. */
+     left to right. Wide banners take more room, posters less.
+     A featured flyer counts as wider, so it comes out taller than its row and
+     the row lines up on the captions. */
   .flyers {
     --row: 260px;
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
     gap: 30px 12px;
     margin: 0;
     padding: 0;
