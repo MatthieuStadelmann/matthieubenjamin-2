@@ -26,19 +26,19 @@ export const students: Student[] = [
   },
   {
     name: 'Prismal',
-    url: '',
+    url: 'https://soundcloud.com/prismal',
     tag: 'Le Dojo · Lausanne',
     quote: 'Each session allowed me to make huge leaps in my learning journey […]',
   },
   {
     name: 'POSIIR',
-    url: '',
+    url: 'https://soundcloud.com/anthony-riposi',
     tag: 'Nachtfalter · Vevey',
     quote: 'Matthieu is an enthusiastic teacher who takes the time to show things off and explain how things work.',
   },
   {
     name: 'art.ic',
-    url: '',
+    url: 'https://soundcloud.com/arthur-morand-378456510',
     tag: 'Nebula Collectiv',
     quote: 'I go from a track that sounds pretty good to a track that sounds great.',
   },
