@@ -1,4 +1,11 @@
 /* ------------------------------------------------------------------
+   Layers: every rule here sits in a layer, so a component's own
+   (unlayered) styles always win, whatever the selector's specificity.
+   No component has to undo a global rule.
+   ------------------------------------------------------------------ */
+@layer reset, base, layout, utilities;
+
+/* ------------------------------------------------------------------
    Fonts
    ------------------------------------------------------------------ */
 @font-face {
@@ -9,7 +16,7 @@
   src: url('/fonts/SuisseIntl-Regular-WebM.woff2') format('woff2');
 }
 
-/* ABC Areal Mono Regular, capitals + space only (~2.5 KB) — just what the opening screen needs.
+/* ABC Areal Mono Regular, capitals, lowercase, space and full stop only (~6 KB): the opening screen and student names.
    `block` is safe at this size: the text waits a few ms for the font instead of flashing a fallback. */
 @font-face {
   font-family: 'ABC Areal Mono';
@@ -21,209 +28,246 @@
 
 /* ------------------------------------------------------------------
    Tokens
+   Breakpoints (media queries can't read custom properties):
+   phones  width <= 700px
+   desktop width >= 1024px  (the grid stops stacking)
+   wide    width >= 1280px
    ------------------------------------------------------------------ */
-:root {
-  --bg: #000;
-  --fg: #fff;
-  --muted: #bfbfbf;
-  --rule: #fff;
-  --red: #e2404f;
-  --green: #2f8f5b;
-  --logo-grey: #1e1e1e;
+@layer base {
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --muted: #bfbfbf;
+    --rule: #fff;
+    --surface: #111;
+    --red: #e2404f;
+    --green: #2f8f5b;
 
-  --gutter: 15px;
-  --header-h: 50px;
-  --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'ABC Areal Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --lg: 1024px;
+    --gutter: 15px;
+    --header-h: 50px;
+    --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'ABC Areal Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    /* Type: rem follows the visitor's browser text size. The root is 18px at
+       the default size, so calc(20rem / 18) reads as "20px by default". */
+    --text-sm: calc(14rem / 18);
+    --text-lg: calc(20rem / 18);
+    --leading-lg: 1.4;
+  }
+
+  @media (width <= 700px) {
+    :root {
+      --gutter: 10px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reset
+   ------------------------------------------------------------------ */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Safari on iOS still only reads the prefixed one. */
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  button {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 }
 
 /* ------------------------------------------------------------------
    Base
    ------------------------------------------------------------------ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    /* 18px at the browser's default text size, and it grows with it. */
+    font-size: 112.5%;
+    line-height: calc(30 / 18); /* 30px lines */
+    color: var(--fg);
+    background: var(--bg);
+    color-scheme: dark;
+    scroll-behavior: smooth;
 
-html {
-  font-size: 18px;
-  line-height: 1.66667;
-  color: var(--fg);
-  background: var(--bg);
-  color-scheme: dark;
-  scroll-behavior: smooth;
-  /* The header scrolls away, so a section lands flush with the top of the screen. */
-  scroll-padding-top: 0;
-  -webkit-text-size-adjust: 100%;
-}
+    /* Menu links land a section just below the sticky header. */
+    scroll-padding-top: var(--header-h);
+  }
 
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    font-family: var(--font);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
 
-h1,
-h2,
-h3,
-p,
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  font-weight: 400;
-  font-size: inherit;
-}
+  /* Links: grey like the original site, white + underline on hover. Plain text stays white. */
+  :is(main, footer) a {
+    color: var(--muted);
+  }
 
-ul,
-ol {
-  list-style: none;
-}
+  :is(main, footer) a:is(:hover, :focus-visible) {
+    color: var(--fg);
+    text-decoration: underline;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  :focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 3px;
+  }
 
-/* Links: grey like the original site, white + underline on hover. Plain text stays white. */
-main a,
-.footer a {
-  color: var(--muted);
-  text-decoration: none;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-
-main a:hover,
-main a:focus-visible,
-.footer a:hover,
-.footer a:focus-visible {
-  color: var(--fg);
-  text-decoration: underline;
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-:focus-visible {
-  outline: 1px solid var(--fg);
-  outline-offset: 3px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* ------------------------------------------------------------------
-   12-column grid (stacks below 1024px, like the original theme)
+   Layout: 12-column grid (stacks below 1024px, like the original theme),
+   sections and list rows
    ------------------------------------------------------------------ */
-.g {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
+@layer layout {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 
-.g > * {
-  grid-column: span 12;
-}
+  .grid > * {
+    grid-column: span 12;
+  }
 
-@media (min-width: 1024px) {
-  .c2 { grid-column: span 2; }
-  .c3 { grid-column: span 3; }
-  .c4 { grid-column: span 4; }
-  .c5 { grid-column: span 5; }
-  .c6 { grid-column: span 6; }
-  .c7 { grid-column: span 7; }
-  .r { text-align: right; }
-}
+  /* Section titles: white hairline + small label */
+  .section {
+    margin-bottom: 40px;
+  }
 
-/* Section titles: white hairline + small label */
-.section {
-  margin-bottom: 40px;
-}
+  .section-title {
+    padding-block: 20px;
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    border-top: 1px solid var(--rule);
+  }
 
-.section-title {
-  padding: 20px 0;
-  font-size: 20px;
-  line-height: 28px;
-  border-top: 1px solid var(--rule);
-}
+  .list-label {
+    display: block;
+  }
 
-.list-label {
-  display: block;
-}
+  .list {
+    margin: 5px 0 40px;
+  }
 
-.list {
-  margin: 5px 0 40px;
-}
+  .list:last-child {
+    margin-bottom: 20px;
+  }
 
-.list:last-child {
-  margin-bottom: 20px;
-}
-
-/* Prominent cell in a row: bigger on mobile, same size on desktop */
-.ev {
-  font-size: 20px;
-  line-height: 28px;
-}
-
-.row {
-  margin-bottom: 10px;
-}
-
-@media (min-width: 1024px) {
   .row {
-    margin-bottom: 0;
+    margin-bottom: 10px;
   }
 
-  .ev {
-    font-size: 18px;
-    line-height: 30px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  /* Prominent cell in a row: bigger on mobile, body size on desktop */
+  .prominent {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
   }
 
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
+  @media (width >= 1024px) {
+    .row {
+      margin-bottom: 0;
+    }
 
-/* Let the last section reach the top of the screen when picked in the menu. */
-.section:last-of-type {
-  min-height: calc(100svh - 70px);
-}
-
-@media (max-width: 700px) {
-  :root {
-    --gutter: 10px;
+    .prominent {
+      font-size: inherit;
+      line-height: inherit;
+    }
   }
 }
 
-/* Phones: hairlines run edge to edge (like Bandcamp), text keeps its gutter. */
-@media (max-width: 700px) {
-  .full-rule {
-    margin-left: calc(-1 * var(--gutter));
-    margin-right: calc(-1 * var(--gutter));
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@layer utilities {
+  @media (width >= 1024px) {
+    .span-2-desktop { grid-column: span 2; }
+    .span-3-desktop { grid-column: span 3; }
+    .span-5-desktop { grid-column: span 5; }
+    .span-6-desktop { grid-column: span 6; }
+    .span-7-desktop { grid-column: span 7; }
+    .align-right-desktop { text-align: right; }
+  }
+
+  /* Phones: hairlines run edge to edge (like Bandcamp), text keeps its gutter.
+     Use it inside an element padded by the gutter. */
+  @media (width <= 700px) {
+    .full-rule {
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 }

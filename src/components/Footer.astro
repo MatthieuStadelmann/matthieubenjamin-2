@@ -2,38 +2,35 @@
 import { site, socials } from '../data/site';
 ---
 
-<footer class="g footer">
-  <div class="c6"><a href={`mailto:${site.email}`}>{site.email}</a></div>
-  <div class="c6 r links">
-    {socials.map((s, i) => (
-      <>
-        <a href={s.url} target="_blank" rel="noopener">{s.label}</a>{i < socials.length - 1 && ', '}
-      </>
-    ))}
+<footer class="footer">
+  <div class="grid footer-bar full-rule">
+    <div class="span-6-desktop"><a href={`mailto:${site.email}`}>{site.email}</a></div>
+    <div class="span-6-desktop align-right-desktop">
+      {socials.map((s, i) => (
+        <>
+          <a href={s.url} target="_blank" rel="noopener">{s.label}</a>{i < socials.length - 1 && ', '}
+        </>
+      ))}
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin: 0 var(--gutter);
-    padding: 20px 0;
+    padding-inline: var(--gutter);
+  }
+
+  .footer-bar {
+    padding-block: 20px;
     border-top: 1px solid var(--rule);
     row-gap: 4px;
   }
 
-  @media (max-width: 700px) {
-    .footer {
-      margin: 0;
-      padding-left: var(--gutter);
-      padding-right: var(--gutter);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .footer {
+  @media (width >= 1024px) {
+    .footer-bar {
       align-items: center;
       min-height: 50px;
-      padding: 10px 0;
+      padding-block: 10px;
     }
   }
 </style>

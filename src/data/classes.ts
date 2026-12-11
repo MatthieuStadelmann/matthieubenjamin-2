@@ -1,9 +1,10 @@
 /** One-on-one production classes: what students said, quoted word for word from the Q&A posts on Instagram. */
 export interface Student {
+  /** Shown exactly as written, in the mono font: capitals, unless the artist styles it otherwise (art.ic). */
   name: string;
   /** SoundCloud profile. Leave empty until known. */
   url: string;
-  /** Their collective or club. */
+  /** Their collective or club, or the labels they released on. */
   tag: string;
   /** Their exact words; a cut is marked with […]. */
   quote: string;
@@ -13,21 +14,21 @@ export const classesIntro = 'One-on-one techno production classes in Ableton Liv
 
 export const students: Student[] = [
   {
-    name: 'Gioski',
+    name: 'GIOSKI',
     url: 'https://soundcloud.com/gioskimusic',
     tag: 'Le Zoo',
     quote: 'Discovering a much more elegant workflow that changed how I approach music production.',
   },
   {
-    name: 'ANouch',
+    name: 'ANOUCH',
     url: 'https://soundcloud.com/anouchdj',
     tag: 'Electric Playground',
     quote: 'Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!',
   },
   {
-    name: 'Prismal',
+    name: 'PRISMAL',
     url: 'https://soundcloud.com/prismal',
-    tag: 'Le Dojo',
+    tag: '33 Records',
     quote: 'Each session allowed me to make huge leaps in my learning journey […]',
   },
   {
@@ -39,7 +40,7 @@ export const students: Student[] = [
   {
     name: 'art.ic',
     url: 'https://soundcloud.com/arthur-morand-378456510',
-    tag: 'Nebula Collectiv',
+    tag: 'BCCO',
     quote: 'I go from a track that sounds pretty good to a track that sounds great.',
   },
 ];

@@ -20,13 +20,13 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
       ? <video class="media" src={loop} poster={poster} autoplay muted loop playsinline aria-hidden="true"></video>
       : <img class="media" src={poster} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
     <button class="play" type="button" aria-label={`Play ${title} on YouTube`}>
-      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2 L26 16 L3 30 Z" fill="#fff" /></svg>
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2 L26 16 L3 30 Z" fill="currentColor" /></svg>
     </button>
   </div>
 
-  <div class="g caption">
-    <div class="c7 caption-title">{title} — {subtitle}</div>
-    <div class="c5 r"><a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
+  <div class="grid caption">
+    <div class="span-7-desktop">{title} — {subtitle}</div>
+    <div class="span-5-desktop align-right-desktop"><a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
   </div>
 </section>
 
@@ -34,7 +34,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
   .player {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: #111;
+    background: var(--surface);
     overflow: hidden;
   }
 
@@ -48,40 +48,34 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
     object-fit: cover;
   }
 
+  /* Centred by inset + auto margins, so only the size changes on phones. */
   .play {
     position: absolute;
-    left: 50%;
-    top: 50%;
+    inset: 0;
     width: 96px;
     height: 96px;
-    margin: -48px 0 0 -48px;
+    margin: auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.55);
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
     border: 1px solid var(--fg);
     border-radius: 50%;
-    cursor: pointer;
     transition: background 0.2s ease;
   }
 
-  .play:hover {
-    background: rgba(0, 0, 0, 0.8);
+  .play:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
   }
 
   .caption {
     padding-top: 10px;
   }
 
-  .caption-title {
-    color: var(--fg);
-  }
-
-  @media (max-width: 700px) {
+  @media (width <= 700px) {
     .play {
       width: 64px;
       height: 64px;
-      margin: -32px 0 0 -32px;
     }
   }
 </style>

@@ -2,7 +2,7 @@
 
 Artist website of **Matthieu Benjamin** — techno DJ & producer, founder of Temporal Variation.
 
-One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu and the click-to-load YouTube player.
+One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu, the click-to-load YouTube player and the Pause button of the student quotes.
 
 ## Getting started
 
@@ -26,6 +26,8 @@ All content lives in typed data files — no need to touch the components:
 | `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to Bandcamp/SoundCloud |
 | `src/data/support.ts` | Mixes by other DJs featuring your tracks |
 | `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'` |
+| `src/data/label.ts` | Temporal Variation intro and the vinyl on its Bandcamp store — photos in `public/images/vinyl/<slug>.webp` and `<slug>-back.webp` (900×900) |
+| `src/data/classes.ts` | Production classes intro and student quotes — from 6 students on, the quotes slide by on their own (`minCardsToMove` in `Classes.astro`) |
 
 Lists render in the order of the arrays.
 
@@ -37,7 +39,7 @@ Lists render in the order of the arrays.
 
 ```
 src/
-  components/   Header, ReleaseHero, FeaturedSet, About, SupportSection, Dates, Discography, Mixes, Footer, Row
+  components/   Header, ReleaseHero, FeaturedSet, About, Dates, Mixes, Discography, SupportSection, Label, Classes, Footer, Row
   data/         content (see above) + types.ts
   layouts/      Base.astro (meta, OG, fonts)
   pages/        index.astro
@@ -51,7 +53,7 @@ Design principles carried over from the original WordPress theme: black backgrou
 
 ## Fonts & licences
 
-The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal Mono (Dinamo) — the latter trimmed to capitals + space for the opening screen. If you add text in that font, regenerate the subset with fontTools (`instancer` → MONO=100, wght=400, then `pyftsubset`). The font files are committed in `public/fonts/`, so **keep this repo private**. Check that your licences cover web use on this domain.
+The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal Mono (Dinamo) — the latter trimmed to capitals, lowercase, space and full stop (opening screen, student names). If you add text in that font, regenerate the subset with fontTools from `ABCArealSuperfamilyVariable.ttf`: `fonttools varLib.instancer <font> MONO=100 wght=400 slnt=0 DRKM=0 -o mono.ttf`, then `pyftsubset mono.ttf --unicodes="U+0020,U+002E,U+0041-005A,U+0061-007A" --flavor=woff2 --layout-features="*"` (add the new characters to `--unicodes`). The font files are committed in `public/fonts/`, so **keep this repo private**. Check that your licences cover web use on this domain.
 
 ## Deploying
 

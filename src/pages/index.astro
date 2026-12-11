@@ -1,44 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import ReleaseHero from '../components/ReleaseHero.astro';
 import FeaturedSet from '../components/FeaturedSet.astro';
 import About from '../components/About.astro';
 import SupportSection from '../components/SupportSection.astro';
 import Dates from '../components/Dates.astro';
 import Discography from '../components/Discography.astro';
+import Label from '../components/Label.astro';
 import Mixes from '../components/Mixes.astro';
 import Classes from '../components/Classes.astro';
-import Footer from '../components/Footer.astro';
 ---
 
 <Base>
-  <div id="top" class="page">
-    <Header />
-    <main class="main">
-      <h1 class="sr-only">Matthieu Benjamin — Techno DJ &amp; Producer</h1>
-      <ReleaseHero />
-      <FeaturedSet />
-      <About />
-      <SupportSection />
-      <Dates />
-      <Discography />
-      <Mixes />
-      <Classes />
-    </main>
-    <Footer />
-  </div>
+  <h1 class="sr-only">Matthieu Benjamin — Techno DJ &amp; Producer</h1>
+  <ReleaseHero />
+  <FeaturedSet />
+  <About />
+  <Dates />
+  <Mixes />
+  <Discography />
+  <SupportSection />
+  <Label />
+  <Classes />
 </Base>
-
-<style>
-  .page {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .main {
-    flex: 1 0 auto;
-    padding: 0 var(--gutter);
-  }
-</style>

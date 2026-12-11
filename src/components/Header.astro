@@ -12,8 +12,9 @@ const base = home ? '' : '/';
 const sections = [
   { label: 'About', href: '#about' },
   { label: 'Dates', href: '#dates' },
-  { label: 'Discography', href: '#discography' },
   { label: 'Mixes', href: '#mixes' },
+  { label: 'Discography', href: '#discography' },
+  { label: 'Label', href: '#label' },
   { label: 'Classes', href: '#classes' },
 ];
 
@@ -21,14 +22,19 @@ const nav = [
   ...sections.map((item) => ({ ...item, href: base + item.href })),
   { label: 'Flyers', href: '/flyers/' },
 ];
+
+/** The site's main call to action: last in the menu, a white box. */
+const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking` };
 ---
 
 <header class="header">
-  <div class="bar">
+  <div class="bar full-rule">
     <a class="brand" href={home ? '#top' : '/'}>{site.name}</a>
     <nav class="nav" aria-label="Primary">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="booking" href={booking.href}>{booking.label}</a>
     </nav>
+    <a class="booking bar-booking" href={booking.href}>{booking.label}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="burger-bar top"></span>
       <span class="burger-bar mid"></span>
@@ -39,28 +45,28 @@ const nav = [
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
     <ul>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a class="booking" href={booking.href}>{booking.label}</a></li>
     </ul>
   </nav>
 </header>
 
 <style>
+  /* Stays at the top while the page scrolls, so Booking is always in reach.
+     Below the mobile menu (20) and the burger (30). */
   .header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
     height: var(--header-h);
+    padding-inline: var(--gutter);
+    background: var(--bg);
   }
 
   .bar {
     display: flex;
     align-items: center;
     height: var(--header-h);
-    margin: 0 var(--gutter);
     border-bottom: 1px solid var(--rule);
-  }
-
-  @media (max-width: 700px) {
-    .bar {
-      margin: 0;
-      padding: 0 var(--gutter);
-    }
   }
 
   .brand {
@@ -77,12 +83,44 @@ const nav = [
     padding: 0 10px;
   }
 
-  .nav a:last-child {
-    padding-right: 0;
+  .nav a:is(:hover, :focus-visible) {
+    text-decoration: underline;
   }
 
-  .nav a:hover {
-    text-decoration: underline;
+  /* The site's main action: a white box with black text, the one filled
+     shape in the menu; light grey on hover. */
+  .booking {
+    color: var(--bg);
+    background: var(--fg);
+  }
+
+  .nav .booking {
+    margin-left: 10px;
+    padding: 2px 12px;
+  }
+
+  /* Below 1024px the menu hides behind the burger, so Booking also sits in
+     the bar, clear of the burger (fixed, 44px wide, in the right corner). */
+  .bar-booking {
+    margin-left: auto;
+    margin-right: 48px;
+    padding: 0 10px;
+    font-size: calc(16rem / 18);
+    line-height: calc(26 / 16);
+  }
+
+  .mobile-menu .booking {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 0 12px;
+  }
+
+  .nav .booking:is(:hover, :focus-visible),
+  .bar-booking:is(:hover, :focus-visible),
+  .mobile-menu .booking:is(:hover, :focus-visible) {
+    color: var(--bg);
+    background: var(--muted);
+    text-decoration: none;
   }
 
   /* Burger, as in the original theme: three 1.6px bars turning into an X */
@@ -90,15 +128,11 @@ const nav = [
     position: fixed;
     z-index: 30;
     top: 0;
+
     /* The bars end exactly on the gutter line, whatever the gutter is. */
     right: calc(var(--gutter) - 7.5px);
     width: 44px;
     height: var(--header-h);
-    margin: 0;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
   }
 
   .burger-bar {
@@ -126,20 +160,21 @@ const nav = [
     inset: 0;
     padding: calc(var(--header-h) + 8px) var(--gutter) 24px;
     background: var(--bg);
-    font-size: 30px;
-    line-height: 36px;
+    font-size: calc(30rem / 18);
+    line-height: 1.2;
   }
 
   .mobile-menu li {
     padding: 2.5px 0;
   }
 
-  @media (min-width: 1024px) {
+  @media (width >= 1024px) {
     .nav {
       display: flex;
     }
 
     .burger,
+    .bar-booking,
     .mobile-menu {
       display: none;
     }
