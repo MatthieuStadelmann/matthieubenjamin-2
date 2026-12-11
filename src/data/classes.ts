@@ -1,6 +1,6 @@
 /** One-on-one production classes: what students said, quoted word for word from the Q&A posts on Instagram. */
 export interface Student {
-  /** Shown exactly as written, in the mono font: capitals, unless the artist styles it otherwise (art.ic). */
+  /** Shown exactly as written, in the mono font: capitals, unless the artist styles it otherwise (art.ic, eaien). */
   name: string;
   /** SoundCloud profile. Leave empty until known. */
   url: string;
@@ -42,5 +42,11 @@ export const students: Student[] = [
     url: 'https://soundcloud.com/arthur-morand-378456510',
     tag: 'BCCO',
     quote: 'I go from a track that sounds pretty good to a track that sounds great.',
+  },
+  {
+    name: 'eaien',
+    url: 'https://soundcloud.com/eaien',
+    tag: 'KR Records',
+    quote: 'Matthieu provided great insights into his production process, from creative ideation to technical mixing techniques. His demeanour was approachable, passionate and encouraging!',
   },
 ];
