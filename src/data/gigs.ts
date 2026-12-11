@@ -14,6 +14,7 @@ export const past: Gig[] = [
   { date: '23.02.2024', event: 'Mad Katz x Adroit, w/ Oscar Mulero', venue: 'Hive Club', city: 'Zurich (CH)' },
   { date: '10.11.2023', event: 'Techno Legends, w/ Shed', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)' },
   { date: '20.10.2023', event: 'RESET, w/ Adriana Lopez', venue: 'La Gravière', city: 'Geneva (CH)' },
+  { date: '30.06.2023', event: 'GRANUM, w/ Mareena, Alex Nantaya', venue: 'La Gravière', city: 'Geneva (CH)' },
   { date: '02.06.2023', event: 'Chocolate Festival, w/ Len Faki', venue: 'D! Club', city: 'Lausanne (CH)' },
   { date: '31.03.2023', event: 'Modul, w/ Freddy K', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)' },
   { date: '17.02.2023', event: 'w/ Paranoid London (live)', venue: 'La Gravière', city: 'Geneva (CH)' },
