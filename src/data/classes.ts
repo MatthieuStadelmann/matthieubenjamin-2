@@ -3,7 +3,7 @@ export interface Student {
   name: string;
   /** SoundCloud profile. Leave empty until known. */
   url: string;
-  /** Collective or club and city, a few words. */
+  /** Their collective or club. */
   tag: string;
   /** Their exact words; a cut is marked with […]. */
   quote: string;
@@ -15,25 +15,25 @@ export const students: Student[] = [
   {
     name: 'Gioski',
     url: 'https://soundcloud.com/gioskimusic',
-    tag: 'Le Zoo · Geneva',
+    tag: 'Le Zoo',
     quote: 'Discovering a much more elegant workflow that changed how I approach music production.',
   },
   {
     name: 'ANouch',
     url: 'https://soundcloud.com/anouchdj',
-    tag: 'Electric Playground · Lausanne',
+    tag: 'Electric Playground',
     quote: 'Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!',
   },
   {
     name: 'Prismal',
     url: 'https://soundcloud.com/prismal',
-    tag: 'Le Dojo · Lausanne',
+    tag: 'Le Dojo',
     quote: 'Each session allowed me to make huge leaps in my learning journey […]',
   },
   {
     name: 'POSIIR',
     url: 'https://soundcloud.com/anthony-riposi',
-    tag: 'Nachtfalter · Vevey',
+    tag: 'Nachtfalter',
     quote: 'Matthieu is an enthusiastic teacher who takes the time to show things off and explain how things work.',
   },
   {

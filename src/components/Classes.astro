@@ -5,94 +5,42 @@ import { site } from '../data/site';
 
 <section id="classes" class="section">
   <h2 class="section-title full-rule">Production classes</h2>
-  <div class="g intro">
-    <p class="c6">{classesIntro}</p>
-    <p class="c6 book"><a href={`mailto:${site.email}?subject=Production%20classes`}>Book a class: {site.email}</a></p>
-  </div>
 
-  <ul class="students">
+  <p class="intro">{classesIntro}</p>
+
+  <span class="list-label">What students say</span>
+  <ul class="list">
     {students.map((s) => (
-      <li class="student">
-        <div class="who">
-          {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}<span class="arrow" aria-hidden="true"> ↗</span></a> : <span>{s.name}</span>}
-          <p class="muted">{s.tag}</p>
+      <li class="g row student">
+        <div class="c2">{s.tag}</div>
+        <div class="c5 ev">
+          {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}
         </div>
-        <div class="said">
-          <blockquote>“{s.quote}”</blockquote>
-        </div>
+        <div class="quote">“{s.quote}”</div>
       </li>
     ))}
   </ul>
+  <p class="book"><a href={`mailto:${site.email}?subject=Production%20classes`}>Book a class →</a></p>
 </section>
 
 <style>
   .intro {
-    column-gap: 30px;
-    row-gap: 10px;
     margin-bottom: 30px;
   }
 
   .book {
-    align-self: end;
+    margin-top: 20px;
   }
 
-  .students {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Each student: who they are on the left, what they said on the right. */
-  .student {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 30px;
-    row-gap: 12px;
-    padding: 20px 0 24px;
-    border-top: 1px solid #333;
-  }
-
-  .who {
-    grid-column: span 3;
-  }
-
-  .said {
-    grid-column: span 9;
-  }
-
-  .who p {
-    font-size: 14px;
-    line-height: 1.5;
-    margin-top: 2px;
-  }
-
-  .muted {
-    color: var(--muted);
-  }
-
-  blockquote {
-    margin: 0;
-    font-size: 24px;
-    line-height: 1.35;
-  }
-
-
-  @media (max-width: 1023px) {
-    .intro > * {
-      grid-column: span 12;
-    }
-
-    .who,
-    .said {
-      grid-column: span 12;
+  /* Same columns as the other lists (2 / 5 / 3 + 2): collective, name, then the
+     quote across the last two columns. */
+  @media (min-width: 1024px) {
+    .quote {
+      grid-column: span 5;
     }
 
     .student {
-      row-gap: 8px;
-    }
-
-    blockquote {
-      font-size: 20px;
+      margin-bottom: 15px;
     }
   }
 </style>
