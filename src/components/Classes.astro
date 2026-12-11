@@ -14,7 +14,7 @@ import { site } from '../data/site';
     {students.map((s) => (
       <li class="student">
         <div class="who">
-          {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : <span>{s.name}</span>}
+          {s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}<span class="arrow" aria-hidden="true"> ↗</span></a> : <span>{s.name}</span>}
           <p class="muted">{s.tag}</p>
         </div>
         <div class="said">
