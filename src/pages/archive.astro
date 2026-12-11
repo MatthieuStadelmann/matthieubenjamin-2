@@ -14,21 +14,25 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     <main class="main">
       <section class="section">
         <h1 class="section-title full-rule">Archive</h1>
-        <p class="intro">Flyers from {first} to today.</p>
-        <ul class="flyers">
+        <div class="flyers">
           {flyers.map((f) => (
-            <li class="flyer" style={`--ratio: ${(f.width / f.height) * (f.featured ? 1.9 : 1)}`}>
-              <a href={`/flyers/${f.slug}.webp`} class="open" data-alt={`${f.event}, ${f.venue}, ${f.date}`}>
-                <img src={`/flyers/${f.slug}-thumb.webp`} alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`} width={f.width} height={f.height} loading="lazy" decoding="async" />
-              </a>
-              <p class="caption">
-                <span class="muted">{f.date}</span><br />
-                {f.event}<br />
-                <span class="muted">{f.venue}, {f.city}</span>
-              </p>
-            </li>
+            <a
+              class="open"
+              href={`/flyers/${f.slug}.webp`}
+              data-ratio={f.width / f.height}
+              data-caption={`${f.date} · ${f.event} · ${f.venue}, ${f.city}`}
+            >
+              <img
+                src={`/flyers/${f.slug}-thumb.webp`}
+                alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`}
+                width={f.width}
+                height={f.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
           ))}
-        </ul>
+        </div>
       </section>
     </main>
     <Footer />
@@ -36,6 +40,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 
   <dialog class="lightbox" aria-label="Flyer">
     <img alt="" />
+    <p class="lb-caption"></p>
   </dialog>
 </Base>
 
@@ -54,42 +59,22 @@ const first = flyers[flyers.length - 1].date.slice(-4);
   h1 {
     font-size: inherit;
     font-weight: 400;
+    margin-bottom: 20px;
   }
 
-  .intro {
-    color: var(--muted);
-    margin-bottom: 30px;
-  }
-
-  /* Justified rows (like Flickr or Google Photos): every flyer keeps its own
-     shape, each row fills the full width at one height, and the order reads
-     left to right. Wide banners take more room, posters less.
-     A featured flyer counts as wider, so it comes out taller than its row and
-     the row lines up on the captions. */
+  /* Masonry: flyers only, each at its own shape. Without JavaScript the flyers
+     flow in plain CSS columns; the script below re-deals them left to right
+     into the shortest column, so the newest stay at the top. */
   .flyers {
-    --row: 260px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 30px 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .flyer {
-    flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
-    min-width: 0;
-  }
-
-  /* An empty last item keeps the final row from stretching its flyers. */
-  .flyers::after {
-    content: '';
-    flex: 999 1 0;
+    --cols: 3;
+    columns: var(--cols);
+    column-gap: var(--gutter);
   }
 
   .open {
     display: block;
+    margin-bottom: var(--gutter);
+    break-inside: avoid;
     cursor: zoom-in;
   }
 
@@ -99,26 +84,28 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     height: auto;
   }
 
-  .caption {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.4;
+  .flyers.is-masonry {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gutter);
+    columns: auto;
   }
 
-  .muted {
-    color: var(--muted);
+  .flyers.is-masonry :global(.col) {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter);
+  }
+
+  .flyers.is-masonry .open {
+    margin-bottom: 0;
   }
 
   @media (max-width: 1023px) {
     .flyers {
-      --row: 200px;
-    }
-  }
-
-  /* Phones: one flyer per row, full width. */
-  @media (max-width: 700px) {
-    .flyer {
-      flex-basis: 100%;
+      --cols: 2;
     }
   }
 
@@ -131,13 +118,16 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     padding: var(--gutter);
     border: 0;
     background: #000;
+    color: #fff;
     cursor: zoom-out;
   }
 
   .lightbox[open] {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 12px;
   }
 
   .lightbox::backdrop {
@@ -145,23 +135,67 @@ const first = flyers[flyers.length - 1].date.slice(-4);
   }
 
   .lightbox img {
+    min-height: 0;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
   }
+
+  .lb-caption {
+    flex-shrink: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+    text-align: center;
+  }
 </style>
 
 <script>
-  // Without JavaScript each flyer is a plain link to the full image.
+  // Deal the flyers into columns, each one going to the shortest column so far.
+  const grid = document.querySelector<HTMLElement>('.flyers');
+
+  if (grid) {
+    const items = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.open'));
+    let current = 0;
+
+    const layout = () => {
+      const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 1;
+      if (cols === current) return;
+      current = cols;
+
+      const columns = Array.from({ length: cols }, () => {
+        const col = document.createElement('div');
+        col.className = 'col';
+        return col;
+      });
+      const heights = new Array(cols).fill(0);
+
+      items.forEach((item) => {
+        const shortest = heights.indexOf(Math.min(...heights));
+        columns[shortest].append(item);
+        heights[shortest] += 1 / Number(item.dataset.ratio || 1) + 0.03;
+      });
+
+      grid.replaceChildren(...columns);
+      grid.classList.add('is-masonry');
+    };
+
+    layout();
+    window.addEventListener('resize', layout);
+  }
+
+  // Lightbox: the full flyer, with its date and venue underneath.
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
   const big = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('.lb-caption');
 
-  if (dialog && big && typeof dialog.showModal === 'function') {
+  if (dialog && big && caption && typeof dialog.showModal === 'function') {
     document.querySelectorAll<HTMLAnchorElement>('.open').forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
         big.src = link.href;
-        big.alt = link.dataset.alt ?? '';
+        big.alt = link.querySelector('img')?.alt ?? '';
+        caption.textContent = link.dataset.caption ?? '';
         dialog.showModal();
       });
     });
