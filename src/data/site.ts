@@ -12,7 +12,7 @@ export const site = {
 /** Footer links, in display order. */
 export const socials: { label: string; url: Url }[] = [
   { label: 'Soundcloud', url: 'https://soundcloud.com/matthieubenjamin' },
-  { label: 'Bandcamp', url: 'https://matthieubenjamin.bandcamp.com' },
+  { label: 'Bandcamp', url: 'https://temporalvariation.bandcamp.com' },
   { label: 'Instagram', url: 'https://www.instagram.com/matthieubenjamin_' },
   { label: 'Resident Advisor', url: 'https://ra.co/dj/matthieubenjamin' },
 ];
