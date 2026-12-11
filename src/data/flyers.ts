@@ -14,6 +14,7 @@ export const flyers: Flyer[] = [
   { date: '10.11.2023', event: 'Techno Legends, w/ Shed', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)', slug: '2023-11-10-zoo-techno-legends', width: 800, height: 419 },
   { date: '20.10.2023', event: 'RESET, w/ Adriana Lopez', venue: 'La Gravière', city: 'Geneva (CH)', slug: '2023-10-20-graviere-reset', width: 800, height: 800 },
   { date: '22.09.2023', event: 'Temporal Variation, w/ Alex Nantaya, Posiir b2b 2LPE', venue: 'Le Bourg', city: 'Lausanne (CH)', slug: '2023-09-22-le-bourg-temporal-variation', width: 800, height: 1000 },
+  { date: '09.09.2023', event: 'Adroit x Ostklang', venue: 'Ostklang', city: '', slug: '2023-09-09-ostklang-adroit', width: 800, height: 800 },
   { date: '30.06.2023', event: 'GRANUM, w/ Mareena, Alex Nantaya', venue: 'La Gravière', city: 'Geneva (CH)', slug: '2023-06-30-graviere-granum', width: 800, height: 421 },
   { date: '02.06.2023', event: 'Chocolate Festival, w/ Len Faki', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2023-06-02-chocolate-festival', width: 800, height: 1131 },
   { date: '31.03.2023', event: 'Modul, w/ Freddy K', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)', slug: '2023-03-31-zoo-modul', width: 800, height: 419 },

@@ -21,7 +21,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
               data-index={i}
               href={`/images/flyers/${f.slug}.webp`}
               data-ratio={f.width / f.height}
-              data-caption={`${f.date} · ${f.event} · ${f.venue}, ${f.city}`}
+              data-caption={`${f.date} · ${f.event} · ${[f.venue, f.city].filter(Boolean).join(', ')}`}
             >
               <img
                 src={`/images/flyers/${f.slug}-thumb.webp`}
