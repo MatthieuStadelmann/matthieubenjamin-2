@@ -1,7 +1,15 @@
 ---
 import { site } from '../data/site';
 
-const nav = [
+interface Props {
+  /** True on the one-pager: section links stay in-page anchors. */
+  home?: boolean;
+}
+
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
+
+const sections = [
   { label: 'HÖR set', href: '#set' },
   { label: 'Vinyl', href: '#vinyl' },
   { label: 'About', href: '#about' },
@@ -10,11 +18,16 @@ const nav = [
   { label: 'Discography', href: '#discography' },
   { label: 'Mixes', href: '#mixes' },
 ];
+
+const nav = [
+  ...sections.map((item) => ({ ...item, href: base + item.href })),
+  { label: 'Archive', href: '/archive/' },
+];
 ---
 
 <header class="header">
   <div class="bar">
-    <a class="brand" href="#top">{site.name}</a>
+    <a class="brand" href={home ? '#top' : '/'}>{site.name}</a>
     <nav class="nav" aria-label="Primary">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>

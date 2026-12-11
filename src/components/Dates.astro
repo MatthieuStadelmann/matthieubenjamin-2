@@ -19,4 +19,11 @@ import { upcoming, past } from '../data/gigs';
   <ul class="list">
     {past.map((g) => <Row first={g.date} title={g.event} third={g.venue} fourth={g.city} />)}
   </ul>
+  <p class="archive-link"><a href="/archive/">All flyers in the archive →</a></p>
 </section>
+
+<style>
+  .archive-link {
+    margin-top: 20px;
+  }
+</style>

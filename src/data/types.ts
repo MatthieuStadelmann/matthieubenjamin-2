@@ -45,3 +45,15 @@ export interface Mix {
   kind: MixKind;
   url: Url;
 }
+
+/** A flyer in the archive. Files live in public/flyers/<slug>.webp and <slug>-thumb.webp. */
+export interface Flyer {
+  date: string;
+  event: string;
+  venue: string;
+  city: string;
+  slug: string;
+  /** Thumbnail size in pixels, so the grid doesn't jump while images load. */
+  width: number;
+  height: number;
+}
