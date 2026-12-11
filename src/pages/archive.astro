@@ -17,7 +17,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
         <p class="intro">Flyers from {first} to today.</p>
         <ul class="flyers">
           {flyers.map((f) => (
-            <li class="flyer">
+            <li class="flyer" style={`--ratio: ${f.width / f.height}`}>
               <a href={`/flyers/${f.slug}.webp`} class="open" data-alt={`${f.event}, ${f.venue}, ${f.date}`}>
                 <img src={`/flyers/${f.slug}-thumb.webp`} alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`} width={f.width} height={f.height} loading="lazy" decoding="async" />
               </a>
@@ -61,30 +61,39 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     margin-bottom: 30px;
   }
 
-  /* Flyers come in every shape (banners, posters, squares). Each sits uncropped
-     in a 4:3 cell, standing on the cell's bottom-left corner, so the order
-     reads left to right and every caption lines up. */
+  /* Justified rows (like Flickr or Google Photos): every flyer keeps its own
+     shape, each row fills the full width at one height, and the order reads
+     left to right. Wide banners take more room, posters less. */
   .flyers {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px 20px;
+    --row: 260px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 12px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .flyer {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+    min-width: 0;
+  }
+
+  /* An empty last item keeps the final row from stretching its flyers. */
+  .flyers::after {
+    content: '';
+    flex: 999 1 0;
+  }
+
   .open {
     display: block;
-    aspect-ratio: 4 / 3;
     cursor: zoom-in;
   }
 
   .open img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: left bottom;
+    height: auto;
   }
 
   .caption {
@@ -99,23 +108,14 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 
   @media (max-width: 1023px) {
     .flyers {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --row: 200px;
     }
   }
 
-  /* Phones: one flyer per row at its own proportions. */
+  /* Phones: one flyer per row, full width. */
   @media (max-width: 700px) {
-    .flyers {
-      grid-template-columns: 1fr;
-      row-gap: 30px;
-    }
-
-    .open {
-      aspect-ratio: auto;
-    }
-
-    .open img {
-      height: auto;
+    .flyer {
+      flex-basis: 100%;
     }
   }
 
