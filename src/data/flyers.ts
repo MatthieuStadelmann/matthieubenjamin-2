@@ -29,4 +29,5 @@ export const flyers: Flyer[] = [
   { date: '05.11.2021', event: 'Opening for Jeff Mills', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2021-11-05-d-club-jeff-mills', width: 724, height: 1024 },
   { date: '28.08.2021', event: 'Adroit Welcome Back Marathon', venue: 'Amboss Rampe', city: 'Zurich (CH)', slug: '2021-08-28-amboss-rampe-adroit-marathon', width: 800, height: 450 },
   { date: '10.10.2019', event: 'Temporal Variation Vol. 1', venue: 'Folklor', city: 'Lausanne (CH)', slug: '2019-10-10-folklor-temporal-variation-vol1', width: 800, height: 800 },
+  { date: '24.07.2019', event: 'House of Whood, w/ La Blaze, Askemwhy (as Matthieu Stadelmann)', venue: 'Folklor', city: 'Lausanne (CH)', slug: '2019-07-24-folklor-house-of-whood', width: 800, height: 450 },
 ];
