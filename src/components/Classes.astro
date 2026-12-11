@@ -19,17 +19,6 @@ import { site } from '../data/site';
         </div>
         <div class="said">
           <blockquote>“{s.quote}”</blockquote>
-          <details>
-            <summary>Full Q&amp;A</summary>
-            <dl>
-              {s.qa.map((item) => (
-                <>
-                  <dt>{item.q}</dt>
-                  <dd>{item.a}</dd>
-                </>
-              ))}
-            </dl>
-          </details>
         </div>
       </li>
     ))}
@@ -87,47 +76,6 @@ import { site } from '../data/site';
     line-height: 1.35;
   }
 
-  details {
-    margin-top: 8px;
-  }
-
-  summary {
-    display: inline-block;
-    color: var(--muted);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    content: ' +';
-  }
-
-  details[open] summary::after {
-    content: ' –';
-  }
-
-  summary:hover {
-    color: #fff;
-  }
-
-  dl {
-    margin: 14px 0 0;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  dt {
-    color: var(--muted);
-    margin-top: 12px;
-  }
-
-  dd {
-    margin: 2px 0 0;
-  }
 
   @media (max-width: 1023px) {
     .intro > * {
