@@ -46,7 +46,7 @@ export interface Mix {
   url: Url;
 }
 
-/** A flyer in the archive. Files live in public/flyers/<slug>.webp and <slug>-thumb.webp. */
+/** A flyer on the Flyers page. Files live in public/images/flyers/<slug>.webp and <slug>-thumb.webp. */
 export interface Flyer {
   date: string;
   event: string;

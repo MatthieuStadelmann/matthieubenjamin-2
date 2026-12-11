@@ -1,0 +1,325 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { flyers } from '../data/flyers';
+import { site } from '../data/site';
+
+const first = flyers[flyers.length - 1].date.slice(-4);
+---
+
+<Base title={`Flyers — ${site.name}`} description={`Flyers from ${site.name}'s gigs since ${first}.`}>
+  <div class="page">
+    <Header home={false} />
+    <main class="main">
+      <section class="section">
+        <h1 class="section-title full-rule">Flyers</h1>
+        <div class="flyers">
+          {flyers.map((f, i) => (
+            <a
+              class="open"
+              data-index={i}
+              href={`/images/flyers/${f.slug}.webp`}
+              data-ratio={f.width / f.height}
+              data-caption={`${f.date} · ${f.event} · ${f.venue}, ${f.city}`}
+            >
+              <img
+                src={`/images/flyers/${f.slug}-thumb.webp`}
+                alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`}
+                width={f.width}
+                height={f.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+
+  <dialog class="lightbox" aria-label="Flyers">
+    <div class="lb-top">
+      <span class="lb-count" aria-live="polite"></span>
+      <button class="lb-close" type="button" aria-label="Close">Close</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous flyer">←</button>
+      <img alt="" />
+      <button class="lb-nav lb-next" type="button" aria-label="Next flyer">→</button>
+    </div>
+    <p class="lb-caption"></p>
+  </dialog>
+</Base>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .main {
+    flex: 1 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  h1 {
+    font-size: inherit;
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  /* Masonry: flyers only, each at its own shape. Without JavaScript the flyers
+     flow in plain CSS columns; the script below re-deals them left to right
+     into the shortest column, so the newest stay at the top. */
+  .flyers {
+    --cols: 3;
+    columns: var(--cols);
+    column-gap: var(--gutter);
+  }
+
+  .open {
+    display: block;
+    margin-bottom: var(--gutter);
+    break-inside: avoid;
+    cursor: zoom-in;
+  }
+
+  .open img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .flyers.is-masonry {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gutter);
+    columns: auto;
+  }
+
+  .flyers.is-masonry :global(.col) {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter);
+  }
+
+  .flyers.is-masonry .open {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .flyers {
+      --cols: 2;
+    }
+  }
+
+  /* Carousel: one flyer at a time, full screen. Arrows, arrow keys or a
+     swipe move through them; Close, Escape or a tap on the black closes. */
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0 var(--gutter) var(--gutter);
+    border: 0;
+    background: #000;
+    color: #fff;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  .lb-top {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lb-count {
+    color: var(--muted);
+  }
+
+  .lightbox button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .lb-close:hover,
+  .lb-nav:hover {
+    color: var(--muted);
+  }
+
+  .lb-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--gutter);
+    padding-top: var(--gutter);
+  }
+
+  .lb-stage img {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    touch-action: pan-y;
+  }
+
+  .lightbox .lb-nav {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+  }
+
+  .lb-caption {
+    flex-shrink: 0;
+    padding-top: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Phones: arrows sit over the flyer's edges so it gets the full width. */
+  @media (max-width: 700px) {
+    .lb-stage {
+      position: relative;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      text-shadow: 0 0 6px #000;
+    }
+
+    .lb-prev {
+      left: 0;
+    }
+
+    .lb-next {
+      right: 0;
+    }
+  }
+</style>
+
+<script>
+  // Deal the flyers into columns, each one going to the shortest column so far.
+  const grid = document.querySelector<HTMLElement>('.flyers');
+
+  if (grid) {
+    const items = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.open'));
+    let current = 0;
+
+    const layout = () => {
+      const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 1;
+      if (cols === current) return;
+      current = cols;
+
+      const columns = Array.from({ length: cols }, () => {
+        const col = document.createElement('div');
+        col.className = 'col';
+        return col;
+      });
+      const heights = new Array(cols).fill(0);
+
+      items.forEach((item) => {
+        const shortest = heights.indexOf(Math.min(...heights));
+        columns[shortest].append(item);
+        heights[shortest] += 1 / Number(item.dataset.ratio || 1) + 0.03;
+      });
+
+      grid.replaceChildren(...columns);
+      grid.classList.add('is-masonry');
+    };
+
+    layout();
+    window.addEventListener('resize', layout);
+  }
+
+  // Carousel through every flyer, newest first, whatever column it sits in.
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.open')).sort(
+    (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
+  );
+
+  if (dialog && links.length && typeof dialog.showModal === 'function') {
+    const big = dialog.querySelector('img')!;
+    const caption = dialog.querySelector('.lb-caption')!;
+    const count = dialog.querySelector('.lb-count')!;
+    let index = 0;
+
+    const preload = (i: number) => {
+      const link = links[(i + links.length) % links.length];
+      new Image().src = link.href;
+    };
+
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      big.src = link.href;
+      big.alt = link.querySelector('img')?.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      count.textContent = `${index + 1} / ${links.length}`;
+      preload(index + 1);
+      preload(index - 1);
+    };
+
+    links.forEach((link, i) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('.lb-prev')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.lb-next')!.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('.lb-close')!.addEventListener('click', () => dialog.close());
+
+    // A tap on the black around the flyer closes; taps on the flyer or the arrows don't.
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === dialog || target.classList.contains('lb-stage')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') show(index + 1);
+      if (event.key === 'ArrowLeft') show(index - 1);
+    });
+
+    let startX = 0;
+    let startY = 0;
+    big.addEventListener('touchstart', (event) => {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    big.addEventListener('touchend', (event) => {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+</script>
