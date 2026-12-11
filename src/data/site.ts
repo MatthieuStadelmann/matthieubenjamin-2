@@ -26,20 +26,6 @@ export const nextRelease = {
   url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' as Url,
 };
 
-/** Vinyl currently for sale — shown in its own section after the HÖR set. */
-export const vinyl = {
-  title: 'Sex Drive',
-  details: 'Limited 140g 12" vinyl · edition of 300 · Temporal Variation · TV003 · 2025',
-  tracks: [
-    'Carnal Delights feat. Daniela Party',
-    'Sex Drive',
-    'Foreplay',
-    'Carnal Delights (Magna Pia Remix)',
-  ],
-  url: 'https://temporalvariation.bandcamp.com/album/sex-drive',
-  image: '/images/sex-drive-vinyl.jpg',
-};
-
 export const featuredSet = {
   title: 'Matthieu Benjamin | HÖR',
   subtitle: 'Live from HÖR Berlin, 10.12.2024',
