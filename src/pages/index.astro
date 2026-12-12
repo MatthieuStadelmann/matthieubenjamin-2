@@ -9,9 +9,10 @@ import Discography from '../components/Discography.astro';
 import Label from '../components/Label.astro';
 import Mixes from '../components/Mixes.astro';
 import Classes from '../components/Classes.astro';
+import { buildHomeGraph } from '../seo/structuredData';
 ---
 
-<Base>
+<Base structuredData={buildHomeGraph(Astro.site!)}>
   <h1 class="sr-only">Matthieu Benjamin — Techno DJ &amp; Producer</h1>
   <ReleaseHero />
   <FeaturedSet />
