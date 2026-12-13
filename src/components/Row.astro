@@ -1,4 +1,6 @@
 ---
+import PixelPlay from './PixelPlay.astro';
+
 /**
  * One line of a list (dates, releases, support, mixes).
  * Every list shares the same 2 / 5 / 3 / 2 column split so columns line up across sections.
@@ -25,6 +27,7 @@ const { first, datetime, title, href, third, fourth = '', playerUrl } = Astro.pr
   <div class="span-2-desktop small">{datetime ? <time datetime={datetime}>{first}</time> : first}</div>
   <div class="span-5-desktop">
     {href ? <a href={href} target="_blank" rel="noopener" data-player-url={playerUrl} data-title={playerUrl && title}>{title}</a> : title}
+    {playerUrl && <span class="now-playing" aria-hidden="true"><PixelPlay /></span>}
   </div>
   <div class="span-3-desktop">{third}</div>
   <div class="span-2-desktop small">{fourth}</div>
@@ -39,8 +42,22 @@ const { first, datetime, title, href, third, fourth = '', playerUrl } = Astro.pr
     font-size: var(--text-sm);
   }
 
-  /* The mix playing in the dock: its title stays white, like a hovered link. */
+  /* The mix playing in the dock: its title stays white, like a hovered link,
+     with the dock's play triangle after it, at the size of its letters.
+     Screen readers have the title's aria-current. */
   a[aria-current='true'] {
     color: var(--fg);
+  }
+
+  .now-playing {
+    display: none;
+    align-items: center;
+    height: 1lh;
+    margin-left: 10px;
+    vertical-align: top;
+  }
+
+  a[aria-current='true'] + .now-playing {
+    display: inline-flex;
   }
 </style>
