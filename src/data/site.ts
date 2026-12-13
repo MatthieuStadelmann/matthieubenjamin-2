@@ -5,7 +5,7 @@ export const site = {
   name: 'Matthieu Benjamin',
   title: 'Matthieu Benjamin — Techno DJ & Producer',
   description:
-    'Swiss techno DJ and producer based in Berlin. Founder of Temporal Variation. Dark, atmospheric and psychedelic techno.',
+    'Swiss techno DJ and producer based in Berlin. Founder of Temporal Variation. Dark, atmospheric and psychedelic techno. One-on-one production classes online.',
   email: 'info@matthieubenjamin.com',
   /**
    * The picture link previews show (WhatsApp, Instagram, Facebook, X…): the
@@ -24,16 +24,14 @@ export const site = {
 };
 
 /**
- * What the menu's booking button can say: Book me (a gig) everywhere, Book a
- * class on /classes/. Same inbox, the subject tells them apart. The button is
- * always as wide as the longest label, so the menu doesn't shift between pages.
+ * The two ways to get in touch: Book me (a gig), the menu's button, and Book a
+ * class, in the Production classes section. Same inbox, the subject tells them
+ * apart.
  */
 export const bookings = {
   gig: { label: 'Book me', href: `mailto:${site.email}?subject=Booking` },
   classes: { label: 'Book a class', href: `mailto:${site.email}?subject=Production%20classes` },
 };
-
-export type Booking = (typeof bookings)[keyof typeof bookings];
 
 /** Footer links, in display order. */
 export const socials: { label: string; url: Url }[] = [

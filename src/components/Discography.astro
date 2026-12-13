@@ -1,5 +1,6 @@
 ---
 import Row from './Row.astro';
+import SectionMark from './SectionMark.astro';
 import { releases } from '../data/releases';
 import type { ReleaseKind } from '../data/types';
 
@@ -11,7 +12,10 @@ const groups: { kind: ReleaseKind; label: string }[] = [
 ---
 
 <section id="discography" class="section">
-  <h2 class="section-title full-rule">Discography</h2>
+  <h2 class="section-title full-rule">
+    Discography
+    <SectionMark mark="bandcamp" hint="Every release opens on Bandcamp" />
+  </h2>
 
   {groups.map(({ kind, label }) => {
     const items = releases.filter((r) => r.kind === kind);
@@ -25,3 +29,4 @@ const groups: { kind: ReleaseKind; label: string }[] = [
     );
   })}
 </section>
+

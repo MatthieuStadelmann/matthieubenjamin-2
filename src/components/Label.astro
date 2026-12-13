@@ -5,11 +5,15 @@
  * tracklist) on hover, and links to the record's Bandcamp page. The photos are
  * served from this site, so nothing loads from Bandcamp until someone clicks.
  */
+import SectionMark from './SectionMark.astro';
 import { label, vinyls } from '../data/label';
 ---
 
 <section id="label" class="section">
-  <h2 class="section-title full-rule">{label.name}</h2>
+  <h2 class="section-title full-rule">
+    {label.name}
+    <SectionMark mark="bandcamp" hint="The records are on Bandcamp" />
+  </h2>
 
   <p class="intro">{label.intro}</p>
   <p class="credit">Artwork by <a href={label.artwork.url} target="_blank" rel="noopener">{label.artwork.by}</a></p>

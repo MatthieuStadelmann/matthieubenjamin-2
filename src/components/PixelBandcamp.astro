@@ -1,0 +1,24 @@
+---
+/**
+ * Bandcamp's logo, its slanted bar, in pixels (13 × 5), drawn like the
+ * headphones: beside a section title (SectionMark).
+ */
+import PixelArt from './PixelArt.astro';
+
+interface Props {
+  /** Screen pixels per pixel: 3 beside a section title. */
+  scale?: number;
+}
+
+const { scale = 2 } = Astro.props;
+
+const rows = [
+  '....#########',
+  '...#########.',
+  '..#########..',
+  '.#########...',
+  '#########....',
+];
+---
+
+<PixelArt rows={rows} scale={scale} />

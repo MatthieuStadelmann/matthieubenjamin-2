@@ -2,7 +2,7 @@
 
 Artist website of **Matthieu Benjamin** — techno DJ & producer, founder of Temporal Variation.
 
-One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu, the click-to-load YouTube player and the Pause button of the student quotes.
+One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu, the click-to-load YouTube player, the docked SoundCloud player, the flyers (masonry and carousel) and the Pause button of the student quotes.
 
 ## Getting started
 
@@ -21,13 +21,14 @@ All content lives in typed data files — no need to touch the components:
 
 | File | What |
 |---|---|
-| `src/data/site.ts` | Name, email, socials, bio, "Supported by" line, next release (opening screen), featured HÖR set |
+| `src/data/site.ts` | Name, email, socials, bio, next release (opening screen), featured HÖR set |
 | `src/data/gigs.ts` | `upcoming` (shown as "Next" when not empty) and `past` (selected) dates |
-| `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to Bandcamp/SoundCloud |
+| `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to its Bandcamp page |
 | `src/data/support.ts` | Mixes by other DJs featuring your tracks |
-| `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'` |
+| `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'`, each title opens SoundCloud's player docked at the bottom of the screen (`PlayerDock`); `favourite: true` marks the sets one of which waits there, ready to play, on arrival |
 | `src/data/label.ts` | Temporal Variation intro and the vinyl on its Bandcamp store — photos in `public/images/vinyl/<slug>.webp` and `<slug>-back.webp` (900×900) |
-| `src/data/classes.ts` | Production classes intro and student quotes — from 6 students on, the quotes slide by on their own (`minCardsToMove` in `Classes.astro`) |
+| `src/data/flyers.ts` | Gig flyers, newest first — images in `public/images/flyers/<slug>.webp` and `<slug>-thumb.webp`. A section of the home page, so a playing mix keeps going; the old `/flyers/` address redirects there (`netlify.toml`) |
+| `src/data/classes.ts` | Production classes: intro, pitch (two columns) and questions in the Classes section, near the end of the home page (the ticker links to it) (`/classes/` redirects there); the student quotes run in the pink ticker under the menu |
 
 Lists render in the order of the arrays.
 
@@ -39,10 +40,10 @@ Lists render in the order of the arrays.
 
 ```
 src/
-  components/   Header, ReleaseHero, FeaturedSet, About, Dates, Mixes, Discography, SupportSection, Label, Classes, Footer, Row
+  components/   Header, ClassesTicker, ReleaseHero, FeaturedSet, About, Label, Mixes, Dates, Discography, SupportSection, Classes, Flyers, Footer, PlayerDock, Row, SectionMark, Pixel* (pixel-art icons)
   data/         content (see above) + types.ts
   layouts/      Base.astro (meta, OG, fonts)
-  pages/        index.astro
+  pages/        index.astro (the one page), 404.astro, llms.txt.ts
   styles/       global.css (tokens, 12-col grid, lists)
 public/
   fonts/        Suisse Int'l Regular, ABC Areal Mono (subset)

@@ -1,0 +1,39 @@
+---
+/**
+ * What a click on a section's titles does, once beside its title, in grey:
+ * opens Bandcamp, opens SoundCloud, or plays here (headphones: the mixes, in
+ * the player dock). One mark for the whole list instead of one per row.
+ * Sections whose titles lead nowhere get none. (Nor would a title like
+ * "Supported by": a logo after it reads as a sponsor.)
+ * Decorative for screen readers; the hint shows on hover.
+ */
+import PixelBandcamp from './PixelBandcamp.astro';
+import PixelHeadphones from './PixelHeadphones.astro';
+import PixelSoundcloud from './PixelSoundcloud.astro';
+
+interface Props {
+  mark: 'bandcamp' | 'soundcloud' | 'headphones';
+  /** What the mark means here, e.g. "Every release opens on Bandcamp". */
+  hint: string;
+}
+
+const { mark, hint } = Astro.props;
+---
+
+<span class="section-mark" title={hint} aria-hidden="true">
+  {mark === 'bandcamp' && <PixelBandcamp scale={3} />}
+  {mark === 'soundcloud' && <PixelSoundcloud scale={3} />}
+  {mark === 'headphones' && <PixelHeadphones scale={3} />}
+</span>
+
+<style>
+  /* At the size of the title's letters, on its line. */
+  .section-mark {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    margin-left: 12px;
+    vertical-align: top;
+    color: var(--muted);
+  }
+</style>

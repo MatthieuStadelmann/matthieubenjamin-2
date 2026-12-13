@@ -1,0 +1,26 @@
+---
+/**
+ * Pixel headphones, 7 × 7, drawn like the heart: beside the Mixes title
+ * (SectionMark), whose mixes play here, in the player dock.
+ */
+import PixelArt from './PixelArt.astro';
+
+interface Props {
+  /** Screen pixels per pixel: 3 beside a section title. */
+  scale?: number;
+}
+
+const { scale = 2 } = Astro.props;
+
+const rows = [
+  '..###..',
+  '.#...#.',
+  '#.....#',
+  '#.....#',
+  '##...##',
+  '##...##',
+  '##...##',
+];
+---
+
+<PixelArt rows={rows} scale={scale} />

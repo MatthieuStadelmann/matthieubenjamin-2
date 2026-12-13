@@ -14,7 +14,7 @@ export const classesIntro = 'One-on-one techno production classes, online, in Ab
 
 /**
  * What the classes are, in Matthieu's own words and tone: two paragraphs, one
- * per column on /classes/ (like About on the home page).
+ * per column in the Production classes section (like About).
  */
 export const classesPitch: string[] = [
   'My workflow is all about reducing friction, so I can keep trying ideas. I show you the techniques I use to get started quickly, and how I sketch most of my tracks: a set of sounds I sample from my favorite machines and use in my template to build a first draft fast.',
@@ -22,7 +22,7 @@ export const classesPitch: string[] = [
 ];
 
 /**
- * The questions on /classes/, in the order shown. Only facts Matthieu has
+ * The questions in the Production classes section, in the order shown. Only facts Matthieu has
  * confirmed; add his answers here as they come (session length…).
  */
 export const classesQuestions: { question: string; answer: string }[] = [

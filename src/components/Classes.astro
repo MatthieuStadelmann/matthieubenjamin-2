@@ -1,0 +1,69 @@
+---
+/**
+ * Production classes, built like About: the section title, then what the
+ * classes are in two columns of plain text, in Matthieu's words, and a link to
+ * book one. Below, the common questions, the question on the left and its
+ * answer in the right column. What students say runs in the ticker under the
+ * menu, which links here. Search engines get the questions as an FAQPage
+ * (structuredData.ts).
+ */
+import { classesPitch, classesQuestions } from '../data/classes';
+import { bookings } from '../data/site';
+---
+
+<section id="classes" class="section">
+  <h2 class="section-title full-rule">Production classes</h2>
+  <div class="grid columns pitch">
+    <p class="span-6-desktop">{classesPitch[0]}</p>
+    <div class="span-6-desktop">
+      <p>{classesPitch[1]}</p>
+      <p class="book-link"><a class="action-link" href={bookings.classes.href}>{bookings.classes.label}</a></p>
+    </div>
+  </div>
+
+  <h3>Questions</h3>
+  <dl>
+    {classesQuestions.map(({ question, answer }) => (
+      <div class="grid columns question">
+        <dt class="span-6-desktop">{question}</dt>
+        <dd class="span-6-desktop">{answer}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  /* The two columns and their gap, as in About; stacked on phones. */
+  .columns {
+    column-gap: 30px;
+  }
+
+  .pitch > * + * {
+    margin-top: 30px;
+  }
+
+  .book-link {
+    margin-top: 10px;
+  }
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  /* On phones a question sits on its answer, with room before the next. */
+  .question {
+    margin-bottom: 20px;
+  }
+
+  @media (width >= 1024px) {
+    .pitch > * + * {
+      margin-top: 0;
+    }
+
+    /* One line each, like the home page lists. */
+    .question {
+      margin-bottom: 10px;
+    }
+  }
+</style>

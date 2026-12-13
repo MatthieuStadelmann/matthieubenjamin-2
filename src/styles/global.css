@@ -46,6 +46,11 @@
 
     --gutter: 15px;
     --header-h: 50px;
+
+    /* What the opening cover leaves of the screen under it: its caption line
+       (Pre-order on Bandcamp) and a margin. The player dock is as tall, so on
+       the opening screen its edge lies on the caption's rule. */
+    --cover-caption-h: 60px;
     --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-mono: 'ABC Areal Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -194,7 +199,7 @@
     grid-column: span 12;
   }
 
-  /* The site's one text action style (See the flyer archive, Pre-order on Bandcamp,
+  /* The site's one text action style (See the flyers, Pre-order on Bandcamp,
      Watch on YouTube, Book a class…): a link at body size, even inside small
      print, grey and white with an underline on hover like any link; no arrow. */
   .action-link {

@@ -2,6 +2,17 @@
   command = "npm run build"
   publish = "dist"
 
+# Classes and flyers were pages of their own; now sections of the home page.
+[[redirects]]
+  from = "/classes"
+  to = "/#classes"
+  status = 301
+
+[[redirects]]
+  from = "/flyers"
+  to = "/#flyers"
+  status = 301
+
 [build.environment]
   NODE_VERSION = "22"
 

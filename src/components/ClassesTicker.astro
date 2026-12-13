@@ -7,23 +7,18 @@
  * or focused, and stays still for visitors who ask for less motion. Rendered
  * by the Header.
  *
- * On the classes page it is pinned: always there from the top, only the quotes
- * (the page says the rest), no link and no ×; the page starts below it.
- * Everywhere else it slides in once the visitor has scrolled past the opening
- * screen, opens with what the classes are and links to the classes page. The ×
- * hides it until the next visit: for the rest of this browser tab, reloads
+ * It slides in once the visitor has scrolled past the opening screen, opens
+ * with what the classes are and links to the Production classes section. The
+ * × hides it until the next visit: for the rest of this browser tab, reloads
  * included; a new tab or a later visit shows it again. Without JavaScript it
- * never shows there.
+ * never shows.
  */
 import PixelSmiley from './PixelSmiley.astro';
 import { classesIntro, students } from '../data/classes';
 
-const pinned = Astro.url.pathname.startsWith('/classes');
-
 const topic = 'Student feedback:';
 const quotes = students.map((s) => ({ topic, text: `“${s.quote}”`, name: s.name }));
-const items = pinned ? quotes : [{ topic: '', text: classesIntro, name: '' }, ...quotes];
-const Line = pinned ? 'div' : 'a';
+const items = [{ topic: '', text: classesIntro, name: '' }, ...quotes];
 
 // The line loops by sliding one copy of the items; a second copy follows it so
 // it never runs out. One copy is far wider than any screen.
@@ -34,12 +29,8 @@ const characters = items.reduce((sum, item) => sum + item.topic.length + item.te
 const seconds = Math.round(characters * 0.2);
 ---
 
-<div class:list={['ticker-bar', { pinned }]} data-shown={pinned ? undefined : 'false'}>
-  <Line
-    class="ticker"
-    href={pinned ? undefined : '/classes/'}
-    aria-label={pinned ? undefined : 'Production classes: what students say'}
-  >
+<div class="ticker-bar" data-shown="false">
+  <a class="ticker" href="/#classes" aria-label="Production classes: what students say">
     <span class="track" style={`--duration: ${seconds}s`}>
       {copies.map((copy) => (
         <span class="copy" aria-hidden={copy > 0 ? 'true' : undefined}>
@@ -54,8 +45,8 @@ const seconds = Math.round(characters * 0.2);
         </span>
       ))}
     </span>
-  </Line>
-  {!pinned && <button class="close" type="button" aria-label="Hide the classes ticker">×</button>}
+  </a>
+  <button class="close" type="button" aria-label="Hide the classes ticker">×</button>
 </div>
 
 <style>
@@ -70,19 +61,13 @@ const seconds = Math.round(characters * 0.2);
   }
 
   /* While the band can show, menu links land a section below it, not under it. */
-  :global(html:is(.has-ticker, :has(.ticker-bar.pinned))) {
+  :global(html.has-ticker) {
     scroll-padding-top: calc(var(--header-h) + var(--ticker-h));
-  }
-
-  /* Pinned, the band covers the top of the page from the start: the page
-     starts below it. */
-  :global(body:has(.ticker-bar.pinned) main) {
-    padding-top: var(--ticker-h);
   }
 
   /* Hangs under the menu bar, over the page (nothing below moves when it
      arrives), edge to edge. Hidden until the script says the opening screen is
-     past, or always shown when pinned; hidden also takes it out of the tab
+     past; hidden also takes it out of the tab
      order. Below the mobile menu. */
   .ticker-bar {
     position: absolute;
@@ -100,7 +85,7 @@ const seconds = Math.round(characters * 0.2);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
 
-  .ticker-bar:is(.pinned, [data-shown='true']) {
+  .ticker-bar[data-shown='true'] {
     visibility: visible;
     opacity: 1;
     transform: none;
@@ -195,7 +180,7 @@ const seconds = Math.round(characters * 0.2);
 </style>
 
 <script>
-  const bar = document.querySelector<HTMLElement>('.ticker-bar:not(.pinned)');
+  const bar = document.querySelector<HTMLElement>('.ticker-bar');
   // sessionStorage lasts as long as the tab: that is "until the next visit".
   const storageKey = 'classes-ticker-hidden';
 

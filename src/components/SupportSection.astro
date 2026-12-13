@@ -1,11 +1,15 @@
 ---
-/** Supported by: the mixes that played Matthieu's tracks, one row each (year, DJ, where, which track). */
+/** Supports: the mixes that played Matthieu's tracks, one row each (year, DJ, where, which track). */
 import Row from './Row.astro';
+import SectionMark from './SectionMark.astro';
 import { support } from '../data/support';
 ---
 
 <section id="support" class="section">
-  <h2 class="section-title full-rule">Supported by</h2>
+  <h2 class="section-title full-rule">
+    Supports
+    <SectionMark mark="soundcloud" hint="Every mix opens on SoundCloud" />
+  </h2>
 
   <ul class="list">
     {support.map((s) => <Row first={s.year} title={s.dj} href={s.url} third={s.show} fourth={s.track} />)}

@@ -1,50 +1,40 @@
 ---
 import ClassesTicker from './ClassesTicker.astro';
 import PixelHeart from './PixelHeart.astro';
-import { bookings, site, type Booking } from '../data/site';
+import { bookings, site } from '../data/site';
 
 interface Props {
   /** True on the one-pager: section links stay in-page anchors. */
   home?: boolean;
-  /** The menu's booking button, when a page has its own (Book a class on /classes/). */
-  booking?: Booking;
 }
 
-/** The site's main call to action: last in the menu, the white box with the pink pixel heart (global .booking). */
-const { home = true, booking = bookings.gig } = Astro.props;
+const { home = true } = Astro.props;
 
-/** The other labels, invisible in the same spot, so the button keeps the width of the longest. */
-const otherBookingLabels = Object.values(bookings)
-  .map((b) => b.label)
-  .filter((label) => label !== booking.label);
+/** The site's main call to action: last in the menu, the white box with the pink pixel heart (global .booking). */
+const booking = bookings.gig;
 
 const base = home ? '' : '/';
 
 const sections = [
   { label: 'About', href: '#about' },
   { label: 'Label', href: '#label' },
-  { label: 'Dates', href: '#dates' },
   { label: 'Mixes', href: '#mixes' },
+  { label: 'Dates', href: '#dates' },
   { label: 'Discography', href: '#discography' },
+  { label: 'Classes', href: '#classes' },
+  { label: 'Flyers', href: '#flyers' },
 ];
 
-const nav = [
-  ...sections.map((item) => ({ ...item, href: base + item.href })),
-  { label: 'Classes', href: '/classes/' },
-  { label: 'Flyers', href: '/flyers/' },
-];
-
-/** The page we're on (Classes, Flyers) is underlined in the menu; on the one-pager the script below underlines the section in view. */
-const currentPage = (href: string) => (href === Astro.url.pathname ? 'page' : undefined);
+const nav = sections.map((item) => ({ ...item, href: base + item.href }));
 ---
 
 <header class="header">
   <div class="bar full-rule">
     <a class="brand" href={home ? '#top' : '/'}>{site.name}</a>
     <nav class="nav" aria-label="Primary">
-      {nav.map((item) => <a href={item.href} aria-current={currentPage(item.href)}>{item.label}</a>)}
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
       <a class="booking" href={booking.href}>
-        <span class="booking-label"><span>{booking.label}</span>{otherBookingLabels.map((label) => <span class="width-keeper" aria-hidden="true">{label}</span>)}</span>
+        {booking.label}
         <PixelHeart />
       </a>
     </nav>
@@ -59,10 +49,10 @@ const currentPage = (href: string) => (href === Astro.url.pathname ? 'page' : un
 
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
     <ul>
-      {nav.map((item) => <li><a href={item.href} aria-current={currentPage(item.href)}>{item.label}</a></li>)}
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       <li>
         <a class="booking" href={booking.href}>
-          <span class="booking-label"><span>{booking.label}</span>{otherBookingLabels.map((label) => <span class="width-keeper" aria-hidden="true">{label}</span>)}</span>
+          {booking.label}
           <PixelHeart scale={3} />
         </a>
       </li>
@@ -104,29 +94,13 @@ const currentPage = (href: string) => (href === Astro.url.pathname ? 'page' : un
     padding: 0 10px;
   }
 
-  /* Underlined on hover, and for where we are: the current page, or on the
-     one-pager the section in view. */
+  /* Underlined on hover, and for the section in view (the script below). */
   .nav a:is(:hover, :focus-visible),
   :is(.nav, .mobile-menu) a[aria-current] {
     text-decoration: underline;
   }
 
-  /* Booking: the site's main action, styled in global.css; here where it
-     sits, and its labels all in one grid cell with only the current one
-     visible, so the button is as wide as the longest on every page. */
-  .booking-label {
-    display: inline-grid;
-    justify-items: center;
-  }
-
-  .booking-label > * {
-    grid-area: 1 / 1;
-  }
-
-  .width-keeper {
-    visibility: hidden;
-  }
-
+  /* Booking: the site's main action, styled in global.css; here where it sits. */
   .nav .booking {
     margin-left: 10px;
   }

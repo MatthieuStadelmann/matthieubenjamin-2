@@ -1,36 +1,45 @@
 ---
-import Base from '../layouts/Base.astro';
+/**
+ * Flyers: every gig flyer, newest first, in masonry columns, last on the home
+ * page. The featured ones (Jeff Mills) come right after the newest row, high
+ * up without pushing the latest nights down. A click opens one full screen in
+ * a carousel. The thumbnails load only as they scroll near, so they don't
+ * weigh on the page. Each flyer is a button, not a link to its image: hovered,
+ * a link puts its address in the browser's corner, right over the dock's
+ * player; without JavaScript the thumbnails show, without the carousel.
+ */
 import { flyers } from '../data/flyers';
-import { site } from '../data/site';
 
-const first = flyers[flyers.length - 1].date.slice(-4);
+/** The newest flyers that keep the first row, before the featured ones: a row on desktop. */
+const newestUpFront = 3;
+const rest = flyers.filter((f) => !f.featured);
+const inGridOrder = [...rest.slice(0, newestUpFront), ...flyers.filter((f) => f.featured), ...rest.slice(newestUpFront)];
 ---
 
-<Base title={`Flyers — ${site.name}`} description={`Flyers from ${site.name}'s gigs since ${first}.`} home={false}>
-  <section class="section">
-    <h1 class="sr-only">Flyers</h1>
-    <div class="flyers">
-      {flyers.map((f, i) => (
-        <a
-          class="flyer"
-          data-index={i}
-          href={`/images/flyers/${f.slug}.webp`}
-          data-ratio={f.width / f.height}
-          data-series={f.series}
-          data-caption={`${f.date} · ${f.event} · ${[f.venue, f.city].filter(Boolean).join(', ')}`}
-        >
-          <img
-            src={`/images/flyers/${f.slug}-thumb.webp`}
-            alt={`Flyer: ${f.event}, ${f.venue}, ${f.date}`}
-            width={f.width}
-            height={f.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-      ))}
-    </div>
-  </section>
+<section id="flyers" class="section">
+  <h2 class="section-title full-rule">Flyers</h2>
+  <div class="flyers">
+    {inGridOrder.map((f, i) => (
+      <button
+        type="button"
+        class="flyer"
+        data-index={i}
+        data-full={`/images/flyers/${f.slug}.webp`}
+        data-ratio={f.width / f.height}
+        data-series={f.series}
+        data-caption={`${f.date} · ${f.event} · ${[f.venue, f.city].filter(Boolean).join(', ')}`}
+      >
+        <img
+          src={`/images/flyers/${f.slug}-thumb.webp`}
+          alt={`Flyer: ${[f.event, f.venue, f.date].filter(Boolean).join(', ')}`}
+          width={f.width}
+          height={f.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    ))}
+  </div>
 
   <dialog class="lightbox" aria-label="Flyers">
     <div class="lightbox-top full-rule">
@@ -43,25 +52,22 @@ const first = flyers[flyers.length - 1].date.slice(-4);
       <button class="lightbox-nav lightbox-next" type="button" aria-label="Next flyer">→</button>
     </div>
     <p class="lightbox-caption"></p>
-  </dialog>
-</Base>
+  </dialog></section>
 
 <style>
   /* Masonry: flyers only, each at its own shape. Without JavaScript the flyers
      flow in plain CSS columns; the script below re-deals them left to right
-     into the shortest column, so the newest stay at the top. The page opens
-     on them, with no visible title (the menu says where we are), one gutter
-     below the menu, as between the columns. */
+     into the shortest column, so the newest stay at the top. */
   .flyers {
     --cols: 3;
 
-    padding-top: var(--gutter);
     columns: var(--cols);
     column-gap: var(--gutter);
   }
 
   .flyer {
     display: block;
+    width: 100%;
     margin-bottom: var(--gutter);
     break-inside: avoid;
     cursor: zoom-in;
@@ -72,9 +78,11 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     height: auto;
   }
 
+  /* The columns all reach the tallest one's end: a shorter one spreads the
+     difference over its gaps (a few pixels each, once the script has evened
+     them out), so the grid finishes on one line. */
   .flyers.is-masonry {
     display: flex;
-    align-items: flex-start;
     gap: var(--gutter);
     columns: auto;
   }
@@ -84,6 +92,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     min-width: 0;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: var(--gutter);
   }
 
@@ -200,39 +209,73 @@ const first = flyers[flyers.length - 1].date.slice(-4);
   // column where it would land near another of its series: in the same or the
   // next column, less than a column's width below it. Side by side or stacked,
   // two look-alikes read as a duplicate.
+  // The last few (the oldest) are dealt to wherever the columns end closest
+  // together, every way tried; the CSS spreads what's left over their gaps.
   const grid = document.querySelector<HTMLElement>('.flyers');
 
   if (grid) {
-    const items = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.flyer'));
+    const items = Array.from(grid.querySelectorAll<HTMLButtonElement>('.flyer'));
+    /** How many of the oldest flyers are dealt to even out the columns' ends: 3^7 ways to try at most. */
+    const dealtToEvenOut = 7;
     let current = 0;
+
+    type Placed = { series: string; col: number; bottom: number };
+    // Heights in column widths: a flyer adds 1 / its ratio, plus the gap.
+    const heightOf = (item: HTMLElement) => 1 / Number(item.dataset.ratio || 1) + 0.03;
+    const nearLookAlike = (placed: Placed[], series: string | undefined, col: number, top: number) =>
+      Boolean(series) && placed.some((p) => p.series === series && Math.abs(p.col - col) <= 1 && top - p.bottom < 1);
 
     const layout = () => {
       const cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 1;
       if (cols === current) return;
       current = cols;
 
+      const heights = new Array(cols).fill(0);
+      const placed: Placed[] = [];
+      const columnOf: number[] = [];
+      const place = (i: number, col: number) => {
+        columnOf[i] = col;
+        heights[col] += heightOf(items[i]);
+        const series = items[i].dataset.series;
+        if (series) placed.push({ series, col, bottom: heights[col] });
+      };
+
+      const tail = Math.min(dealtToEvenOut, items.length);
+      items.slice(0, items.length - tail).forEach((item, i) => {
+        const all = heights.map((top, col) => ({ top, col }));
+        const open = all.filter(({ top, col }) => !nearLookAlike(placed, item.dataset.series, col, top));
+        place(i, (open.length ? open : all).reduce((a, b) => (b.top < a.top ? b : a)).col);
+      });
+
+      // Every way to deal the tail; keep the one whose columns end closest.
+      let best: number[] = [];
+      let bestSpread = Infinity;
+      const tried = new Array(tail).fill(0);
+      for (let n = 0; n < cols ** tail; n++) {
+        for (let k = 0, rest = n; k < tail; k++, rest = Math.floor(rest / cols)) tried[k] = rest % cols;
+        const ends = [...heights];
+        const seriesSoFar = [...placed];
+        let allowed = true;
+        tried.forEach((col, k) => {
+          const item = items[items.length - tail + k];
+          if (nearLookAlike(seriesSoFar, item.dataset.series, col, ends[col])) allowed = false;
+          ends[col] += heightOf(item);
+          if (item.dataset.series) seriesSoFar.push({ series: item.dataset.series, col, bottom: ends[col] });
+        });
+        const spread = Math.max(...ends) - Math.min(...ends);
+        if (allowed && spread < bestSpread) {
+          bestSpread = spread;
+          best = [...tried];
+        }
+      }
+      best.forEach((col, k) => place(items.length - tail + k, col));
+
       const columns = Array.from({ length: cols }, () => {
         const col = document.createElement('div');
         col.className = 'col';
         return col;
       });
-      // Heights in column widths: a flyer adds 1 / its ratio, plus the gap.
-      const heights = new Array(cols).fill(0);
-      const placedInSeries: { series: string; col: number; bottom: number }[] = [];
-
-      items.forEach((item) => {
-        const series = item.dataset.series;
-        const all = heights.map((top, col) => ({ top, col }));
-        const nearLookAlike = ({ top, col }: { top: number; col: number }) =>
-          placedInSeries.some((p) => p.series === series && Math.abs(p.col - col) <= 1 && top - p.bottom < 1);
-        const open = series ? all.filter((c) => !nearLookAlike(c)) : all;
-        const { col } = (open.length ? open : all).reduce((a, b) => (b.top < a.top ? b : a));
-
-        columns[col].append(item);
-        heights[col] += 1 / Number(item.dataset.ratio || 1) + 0.03;
-        if (series) placedInSeries.push({ series, col, bottom: heights[col] });
-      });
-
+      items.forEach((item, i) => columns[columnOf[i]].append(item));
       grid.replaceChildren(...columns);
       grid.classList.add('is-masonry');
     };
@@ -241,37 +284,36 @@ const first = flyers[flyers.length - 1].date.slice(-4);
     window.addEventListener('resize', layout);
   }
 
-  // Carousel through every flyer, newest first, whatever column it sits in.
+  // Carousel through every flyer in the grid's order, whatever column it sits in.
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.flyer')).sort(
+  const flyers = Array.from(document.querySelectorAll<HTMLButtonElement>('.flyer')).sort(
     (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
   );
 
-  if (dialog && links.length && typeof dialog.showModal === 'function') {
+  if (dialog && flyers.length && typeof dialog.showModal === 'function') {
     const big = dialog.querySelector('img')!;
     const caption = dialog.querySelector('.lightbox-caption')!;
     const count = dialog.querySelector('.lightbox-count')!;
     let index = 0;
 
     const preload = (i: number) => {
-      const link = links[(i + links.length) % links.length];
-      new Image().src = link.href;
+      const flyer = flyers[(i + flyers.length) % flyers.length];
+      new Image().src = flyer.dataset.full!;
     };
 
     const show = (i: number) => {
-      index = (i + links.length) % links.length;
-      const link = links[index];
-      big.src = link.href;
-      big.alt = link.querySelector('img')?.alt ?? '';
-      caption.textContent = link.dataset.caption ?? '';
-      count.textContent = `${index + 1} / ${links.length}`;
+      index = (i + flyers.length) % flyers.length;
+      const flyer = flyers[index];
+      big.src = flyer.dataset.full!;
+      big.alt = flyer.querySelector('img')?.alt ?? '';
+      caption.textContent = flyer.dataset.caption ?? '';
+      count.textContent = `${index + 1} / ${flyers.length}`;
       preload(index + 1);
       preload(index - 1);
     };
 
-    links.forEach((link, i) => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
+    flyers.forEach((flyer, i) => {
+      flyer.addEventListener('click', () => {
         show(i);
         dialog.showModal();
       });

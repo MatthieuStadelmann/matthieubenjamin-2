@@ -1,14 +1,18 @@
 ---
 /**
- * HÖR set. Shows YouTube's thumbnail and only loads the YouTube player on click
- * (fast page, no YouTube cookies until the visitor asks for it).
+ * HÖR set. Shows the video's thumbnail and only loads the YouTube player on click
+ * (fast page, no YouTube cookies until the visitor asks for it). The thumbnail
+ * is a copy in public/images/, YouTube's own 1280×720 one: fetched from
+ * YouTube, it would hand every visitor's IP address to Google before anyone
+ * clicks. Playing it pauses a mix in the dock, and a mix starting pauses it
+ * (oneSoundAtATime).
  * V2: drop a short muted loop at /public/video/hor-loop.mp4 and set `loop` below.
  */
 import { featuredSet } from '../data/site';
 
 const { youtubeId, title, subtitle } = featuredSet;
 const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
-const poster = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+const poster = '/images/hor-berlin-set.webp';
 const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 ---
 
@@ -18,7 +22,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
   <div class="player" data-youtube-id={youtubeId}>
     {loop
       ? <video class="media" src={loop} poster={poster} autoplay muted loop playsinline aria-hidden="true"></video>
-      : <img class="media" src={poster} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
+      : <img class="media" src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
     <button class="play" type="button" aria-label={`Play ${title} on YouTube`}>
       <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2 L26 16 L3 30 Z" fill="currentColor" /></svg>
     </button>
@@ -85,16 +89,71 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 </style>
 
 <script>
+  import { announceSoundStarted, onOtherSoundStarted } from '../utils/oneSoundAtATime';
+
+  /** Where the player loads from, and the only sender its messages are taken from. */
+  const youtubeOrigin = 'https://www.youtube-nocookie.com';
+  /** YouTube's player state for "playing". */
+  const playing = 1;
+
   document.querySelectorAll<HTMLElement>('.player[data-youtube-id]').forEach((player) => {
     const button = player.querySelector('button');
     button?.addEventListener('click', () => {
       const id = player.dataset.youtubeId;
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      // enablejsapi: the player says when it plays, and pauses when told to
+      // (a mix starting in the dock), through messages; no YouTube script.
+      iframe.src = `${youtubeOrigin}/embed/${id}?autoplay=1&rel=0&enablejsapi=1`;
       iframe.title = 'Matthieu Benjamin at HÖR Berlin';
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       player.replaceChildren(iframe);
+      announceSoundStarted('video');
+
+      const tell = (message: object) => iframe.contentWindow?.postMessage(JSON.stringify(message), youtubeOrigin);
+      const pause = () => tell({ event: 'command', func: 'pauseVideo', args: [] });
+
+      // The player only reports once asked to: ask until it answers.
+      let answered = false;
+      let asks = 0;
+      const askToReport = () => {
+        if (answered || asks++ > 20) return;
+        tell({ event: 'listening', id: 'hor-set', channel: 'widget' });
+        setTimeout(askToReport, 250);
+      };
+      iframe.addEventListener('load', askToReport);
+
+      // A mix started while the player was still loading: it would start
+      // anyway (autoplay), so it pauses as soon as it does.
+      let pauseOnStart = false;
+      let lastState: number | undefined;
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== youtubeOrigin || event.source !== iframe.contentWindow) return;
+        answered = true;
+        let data: { event?: string; info?: number | { playerState?: number } };
+        try {
+          data = JSON.parse(event.data);
+        } catch {
+          return;
+        }
+        const state = typeof data.info === 'number' ? data.info : data.info?.playerState;
+        // Progress updates can repeat the state: only a change counts.
+        if (state === undefined || state === lastState) return;
+        lastState = state;
+        if (state !== playing) return;
+        if (pauseOnStart) {
+          pauseOnStart = false;
+          pause();
+        } else {
+          announceSoundStarted('video');
+        }
+      });
+
+      onOtherSoundStarted('video', () => {
+        if (!answered) pauseOnStart = true;
+        pause();
+      });
     });
   });
 </script>

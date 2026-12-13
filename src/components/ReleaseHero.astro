@@ -40,7 +40,7 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
   /* Every height is set explicitly: Safari doesn't resolve a percentage height
      on the logo reliably, which made it spill past the hero on iPhone. */
   .hero {
-    --hero-h: clamp(520px, calc(100svh - var(--header-h) - 60px), 1100px);
+    --hero-h: clamp(520px, calc(100svh - var(--header-h) - var(--cover-caption-h)), 1100px);
     --pad-top: 20px;
     --pad-bottom: 25px;
 

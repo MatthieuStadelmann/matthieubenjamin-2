@@ -1,7 +1,9 @@
 ---
 import Row from './Row.astro';
+import SectionMark from './SectionMark.astro';
 import { mixes } from '../data/mixes';
 import type { MixKind } from '../data/types';
+import { soundcloudPlayerUrl } from '../utils/soundcloudPlayerUrl';
 
 const groups: { kind: MixKind; label: string }[] = [
   { kind: 'club', label: 'Club recordings' },
@@ -10,7 +12,10 @@ const groups: { kind: MixKind; label: string }[] = [
 ---
 
 <section id="mixes" class="section">
-  <h2 class="section-title full-rule">Mixes</h2>
+  <h2 class="section-title full-rule">
+    Mixes
+    <SectionMark mark="headphones" hint="The mixes play here" />
+  </h2>
 
   {groups.map(({ kind, label }) => {
     const items = mixes.filter((m) => m.kind === kind);
@@ -18,7 +23,7 @@ const groups: { kind: MixKind; label: string }[] = [
       <>
         <h3>{label}</h3>
         <ul class="list">
-          {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} />)}
+          {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} playerUrl={soundcloudPlayerUrl(m.url)} />)}
         </ul>
       </>
     );

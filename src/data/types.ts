@@ -20,7 +20,7 @@ export interface Release {
   /** Catalogue number or format; empty when unknown. */
   catalog: string;
   kind: ReleaseKind;
-  /** Bandcamp or SoundCloud. */
+  /** The release's Bandcamp page. */
   url: Url;
 }
 
@@ -44,9 +44,11 @@ export interface Mix {
   length: string;
   kind: MixKind;
   url: Url;
+  /** One of the favourites the player dock has ready to play on arrival, picked at random per visit. */
+  favourite?: boolean;
 }
 
-/** A flyer on the Flyers page. Files live in public/images/flyers/<slug>.webp and <slug>-thumb.webp. */
+/** A flyer in the Flyers section of the home page. Files live in public/images/flyers/<slug>.webp and <slug>-thumb.webp. */
 export interface Flyer {
   date: string;
   event: string;
@@ -56,7 +58,7 @@ export interface Flyer {
   /** Thumbnail size in pixels, so the grid doesn't jump while images load. */
   width: number;
   height: number;
-  /** Shown larger than the rest of its row. */
+  /** Comes up high in the Flyers section, right after the newest row, whatever its date: the big nights (Jeff Mills). */
   featured?: boolean;
   /** Event series whose flyers look alike (e.g. GRANUM): the grid never stacks two of them. */
   series?: string;
