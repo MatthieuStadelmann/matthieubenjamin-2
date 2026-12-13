@@ -1,0 +1,242 @@
+---
+/**
+ * What students say about the production classes, as an announcement ticker
+ * docked under the menu: a slim pink band that runs without stopping. Every
+ * quote says what it is about ("Student feedback: …"), so a visitor who looks
+ * at any moment knows. A pixel smiley opens each item. It stops while hovered
+ * or focused, and stays still for visitors who ask for less motion. Rendered
+ * by the Header.
+ *
+ * On the classes page it is pinned: always there from the top, only the quotes
+ * (the page says the rest), no link and no ×; the page starts below it.
+ * Everywhere else it slides in once the visitor has scrolled past the opening
+ * screen, opens with what the classes are and links to the classes page. The ×
+ * hides it until the next visit: for the rest of this browser tab, reloads
+ * included; a new tab or a later visit shows it again. Without JavaScript it
+ * never shows there.
+ */
+import PixelSmiley from './PixelSmiley.astro';
+import { classesIntro, students } from '../data/classes';
+
+const pinned = Astro.url.pathname.startsWith('/classes');
+
+const topic = 'Student feedback:';
+const quotes = students.map((s) => ({ topic, text: `“${s.quote}”`, name: s.name }));
+const items = pinned ? quotes : [{ topic: '', text: classesIntro, name: '' }, ...quotes];
+const Line = pinned ? 'div' : 'a';
+
+// The line loops by sliding one copy of the items; a second copy follows it so
+// it never runs out. One copy is far wider than any screen.
+const copies = [0, 1];
+
+// Same reading speed whatever the text: about five characters a second.
+const characters = items.reduce((sum, item) => sum + item.topic.length + item.text.length + item.name.length, 0);
+const seconds = Math.round(characters * 0.2);
+---
+
+<div class:list={['ticker-bar', { pinned }]} data-shown={pinned ? undefined : 'false'}>
+  <Line
+    class="ticker"
+    href={pinned ? undefined : '/classes/'}
+    aria-label={pinned ? undefined : 'Production classes: what students say'}
+  >
+    <span class="track" style={`--duration: ${seconds}s`}>
+      {copies.map((copy) => (
+        <span class="copy" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {items.map((item) => (
+            <span class="item">
+              <PixelSmiley />
+              {item.topic && <span>{item.topic}</span>}
+              <span>{item.text}</span>
+              {item.name && <span class="name">{item.name}</span>}
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  </Line>
+  {!pinned && <button class="close" type="button" aria-label="Hide the classes ticker">×</button>}
+</div>
+
+<style>
+  :global(:root) {
+    --ticker-h: 44px;
+  }
+
+  @media (width <= 700px) {
+    :global(:root) {
+      --ticker-h: 40px;
+    }
+  }
+
+  /* While the band can show, menu links land a section below it, not under it. */
+  :global(html:is(.has-ticker, :has(.ticker-bar.pinned))) {
+    scroll-padding-top: calc(var(--header-h) + var(--ticker-h));
+  }
+
+  /* Pinned, the band covers the top of the page from the start: the page
+     starts below it. */
+  :global(body:has(.ticker-bar.pinned) main) {
+    padding-top: var(--ticker-h);
+  }
+
+  /* Hangs under the menu bar, over the page (nothing below moves when it
+     arrives), edge to edge. Hidden until the script says the opening screen is
+     past, or always shown when pinned; hidden also takes it out of the tab
+     order. Below the mobile menu. */
+  .ticker-bar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    height: var(--ticker-h);
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--fg);
+    background: var(--pink);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+
+  .ticker-bar:is(.pinned, [data-shown='true']) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* White capitals on the pink; hover only pauses it (below). */
+  .ticker {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--fg);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .ticker:is(:hover, :focus-visible) {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  /* The band is wider than the screen: draw the focus ring inside it. */
+  .ticker:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: classes-ticker var(--duration) linear infinite;
+  }
+
+  .ticker:is(:hover, :focus-visible) .track {
+    animation-play-state: paused;
+  }
+
+  .copy {
+    display: flex;
+  }
+
+  /* Smiley, what it's about, the words, then the student's name in mono. */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding-right: 1.5em;
+  }
+
+  /* Names keep the artist's own styling (art.ic, eaien), whatever the case
+     around them. */
+  .name {
+    font-family: var(--font-mono);
+    font-size: calc(14rem / 18);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* In the right corner, under the burger on phones; never scrolls. */
+  .close {
+    flex-shrink: 0;
+    width: 44px;
+    font-size: calc(24rem / 18);
+    line-height: 1;
+  }
+
+  .close:is(:hover, :focus-visible) {
+    color: var(--muted);
+  }
+
+  .close:focus-visible {
+    outline-offset: -4px;
+  }
+
+  @keyframes classes-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Less motion asked: the line stands still, showing the start. */
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+
+    .copy + .copy {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.ticker-bar:not(.pinned)');
+  // sessionStorage lasts as long as the tab: that is "until the next visit".
+  const storageKey = 'classes-ticker-hidden';
+
+  const wasHidden = () => {
+    try {
+      return sessionStorage.getItem(storageKey) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  if (bar && wasHidden()) {
+    bar.remove();
+  } else if (bar) {
+    const root = document.documentElement;
+    root.classList.add('has-ticker');
+
+    // Past the opening screen: on the home page, once the release hero has
+    // gone up under the menu; elsewhere, after half a screen of scrolling.
+    const hero = document.getElementById('release');
+    const headerHeight = () => bar.offsetParent?.getBoundingClientRect().height ?? 0;
+    const update = () => {
+      const past = hero ? hero.getBoundingClientRect().bottom <= headerHeight() : window.scrollY > window.innerHeight / 2;
+      bar.dataset.shown = String(past);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    bar.querySelector('.close')?.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch {
+        // Storage blocked: hidden for this page only.
+      }
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      root.classList.remove('has-ticker');
+      bar.remove();
+    });
+  }
+</script>

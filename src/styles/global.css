@@ -42,6 +42,7 @@
     --surface: #111;
     --red: #e2404f;
     --green: #2f8f5b;
+    --pink: #c9356f; /* The red's family, a little cooler; dark enough for white text (5:1). */
 
     --gutter: 15px;
     --header-h: 50px;
@@ -250,13 +251,11 @@
     .align-right-desktop { text-align: right; }
   }
 
-  /* Phones: hairlines run edge to edge (like Bandcamp), text keeps its gutter.
-     Use it inside an element padded by the gutter. */
-  @media (width <= 700px) {
-    .full-rule {
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-    }
+  /* Hairlines run edge to edge, like the classes ticker between them; text
+     keeps its gutter. Use it inside an element padded by the gutter. */
+  .full-rule {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
   }
 
   .sr-only {

@@ -1,0 +1,111 @@
+---
+/**
+ * Production classes, the full page: what they are, the common questions,
+ * then a link to book one. What students say runs in the ticker under the
+ * menu, pinned on this page.
+ * The questions stay open, one hairline row each: the question in capitals on
+ * the left third, the answer on the right, like the Le Bloc page of La
+ * Gravière. Search engines get them as an FAQPage.
+ */
+import Base from '../layouts/Base.astro';
+import { classesIntro, classesQuestions } from '../data/classes';
+import { site } from '../data/site';
+
+const faq = {
+  '@type': 'FAQPage',
+  mainEntity: classesQuestions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+---
+
+<Base title={`Production classes — ${site.name}`} description={`${classesIntro} With ${site.name}.`} home={false} structuredData={[faq]}>
+  <section class="section">
+    <h1 class="section-title full-rule">Production classes</h1>
+
+    <p class="intro">{classesIntro}</p>
+
+    <h2 class="sr-only">Questions</h2>
+    <dl class="questions">
+      {classesQuestions.map(({ question, answer }) => (
+        <div class="question full-rule">
+          <dt>{question}</dt>
+          <dd>{answer}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="book-row">
+      <a class="book" href={`mailto:${site.email}?subject=Production%20classes`}>Book a class</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 30px;
+  }
+
+  /* Questions: hairline rows across the whole width, the question in capitals
+     (like the ticker) above its answer; on desktop the question takes the left
+     4 of the site's 12 columns and the answer the rest, on the same line. */
+  .questions {
+    margin: 10px 0 0;
+  }
+
+  .question {
+    display: grid;
+    gap: 5px;
+    padding-block: 12px 20px;
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    border-top: 1px solid var(--rule);
+  }
+
+  .question:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  dd {
+    max-width: 40em;
+    margin: 0;
+  }
+
+  @media (width >= 1024px) {
+    .question {
+      grid-template-columns: 4fr 8fr;
+      align-items: baseline;
+      gap: 0;
+    }
+
+    dt {
+      padding-right: 30px;
+      font-size: calc(28rem / 18);
+    }
+  }
+
+  /* The page's one action: white and underlined from the start, where other
+     links are grey until hovered; grey on hover. */
+  .book-row {
+    margin-top: 30px;
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+  }
+
+  .book {
+    color: var(--fg);
+    text-decoration: underline;
+  }
+
+  .book:is(:hover, :focus-visible) {
+    color: var(--muted);
+  }
+</style>

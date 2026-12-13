@@ -50,3 +50,26 @@ export const students: Student[] = [
     quote: 'Matthieu provided great insights into his production process, from creative ideation to technical mixing techniques. His demeanour was approachable, passionate and encouraging!',
   },
 ];
+
+/**
+ * The questions on /classes/, in the order shown. Only facts Matthieu has
+ * confirmed; add his answers here as they come (level, topics, session length…).
+ */
+export const classesQuestions: { question: string; answer: string }[] = [
+  {
+    question: 'Online or in person?',
+    answer: 'Online, one-on-one.',
+  },
+  {
+    question: 'Which software?',
+    answer: 'Ableton Live.',
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'On request: write and you’ll get the price.',
+  },
+  {
+    question: 'How do I book?',
+    answer: 'By email, with “Book a class” below. Say where you’re at with production and what you’d like to work on.',
+  },
+];
