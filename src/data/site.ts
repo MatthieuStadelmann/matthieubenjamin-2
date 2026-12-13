@@ -34,7 +34,7 @@ export const featuredSet = {
 
 export const bio: string[] = [
   'Matthieu Benjamin is a Swiss techno DJ and producer based in Berlin. Driven by a search for rare and unconventional sounds, he plays and produces dark, atmospheric and psychedelic techno. His path took a decisive turn in 2019, when he started playing Swiss clubs and founded Temporal Variation.',
-  'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin, and is a resident of the Zurich label Adroit. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
+  'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
   'As a producer, he has released on Olympian, Newrhythmic, Illegal Alien, Anaøh, Immaterial.Archives, Eclectic Limited and Adroit, with close to 50 tracks out in a single year. His music has been played at Awakenings, Berghain, Fabric and Bassiani, and supported by Richie Hawtin, DVS1, Rødhåd, Adriana Lopez, Kr!z and Laurent Garnier.',
   'Temporal Variation began as an event series and grew into a label run as a space for collaboration. Its next release is his own EP, Between the Devil and the Deep, out on 15 January 2027.',
 ];
