@@ -16,6 +16,17 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Every page: no other site may show it in a frame, files are read as the type
+# they're served as, other sites see only the domain a visitor came from, and
+# the page can't ask for the camera, microphone or location.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
