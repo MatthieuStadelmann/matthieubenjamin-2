@@ -16,6 +16,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
           data-index={i}
           href={`/images/flyers/${f.slug}.webp`}
           data-ratio={f.width / f.height}
+          data-series={f.series}
           data-caption={`${f.date} · ${f.event} · ${[f.venue, f.city].filter(Boolean).join(', ')}`}
         >
           <img
@@ -32,7 +33,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
   </section>
 
   <dialog class="lightbox" aria-label="Flyers">
-    <div class="lightbox-top">
+    <div class="lightbox-top full-rule">
       <span class="lightbox-count" aria-live="polite"></span>
       <button class="lightbox-close" type="button" aria-label="Close">Close</button>
     </div>
@@ -197,6 +198,10 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 
 <script>
   // Deal the flyers into columns, each one going to the shortest column so far.
+  // A flyer from a series (look-alike designs, like the two GRANUMs) skips any
+  // column where it would land near another of its series: in the same or the
+  // next column, less than a column's width below it. Side by side or stacked,
+  // two look-alikes read as a duplicate.
   const grid = document.querySelector<HTMLElement>('.flyers');
 
   if (grid) {
@@ -213,12 +218,21 @@ const first = flyers[flyers.length - 1].date.slice(-4);
         col.className = 'col';
         return col;
       });
+      // Heights in column widths: a flyer adds 1 / its ratio, plus the gap.
       const heights = new Array(cols).fill(0);
+      const placedInSeries: { series: string; col: number; bottom: number }[] = [];
 
       items.forEach((item) => {
-        const shortest = heights.indexOf(Math.min(...heights));
-        columns[shortest].append(item);
-        heights[shortest] += 1 / Number(item.dataset.ratio || 1) + 0.03;
+        const series = item.dataset.series;
+        const all = heights.map((top, col) => ({ top, col }));
+        const nearLookAlike = ({ top, col }: { top: number; col: number }) =>
+          placedInSeries.some((p) => p.series === series && Math.abs(p.col - col) <= 1 && top - p.bottom < 1);
+        const open = series ? all.filter((c) => !nearLookAlike(c)) : all;
+        const { col } = (open.length ? open : all).reduce((a, b) => (b.top < a.top ? b : a));
+
+        columns[col].append(item);
+        heights[col] += 1 / Number(item.dataset.ratio || 1) + 0.03;
+        if (series) placedInSeries.push({ series, col, bottom: heights[col] });
       });
 
       grid.replaceChildren(...columns);

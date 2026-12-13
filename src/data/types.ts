@@ -58,4 +58,6 @@ export interface Flyer {
   height: number;
   /** Shown larger than the rest of its row. */
   featured?: boolean;
+  /** Event series whose flyers look alike (e.g. GRANUM): the grid never stacks two of them. */
+  series?: string;
 }
