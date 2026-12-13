@@ -17,7 +17,7 @@ const groups: { kind: ReleaseKind; label: string }[] = [
     const items = releases.filter((r) => r.kind === kind);
     return items.length > 0 && (
       <>
-        <span class="list-label">{label}</span>
+        <h3>{label}</h3>
         <ul class="list">
           {items.map((r) => <Row first={r.year} title={r.title} href={r.url} third={r.label} fourth={r.catalog} />)}
         </ul>

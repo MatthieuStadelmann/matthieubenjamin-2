@@ -1,6 +1,7 @@
 ---
 import Row from './Row.astro';
 import { upcoming, past } from '../data/gigs';
+import { toIsoDate } from '../utils/dates';
 ---
 
 <section id="dates" class="section">
@@ -8,16 +9,16 @@ import { upcoming, past } from '../data/gigs';
 
   {upcoming.length > 0 && (
     <>
-      <span class="list-label">Next</span>
+      <h3>Next</h3>
       <ul class="list">
-        {upcoming.map((g) => <Row first={g.date} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
+        {upcoming.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
       </ul>
     </>
   )}
 
-  <span class="list-label">Past (selected)</span>
+  <h3>Past (selected)</h3>
   <ul class="list">
-    {past.map((g) => <Row first={g.date} title={g.event} third={g.venue} fourth={g.city} />)}
+    {past.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} third={g.venue} fourth={g.city} />)}
   </ul>
   <p class="flyers-link"><a class="action-link" href="/flyers/">See the flyer archive</a></p>
 </section>

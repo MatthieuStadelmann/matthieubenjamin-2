@@ -16,7 +16,7 @@ const groups: { kind: MixKind; label: string }[] = [
     const items = mixes.filter((m) => m.kind === kind);
     return items.length > 0 && (
       <>
-        <span class="list-label">{label}</span>
+        <h3>{label}</h3>
         <ul class="list">
           {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} />)}
         </ul>

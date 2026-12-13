@@ -8,17 +8,19 @@
  */
 interface Props {
   first: string;
+  /** `first` as YYYY-MM-DD, when it's a full date, so machines read it without guessing. */
+  datetime?: string;
   title: string;
   href?: string;
   third: string;
   fourth?: string;
 }
 
-const { first, title, href, third, fourth = '' } = Astro.props;
+const { first, datetime, title, href, third, fourth = '' } = Astro.props;
 ---
 
 <li class="grid row">
-  <div class="span-2-desktop small">{first}</div>
+  <div class="span-2-desktop small">{datetime ? <time datetime={datetime}>{first}</time> : first}</div>
   <div class="span-5-desktop">
     {href ? <a href={href} target="_blank" rel="noopener">{title}</a> : title}
   </div>
