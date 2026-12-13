@@ -5,6 +5,8 @@ export const label = {
   name: 'Temporal Variation',
   intro: 'Founded in 2019 as an event series, Temporal Variation grew into a label run as a space for collaboration.',
   url: 'https://temporalvariation.bandcamp.com' as Url,
+  /** Who made the label's artwork, credited under the intro with a link to their site. */
+  artwork: { by: 'Dennis Moya Razafimandimby', url: 'https://dennismoya.co/' as Url },
   founded: '2019',
 };
 
