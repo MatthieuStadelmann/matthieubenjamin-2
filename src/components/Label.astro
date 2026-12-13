@@ -55,11 +55,12 @@ import { label, vinyls } from '../data/label';
     margin-bottom: 30px;
   }
 
-  /* Three across; on phones a row to swipe through, like the class cards. */
+  /* Three across, at the column gap, so they line up with the grid's
+     4 + 4 + 4 (and the classes above); on phones a row to swipe through. */
   .records {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 16px var(--column-gap);
     margin-top: 10px;
   }
 
@@ -68,6 +69,7 @@ import { label, vinyls } from '../data/label';
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: 75%;
+      column-gap: 16px;
       margin: 10px calc(-1 * var(--gutter)) 0;
       padding: 0 var(--gutter);
       overflow-x: auto;

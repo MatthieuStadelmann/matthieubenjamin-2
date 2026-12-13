@@ -202,6 +202,17 @@
     grid-column: span 12;
   }
 
+  /* One gap between all columns, so every layout (lists 2 / 5 / 5, About
+     6 + 6, the captions, the footer) shares the same 12 lines. Three across
+     (the classes, the records) falls on them too: three equal columns with
+     this gap are exactly 4 + 4 + 4. The flyer wall keeps its own tighter
+     mosaic. */
+  @media (width >= 1024px) {
+    .grid {
+      column-gap: var(--column-gap);
+    }
+  }
+
   /* The site's one text action style (Pre-order on Bandcamp, Book a class,
      Watch on YouTube, See all releases…): a link at body size, even inside small
      print, white and underlined, so it stands apart from the grey links of
