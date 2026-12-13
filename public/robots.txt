@@ -1,0 +1,6 @@
+# Every crawler is welcome, AI ones included (search, answer and training
+# bots alike): the site is here to be found.
+User-agent: *
+Allow: /
+
+Sitemap: https://matthieubenjamin.com/sitemap-index.xml
