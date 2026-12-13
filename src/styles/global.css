@@ -51,7 +51,7 @@
     --header-h: 50px;
 
     /* What the opening cover leaves of the screen under it: its caption line
-       (Pre-order on Bandcamp) and a margin. The player dock is as tall, so on
+       (date, title, label) and a margin. The player dock is as tall, so on
        the opening screen its edge lies on the caption's rule. */
     --cover-caption-h: 60px;
     --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -213,8 +213,8 @@
     }
   }
 
-  /* The site's one text action style (Pre-order on Bandcamp, Book a class,
-     Watch on YouTube, See all releases…): a link at body size, even inside small
+  /* The site's one text action style (Book a class, See all releases on
+     Bandcamp, Go to the home page): a link at body size, even inside small
      print, white and underlined, so it stands apart from the grey links of
      the lists; grey on hover, the reverse of a plain link. No arrow. On
      desktop it sits against the right edge, closing what it belongs to

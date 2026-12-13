@@ -12,7 +12,6 @@ import Section from './Section.astro';
 import { featuredSet } from '../data/site';
 
 const { youtubeId, title, subtitle } = featuredSet;
-const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
 const poster = '/images/hor-berlin-set.webp';
 const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 ---
@@ -29,8 +28,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
   </div>
 
   <div class="grid caption">
-    <div class="span-7-desktop">{title} — {subtitle}</div>
-    <div class="span-5-desktop align-right-desktop"><a class="action-link" href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <div>{title} — {subtitle}</div>
   </div>
 </Section>
 

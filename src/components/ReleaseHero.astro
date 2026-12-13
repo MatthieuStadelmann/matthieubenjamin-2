@@ -27,8 +27,7 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
   <div class="grid caption full-rule">
     <div class="span-2-desktop"><time datetime={toIsoDate(release.date)}>{release.date}</time></div>
     <div class="span-5-desktop">{release.title}</div>
-    <div class="span-2-desktop">{release.label}</div>
-    <div class="span-3-desktop align-right-desktop"><a class="action-link" href={release.url} target="_blank" rel="noopener">{action} on Bandcamp</a></div>
+    <div class="span-5-desktop align-right-desktop">{release.label}</div>
   </div>
 </section>
 
@@ -87,9 +86,9 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
     max-width: none;
   }
 
-  /* The global .caption: date, title, label, then the action (which says
-     whether it's out yet; .action-link, so body size). The action gets 3
-     columns so it fits on one line. Here on the cover's rule, closer to it. */
+  /* The global .caption: date, title, and the label against the right edge,
+     split like the lists (2 / 5 / 5). The cover above is the link to
+     Bandcamp. Here on the cover's rule, closer to it. */
   .caption {
     padding-top: 6px;
     border-top: 1px solid var(--rule);
