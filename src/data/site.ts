@@ -7,7 +7,16 @@ export const site = {
   description:
     'Swiss techno DJ and producer based in Berlin. Founder of Temporal Variation. Dark, atmospheric and psychedelic techno.',
   email: 'info@matthieubenjamin.com',
-  ogImage: '/images/og-between-the-devil.jpg',
+  /**
+   * The picture link previews show (WhatsApp, Instagram, Facebook, X…): the
+   * latest cover centred on black, at the 1200×630 every platform expects.
+   */
+  ogImage: {
+    src: '/images/og-between-the-devil-1200x630.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Cover of Between the Devil and the Deep by Matthieu Benjamin, on Temporal Variation',
+  },
   /** For the structured data; the description says the same in words. */
   genres: ['Techno', 'Dark techno', 'Psychedelic techno'],
   nationality: 'Switzerland',
