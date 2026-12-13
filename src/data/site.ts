@@ -46,10 +46,10 @@ export const socials: { label: string; url: Url }[] = [
 /** Profiles on music platforms, not shown on the page: listed in the structured
  *  data (with the footer links) so search engines and AI assistants know they
  *  are the same artist as this site. */
-export const musicPlatformProfiles: Url[] = [
-  'https://www.beatport.com/artist/matthieu-benjamin/1051607',
-  'https://open.spotify.com/artist/2Z6vgh8GSqutnf3sS2UUCu',
-  'https://music.apple.com/us/artist/matthieu-benjamin/1618735864',
+export const musicPlatformProfiles: { label: string; url: Url }[] = [
+  { label: 'Beatport', url: 'https://www.beatport.com/artist/matthieu-benjamin/1051607' },
+  { label: 'Spotify', url: 'https://open.spotify.com/artist/2Z6vgh8GSqutnf3sS2UUCu' },
+  { label: 'Apple Music', url: 'https://music.apple.com/us/artist/matthieu-benjamin/1618735864' },
 ];
 
 /** Opening screen: the release it shows. Swap it for the next one when there is one. */

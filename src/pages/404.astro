@@ -1,0 +1,24 @@
+---
+/**
+ * Netlify shows this page, with a 404 status, for any address that doesn't
+ * exist (an old link, a typo), so a visitor lands somewhere that still looks
+ * like the site and has a way back. Search engines don't index it, and the
+ * sitemap leaves it out.
+ */
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found — ${site.name}`} description="This page doesn't exist." home={false}>
+  <section class="section">
+    <h1 class="section-title full-rule">Page not found</h1>
+    <p>This page doesn't exist, or it moved.</p>
+    <p class="home-link"><a class="action-link" href="/">Go to the home page</a></p>
+  </section>
+</Base>
+
+<style>
+  .home-link {
+    margin-top: 10px;
+  }
+</style>

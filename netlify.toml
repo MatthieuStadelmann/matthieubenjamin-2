@@ -9,3 +9,18 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Astro's CSS and JS: the file name changes whenever the content does, so
+# browsers can keep them for good.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Flyers, vinyl photos, the share image: kept a week, then checked again.
+# Replacing one under the same name reaches returning visitors within a week;
+# a new name (as for the share image) reaches them at once.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

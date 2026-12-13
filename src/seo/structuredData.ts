@@ -43,7 +43,7 @@ export function buildSiteGraph(siteUrl: URL): Node[] {
         address: { '@type': 'PostalAddress', addressLocality: site.basedIn.city, addressCountry: site.basedIn.country },
       },
       email: site.email,
-      sameAs: [...socials.map((s) => s.url), ...musicPlatformProfiles],
+      sameAs: [...socials, ...musicPlatformProfiles].map((p) => p.url),
     },
     {
       '@type': 'Organization',
