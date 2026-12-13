@@ -1,6 +1,11 @@
-# Rebuilds the live site every night, so whatever depends on the date stays
-# right without a commit: gigs move from "Next" to "Past", the opening screen
-# turns from "Pre-order" to "Out now" (see src/utils/dates.ts).
+# Keeps whatever depends on the date right without a commit: on release day
+# the opening screen turns from "Pre-order" to "Out now", the day after a gig
+# it moves from "Next" to "Past" (see src/utils/dates.ts).
+#
+# Every night it checks whether today is such a day
+# (scripts/site-changes-today.ts) and only then rebuilds the live site, so a
+# Netlify deploy is spent a few times a year instead of every night. "Run
+# workflow" by hand always rebuilds.
 #
 # It calls a Netlify build hook for the main branch, stored as the repository
 # secret NETLIFY_BUILD_HOOK.
@@ -10,13 +15,24 @@ on:
   schedule:
     # 23:10 UTC: just past midnight in Berlin (00:10 in winter, 01:10 in summer).
     - cron: '10 23 * * *'
-  workflow_dispatch: # "Run workflow" button, to test it by hand
+  workflow_dispatch: # "Run workflow" button: rebuilds whatever the date
 
 jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Does the site change today?
+        id: today
+        run: npx --yes tsx@4 scripts/site-changes-today.ts
+
       - name: Trigger the Netlify build hook
+        if: github.event_name == 'workflow_dispatch' || steps.today.outputs.rebuild == 'true'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
