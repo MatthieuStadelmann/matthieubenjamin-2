@@ -52,13 +52,13 @@ export const musicPlatformProfiles: { label: string; url: Url }[] = [
 ];
 
 /**
- * Opening screen: the release it shows, found in releases.ts by its catalogue
- * number; its entry there needs a `date`. Swap it for the next one when there
- * is one.
+ * Opening screen: the release it shows, found in releases.ts by its Bandcamp
+ * link (catalogue numbers repeat: 'Digital', or '' when unknown); its entry
+ * there needs a `date`. Swap it for the next one when there is one.
  */
-const featuredCatalog = 'TVDGTL002';
-const featured = releases.find((release) => release.catalog === featuredCatalog);
-if (!featured?.date) throw new Error(`site.ts: releases.ts has no release ${featuredCatalog} with a date`);
+const featuredUrl = 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2';
+const featured = releases.find((release) => release.url === featuredUrl);
+if (!featured?.date) throw new Error(`site.ts: releases.ts has no release ${featuredUrl} with a date`);
 export const featuredRelease = { ...featured, date: featured.date };
 
 /** From the release day on (at the next nightly build), the site says "out now"

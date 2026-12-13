@@ -21,7 +21,7 @@ All content lives in typed data files — no need to touch the components:
 
 | File | What |
 |---|---|
-| `src/data/site.ts` | Name, email, socials, bio, which release the opening screen shows (`featuredCatalog`), featured HÖR set |
+| `src/data/site.ts` | Name, email, socials, bio, which release the opening screen shows (`featuredUrl`), featured HÖR set |
 | `src/data/gigs.ts` | `upcoming` (shown as "Next" when not empty) and `past` (selected) dates |
 | `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to its Bandcamp page; the release on the opening screen also has its `date` |
 | `src/data/support.ts` | Mixes by other DJs featuring your tracks |
@@ -34,7 +34,7 @@ Lists render in the order of the arrays.
 
 ### After the EP is out
 
-`src/components/ReleaseHero.astro` is the opening screen built from the *Between the Devil and the Deep* cover. Once the release has had its moment, remove `<ReleaseHero />` from `src/pages/index.astro` so the HÖR set leads the page again, or point `featuredCatalog` in `site.ts` at the next record (its entry in `releases.ts` needs a `date`).
+`src/components/ReleaseHero.astro` is the opening screen built from the *Between the Devil and the Deep* cover. Once the release has had its moment, remove `<ReleaseHero />` from `src/pages/index.astro` so the HÖR set leads the page again, or point `featuredUrl` in `site.ts` at the next record's Bandcamp link (its entry in `releases.ts` needs a `date`).
 
 ## Structure
 
