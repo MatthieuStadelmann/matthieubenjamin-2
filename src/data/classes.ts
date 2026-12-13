@@ -21,33 +21,6 @@ export const classesPitch: string[] = [
   'Then I show you how I set up my mixing template, to bring those ideas to life and achieve a professional sound. Once you have a few sketches, we mostly work on them together: mixing them and making them better, until they sound the way you want :)',
 ];
 
-/**
- * The questions in the Production classes section, in the order shown. Only facts Matthieu has
- * confirmed; add his answers here as they come (session length…).
- */
-export const classesQuestions: { question: string; answer: string }[] = [
-  {
-    question: 'What level do I need?',
-    answer: 'Beginner or intermediate.',
-  },
-  {
-    question: 'In which language?',
-    answer: 'French or English.',
-  },
-  {
-    question: 'Online or in person?',
-    answer: 'Online, one-on-one.',
-  },
-  {
-    question: 'Which software?',
-    answer: 'Ableton Live.',
-  },
-  {
-    question: 'How much does it cost?',
-    answer: 'Price on request.',
-  },
-];
-
 export const students: Student[] = [
   {
     name: 'GIOSKI',

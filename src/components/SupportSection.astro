@@ -1,5 +1,5 @@
 ---
-/** Supports: the mixes that played Matthieu's tracks, one row each (year, DJ, where, which track). */
+/** Supports: the mixes that played Matthieu's tracks, one row each (year, DJ, where); which track stays in support.ts. */
 import Row from './Row.astro';
 import Section from './Section.astro';
 import { support } from '../data/support';
@@ -7,6 +7,6 @@ import { support } from '../data/support';
 
 <Section id="support" title="Supports" mark={{ mark: 'soundcloud', hint: 'Every mix opens on SoundCloud' }}>
   <ul class="list">
-    {support.map((s) => <Row first={s.year} title={s.dj} href={s.url} third={s.show} fourth={s.track} />)}
+    {support.map((s) => <Row first={s.year} title={s.dj} href={s.url} third={s.show} />)}
   </ul>
 </Section>

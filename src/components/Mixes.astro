@@ -15,7 +15,7 @@ const groups = groupByKind(mixes, [
 <Section id="mixes" title="Mixes" mark={{ mark: 'headphones', hint: 'The mixes play here' }}>
   {groups.map(({ heading, items }) => (
     <ListGroup heading={heading}>
-      {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} playerUrl={soundcloudPlayerUrl(m.url)} />)}
+      {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} playerUrl={soundcloudPlayerUrl(m.url)} />)}
     </ListGroup>
   ))}
 </Section>

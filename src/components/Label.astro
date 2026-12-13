@@ -13,7 +13,6 @@ import { label, vinyls } from '../data/label';
   <p class="intro">{label.intro}</p>
   <p class="credit">Artwork by <a href={label.artwork.url} target="_blank" rel="noopener">{label.artwork.by}</a></p>
 
-  <h3>Merch</h3>
   <ul class="records">
     {vinyls.map((v) => (
       <li>
@@ -46,7 +45,7 @@ import { label, vinyls } from '../data/label';
     ))}
   </ul>
 
-  <p class="store"><a class="action-link" href={label.url} target="_blank" rel="noopener">See all releases on Bandcamp</a></p>
+  <p class="store align-right-desktop"><a class="action-link" href={label.url} target="_blank" rel="noopener">See all releases on Bandcamp</a></p>
 </Section>
 
 <style>

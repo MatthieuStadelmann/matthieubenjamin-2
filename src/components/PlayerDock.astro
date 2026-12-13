@@ -10,28 +10,13 @@
  * While a player loads, the dock shows the title in its place, and the player
  * fades in once it's ready (again on every swap).
  *
- * On arrival, one of the favourite mixes (mixes.ts), picked at random, waits
- * in the dock ready to play: the dock comes up once the opening screen has
- * gone by, like the classes ticker, with a play button of our own in the
- * strip's place. SoundCloud loads only when it's pressed. Close keeps the
- * dock away until the next visit (the tab's session).
+ * The dock only comes up once a mix is played: until then the bottom of the
+ * screen stays free.
  */
-import PixelArt from './PixelArt.astro';
-import { mixes } from '../data/mixes';
-import { soundcloudPlayerUrl } from '../utils/soundcloudPlayerUrl';
-
-const favourites = mixes
-  .filter((m) => m.favourite)
-  .map((m) => ({ title: m.title, where: m.where, length: m.length, playerUrl: soundcloudPlayerUrl(m.url) }));
 ---
 
-<div id="player-dock" class="dock arrives" data-shown="false" data-favourites={JSON.stringify(favourites)}>
-  <div class="stage" data-loaded="false" data-cued="false">
-    <button class="cue" type="button">
-      <span class="cue-play"><PixelArt icon="play" /></span>
-      <span class="cue-title"></span>
-      <span class="cue-meta"></span>
-    </button>
+<div id="player-dock" class="dock arrives" data-shown="false">
+  <div class="stage" data-loaded="false">
     <p class="loading" aria-hidden="true">
       <span class="loading-title"></span>
       <span class="loading-note">Loading from SoundCloud</span>
@@ -71,7 +56,7 @@ const favourites = mixes
     --arrive-from: 6px;
   }
 
-  /* The placeholder, the waiting favourite and the player share one spot;
+  /* The placeholder and the player share one spot;
      the player fades in over it, at the dock's own pace. One row exactly the
      player's height: the placeholder's taller line would otherwise stretch
      it, and the player with it. On the right, by Close: the browser shows a
@@ -113,57 +98,6 @@ const favourites = mixes
     color: var(--muted);
   }
 
-  /* The favourite mix waiting to play: a strip of our own, laid out like
-     SoundCloud's (play button, then title), which replaces it on a press.
-     The play button is the site's white box (as Book me). */
-  .cue {
-    display: none;
-    gap: 0.6em;
-    align-items: center;
-    min-width: 0;
-    height: var(--player-h);
-    white-space: nowrap;
-    text-align: left;
-  }
-
-  .stage[data-cued='true'] .cue {
-    display: flex;
-  }
-
-  .stage[data-cued='true'] :is(.loading, iframe) {
-    visibility: hidden;
-  }
-
-  .cue-play {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: var(--player-h);
-    height: var(--player-h);
-    color: var(--bg);
-    background: var(--fg);
-  }
-
-  .cue:is(:hover, :focus-visible) .cue-play {
-    background: var(--muted);
-  }
-
-  .cue-title {
-    flex-shrink: 0;
-  }
-
-  .cue:is(:hover, :focus-visible) .cue-title {
-    text-decoration: underline;
-  }
-
-  .cue-meta {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
   /* A frame whose colour scheme differs from the page's gets an opaque white
      backdrop until its page paints: the site is dark and SoundCloud's player
      declares none (light). Matching it keeps the frame see-through. */
@@ -199,9 +133,7 @@ const favourites = mixes
 </style>
 
 <script>
-  import { rememberDismissed, wasDismissed } from '../utils/dismissedForSession';
   import { announceSoundStarted, onOtherSoundStarted } from '../utils/oneSoundAtATime';
-  import { watchPastOpeningScreen } from '../utils/openingScreen';
   import { onPlayerMessage, tellPlayer } from '../utils/playerFrame';
 
   /** Where SoundCloud's player loads from. */
@@ -209,19 +141,15 @@ const favourites = mixes
   /** The player's own page: its messages come from there, ours go there. */
   const widgetOrigin = 'https://w.soundcloud.com';
 
-  /** Close keeps the dock away until the next visit. */
-  const closedKey = 'player-dock-closed';
-
   const dock = document.getElementById('player-dock');
   const stage = dock?.querySelector<HTMLElement>('.stage');
-  const cue = dock?.querySelector<HTMLButtonElement>('.cue');
   const loadingTitle = dock?.querySelector('.loading-title');
   const player = dock?.querySelector('iframe');
   const close = dock?.querySelector<HTMLButtonElement>('.close');
   // The mixes' titles.
   const opensPlayer = [...document.querySelectorAll<HTMLAnchorElement>('a[data-player-url]')];
 
-  if (dock && stage && cue && loadingTitle && player && close) {
+  if (dock && stage && loadingTitle && player && close) {
     /** The player open in the dock, and what opened it (focus goes back there on Close). */
     let current: string | undefined;
     let openedBy: HTMLElement | undefined;
@@ -234,7 +162,7 @@ const favourites = mixes
       }
     };
 
-    // A pointer on a mix's title or the waiting mix, or focus on one, usually means a click is coming: open the connections to
+    // A pointer on a mix's title, or focus on one, usually means a click is coming: open the connections to
     // SoundCloud's servers now, so its player arrives sooner. Once is enough.
     let warmedUp = false;
     const warmUp = () => {
@@ -288,7 +216,6 @@ const favourites = mixes
       ready = false;
       pauseOnStart = false;
       announceSoundStarted('mix');
-      stage.dataset.cued = 'false';
       stage.dataset.loaded = 'false';
       loadingTitle.textContent = title;
       player.src = playerUrl;
@@ -314,58 +241,24 @@ const favourites = mixes
       });
     }
 
-    // The favourite waiting to play, and when the dock comes up with it.
-    const favourites: { title: string; where: string; length: string; playerUrl: string }[] = JSON.parse(dock.dataset.favourites ?? '[]');
-    const favourite = favourites[Math.floor(Math.random() * favourites.length)];
-
-    if (favourite && !wasDismissed(closedKey)) {
-      stage.dataset.cued = 'true';
-      cue.querySelector('.cue-title')!.textContent = favourite.title;
-      cue.querySelector('.cue-meta')!.textContent = `${favourite.where} · ${favourite.length}`;
-      cue.setAttribute('aria-label', `Play ${favourite.title}, ${favourite.where}`);
-      cue.addEventListener('pointerenter', warmUp);
-      cue.addEventListener('focus', warmUp);
-      cue.addEventListener('click', () => {
-        openedBy = undefined;
-        play(favourite.playerUrl, favourite.title);
-      });
-
-      // Waiting, the dock shows only past the opening screen and goes again
-      // when the visitor scrolls back up, so it never covers the cover's own
-      // links. Once a mix plays it stays, wherever the page is; Close keeps
-      // it down.
-      const waiting = new AbortController();
-      watchPastOpeningScreen((past) => {
-        if (current) return waiting.abort();
-        dock.dataset.shown = String(past);
-      }, waiting.signal);
-      dock.addEventListener('dock-closed', () => waiting.abort(), { once: true });
-    }
-
     player.addEventListener('load', () => {
       if (current) stage.dataset.loaded = 'true';
     });
 
     // Unloading the player is what stops the music: once the dock has faded
-    // out, unless a title reopened it meanwhile. A dock that only hid with
-    // its mix still waiting (scrolled back up to the cover) has nothing to
-    // stop and keeps its mix. The placeholder's and the player's own fades
-    // bubble up here too, hence the target check.
+    // out, unless a title reopened it meanwhile. The placeholder's and the
+    // player's own fades bubble up here too, hence the target check.
     dock.addEventListener('transitionend', (event) => {
-      if (stage.dataset.cued === 'true') return;
       if (event.target === dock && event.propertyName === 'opacity' && dock.dataset.shown === 'false') {
         player.src = 'about:blank';
         ready = false;
         stage.dataset.loaded = 'false';
-        stage.dataset.cued = 'false';
       }
     });
 
     close.addEventListener('click', () => {
       dock.dataset.shown = 'false';
       markCurrent();
-      dock.dispatchEvent(new Event('dock-closed'));
-      rememberDismissed(closedKey);
       // Back to what opened it, for keyboards, without scrolling the page back
       // up there: the visitor has usually moved on while listening.
       openedBy?.focus({ preventScroll: true });

@@ -9,7 +9,7 @@ import { label } from '../data/label';
 import { releases, selfReleased, type Release } from '../data/releases';
 import { upcoming, type Gig } from '../data/gigs';
 import { toIsoDate } from '../utils/dates';
-import { classesIntro, classesQuestions } from '../data/classes';
+import { classesIntro } from '../data/classes';
 
 type Node = Record<string, unknown>;
 
@@ -68,27 +68,14 @@ export function buildSiteGraph(siteUrl: URL): Node[] {
   ];
 }
 
-/** The one-pager: releases, upcoming gigs, the featured video and the classes' questions. */
+/** The one-pager: releases, upcoming gigs and the featured video. */
 export function buildHomeGraph(siteUrl: URL): Node[] {
   const artistId = idFor(siteUrl, 'artist');
   return [
     ...releases.filter((r) => r.kind !== 'compilation').map((r) => buildReleaseNode(r, siteUrl, artistId)),
     ...upcoming.map((g) => buildEventNode(g, artistId)),
     buildVideoNode(),
-    buildClassesFaqNode(),
   ];
-}
-
-/** The Production classes section's questions, for answers in search results. */
-function buildClassesFaqNode(): Node {
-  return {
-    '@type': 'FAQPage',
-    mainEntity: classesQuestions.map(({ question, answer }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
-  };
 }
 
 /** Compilations are left out: their artist is "Various", not this one. */

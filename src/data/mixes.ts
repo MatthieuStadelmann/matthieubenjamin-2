@@ -10,20 +10,15 @@ export interface Mix {
   length: string;
   kind: MixKind;
   url: Url;
-  /** One of the favourites the player dock has ready to play on arrival, picked at random per visit. */
-  favourite?: boolean;
 }
 
-/**
- * Matthieu Benjamin's own recordings, newest first. `favourite`: one of them
- * waits in the player dock, ready to play, when the visitor arrives.
- */
+/** Matthieu Benjamin's own recordings, newest first. */
 export const mixes: Mix[] = [
   // Club recordings
-  { kind: 'club', year: '2024', title: 'HÖR Berlin', where: 'HÖR, Berlin', length: '54:00', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-hor-berlin-10122024', favourite: true },
-  { kind: 'club', year: '2024', title: "Opening set, Bear'lin Station", where: 'Heat Club, Sion', length: '1:59:39', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-bearlin-station-02-06-2024', favourite: true },
-  { kind: 'club', year: '2024', title: 'Closing set, Electron Festival', where: 'Electron Festival, Geneva', length: '2:25:52', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-electron-festival-20-04-2024', favourite: true },
-  { kind: 'club', year: '2022', title: 'Opening set, Offene Kirche Elisabethen', where: 'Basel', length: '1:24:48', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-at-offene-kirche-elisabethen-15-10-2022', favourite: true },
+  { kind: 'club', year: '2024', title: 'HÖR Berlin', where: 'HÖR, Berlin', length: '54:00', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-hor-berlin-10122024' },
+  { kind: 'club', year: '2024', title: "Opening set, Bear'lin Station", where: 'Heat Club, Sion', length: '1:59:39', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-bearlin-station-02-06-2024' },
+  { kind: 'club', year: '2024', title: 'Closing set, Electron Festival', where: 'Electron Festival, Geneva', length: '2:25:52', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-electron-festival-20-04-2024' },
+  { kind: 'club', year: '2022', title: 'Opening set, Offene Kirche Elisabethen', where: 'Basel', length: '1:24:48', url: 'https://soundcloud.com/matthieubenjamin/matthieu-benjamin-at-offene-kirche-elisabethen-15-10-2022' },
   { kind: 'club', year: '2021', title: 'Closing set, Adroit Welcome Back Marathon', where: 'Amboss Rampe, Zurich', length: '1:24:07', url: 'https://soundcloud.com/matthieubenjamin/live-at-amboss-rampe-29-08-2021' },
   { kind: 'club', year: '2020', title: 'Opening set', where: 'D! Club, Lausanne', length: '59:24', url: 'https://soundcloud.com/matthieubenjamin/live-at-d-club-03-07-2020' },
 

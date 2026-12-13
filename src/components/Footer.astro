@@ -26,10 +26,12 @@ import { site, socials } from '../data/site';
     row-gap: 4px;
   }
 
+  /* As tall as the player dock that settles just above it at the end of the
+     page, so the two bars read as a pair. */
   @media (width >= 1024px) {
     .footer-bar {
       align-items: center;
-      min-height: 50px;
+      min-height: var(--cover-caption-h);
       padding-block: 10px;
     }
   }

@@ -15,7 +15,7 @@ const groups = groupByKind(releases, [
 <Section id="discography" title="Discography" mark={{ mark: 'bandcamp', hint: 'Every release opens on Bandcamp' }}>
   {groups.map(({ heading, items }) => (
     <ListGroup heading={heading}>
-      {items.map((r) => <Row first={r.year} title={r.title} href={r.url} third={r.label} fourth={r.catalog} />)}
+      {items.map((r) => <Row first={r.year} title={r.title} href={r.url} third={r.label} />)}
     </ListGroup>
   ))}
 </Section>

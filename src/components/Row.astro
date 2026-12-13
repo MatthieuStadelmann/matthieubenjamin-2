@@ -3,10 +3,11 @@ import PixelArt from './PixelArt.astro';
 
 /**
  * One line of a list (dates, releases, support, mixes).
- * Every list shares the same 2 / 5 / 3 / 2 column split so columns line up across sections.
- * The date or year and the last column (city, length, catalog, track) are small
- * print, on the row's baseline: they frame the row, the middle says what
- * happened.
+ * Every list shares the same 2 / 5 / 5 column split so columns line up across
+ * sections: the date or year, what happened, and where, set against the
+ * right edge like the captions' links (Watch on YouTube). The first and last
+ * are small print, on the row's baseline: they frame what happened. On
+ * phones the three stack, all on the left.
  */
 interface Props {
   first: string;
@@ -15,12 +16,11 @@ interface Props {
   title: string;
   href?: string;
   third: string;
-  fourth?: string;
   /** A mix's SoundCloud player: a click on the title opens it in the dock (PlayerDock); the link still goes to `href` (Cmd-click, no JavaScript). */
   playerUrl?: string;
 }
 
-const { first, datetime, title, href, third, fourth = '', playerUrl } = Astro.props;
+const { first, datetime, title, href, third, playerUrl } = Astro.props;
 ---
 
 <li class="grid row">
@@ -29,8 +29,7 @@ const { first, datetime, title, href, third, fourth = '', playerUrl } = Astro.pr
     {href ? <a href={href} target="_blank" rel="noopener" data-player-url={playerUrl} data-title={playerUrl && title}>{title}</a> : title}
     {playerUrl && <span class="inline-mark now-playing" aria-hidden="true"><PixelArt icon="play" /></span>}
   </div>
-  <div class="span-3-desktop">{third}</div>
-  <div class="span-2-desktop small">{fourth}</div>
+  <div class="span-5-desktop align-right-desktop small">{third}</div>
 </li>
 
 <style>

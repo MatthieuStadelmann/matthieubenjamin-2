@@ -202,11 +202,20 @@
     grid-column: span 12;
   }
 
-  /* The site's one text action style (See the flyers, Pre-order on Bandcamp,
-     Watch on YouTube, Book a class…): a link at body size, even inside small
-     print, grey and white with an underline on hover like any link; no arrow. */
+  /* The site's one text action style (Pre-order on Bandcamp, Book a class,
+     Watch on YouTube, See all releases…): a link at body size, even inside small
+     print, white and underlined, so it stands apart from the grey links of
+     the lists; grey on hover, the reverse of a plain link. No arrow. On
+     desktop it sits against the right edge, closing what it belongs to
+     (.align-right-desktop where it's placed). */
   .action-link {
     font-size: 1rem;
+    color: var(--fg);
+    text-decoration: underline;
+  }
+
+  .action-link:is(:hover, :focus-visible) {
+    color: var(--muted);
   }
 
   /* The site's main action (Book me in the menu, Book a class): a white box

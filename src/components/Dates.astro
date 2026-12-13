@@ -2,25 +2,21 @@
 import ListGroup from './ListGroup.astro';
 import Row from './Row.astro';
 import Section from './Section.astro';
-import { upcoming, past } from '../data/gigs';
+import { upcoming, past, type Gig } from '../data/gigs';
 import { toIsoDate } from '../utils/dates';
+
+/** Club and city in one column, like the mixes' "where". */
+const where = (g: Gig) => `${g.venue}, ${g.city}`;
 ---
 
 <Section id="dates" title="Dates">
   {upcoming.length > 0 && (
     <ListGroup heading="Next">
-      {upcoming.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
+      {upcoming.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} href={g.url} third={where(g)} />)}
     </ListGroup>
   )}
 
   <ListGroup heading="Past (selected)">
-    {past.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} third={g.venue} fourth={g.city} />)}
+    {past.map((g) => <Row first={g.date.slice(-4)} datetime={toIsoDate(g.date)} title={g.event} third={where(g)} />)}
   </ListGroup>
-  <p class="flyers-link"><a class="action-link" href="#flyers">See the flyers</a></p>
 </Section>
-
-<style>
-  .flyers-link {
-    margin-top: 20px;
-  }
-</style>

@@ -4,11 +4,11 @@
  */
 export const menuSections = [
   { id: 'about', label: 'About' },
+  { id: 'classes', label: 'Classes' },
   { id: 'label', label: 'Label' },
   { id: 'mixes', label: 'Mixes' },
   { id: 'dates', label: 'Dates' },
   { id: 'discography', label: 'Discography' },
-  { id: 'classes', label: 'Classes' },
   { id: 'flyers', label: 'Flyers' },
 ] as const;
 
