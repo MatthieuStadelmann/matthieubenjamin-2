@@ -267,7 +267,9 @@ const favourites = mixes
     // One sound at a time (oneSoundAtATime): the player says when it plays
     // and pauses when told to, through messages, as SoundCloud's own widget
     // script does it, without loading that script. It only listens once it
-    // has said it's ready; a pause asked before then waits for its start.
+    // has said it's ready. A pause asked before then is sent on ready (it may
+    // have started already, unheard) and again on its first start, until the
+    // player says it paused.
     let ready = false;
     let pauseOnStart = false;
     const tell = (message: object) => player.contentWindow?.postMessage(JSON.stringify(message), widgetOrigin);
@@ -283,6 +285,10 @@ const favourites = mixes
       if (data.method === 'ready') {
         ready = true;
         tell({ method: 'addEventListener', value: 'play' });
+        tell({ method: 'addEventListener', value: 'pause' });
+        if (pauseOnStart) tell({ method: 'pause' });
+      } else if (data.method === 'pause') {
+        pauseOnStart = false;
       } else if (data.method === 'play') {
         if (pauseOnStart) {
           pauseOnStart = false;

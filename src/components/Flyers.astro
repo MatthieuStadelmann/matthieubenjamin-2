@@ -247,8 +247,10 @@ const inGridOrder = [...rest.slice(0, newestUpFront), ...flyers.filter((f) => f.
         place(i, (open.length ? open : all).reduce((a, b) => (b.top < a.top ? b : a)).col);
       });
 
-      // Every way to deal the tail; keep the one whose columns end closest.
+      // Every way to deal the tail; keep the one whose columns end closest,
+      // keeping look-alikes apart if any way can (if none can, the closest end wins).
       let best: number[] = [];
+      let bestAllowed = false;
       let bestSpread = Infinity;
       const tried = new Array(tail).fill(0);
       for (let n = 0; n < cols ** tail; n++) {
@@ -263,7 +265,8 @@ const inGridOrder = [...rest.slice(0, newestUpFront), ...flyers.filter((f) => f.
           if (item.dataset.series) seriesSoFar.push({ series: item.dataset.series, col, bottom: ends[col] });
         });
         const spread = Math.max(...ends) - Math.min(...ends);
-        if (allowed && spread < bestSpread) {
+        if ((allowed && !bestAllowed) || (allowed === bestAllowed && spread < bestSpread)) {
+          bestAllowed = allowed;
           bestSpread = spread;
           best = [...tried];
         }

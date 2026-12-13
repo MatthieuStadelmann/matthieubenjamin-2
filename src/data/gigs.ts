@@ -2,7 +2,7 @@ import type { Gig } from './types';
 import { buildDay, toIsoDate } from '../utils/dates';
 
 /**
- * Selected gigs, newest first: add new ones at the top. Each build sorts them
+ * Selected gigs, in any order (newest first reads best). Each build sorts them
  * by date: from the gig's day on it shows under "Next", the day after under
  * "Past". With no upcoming gig the "Next" list is hidden.
  */
@@ -32,10 +32,12 @@ const gigs: Gig[] = [
   { date: '29.08.2021', event: 'Adroit Welcome Back Marathon, closing set', venue: 'Amboss Rampe', city: 'Zurich (CH)' },
 ];
 
+const newestFirst = [...gigs].sort((a, b) => toIsoDate(b.date).localeCompare(toIsoDate(a.date)));
+
 const isUpcoming = (gig: Gig) => toIsoDate(gig.date) >= buildDay;
 
 /** Soonest first. */
-export const upcoming = gigs.filter(isUpcoming).reverse();
+export const upcoming = newestFirst.filter(isUpcoming).reverse();
 
 /** Newest first. */
-export const past = gigs.filter((gig) => !isUpcoming(gig));
+export const past = newestFirst.filter((gig) => !isUpcoming(gig));

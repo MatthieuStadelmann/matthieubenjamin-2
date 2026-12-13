@@ -4,10 +4,12 @@
  * classes are in two columns of plain text, in Matthieu's words, and a link to
  * book one. Below, the common questions, the question on the left and its
  * answer in the right column. What students say runs in the ticker under the
- * menu, which links here. Search engines get the questions as an FAQPage
- * (structuredData.ts).
+ * menu, which links here. The quotes are also listed at the end, for screen
+ * readers (the ticker reads as one link) and for visitors without JavaScript
+ * (the ticker never shows): hidden from sight while scripts run. Search
+ * engines get the questions as an FAQPage (structuredData.ts).
  */
-import { classesPitch, classesQuestions } from '../data/classes';
+import { classesPitch, classesQuestions, students } from '../data/classes';
 import { bookings } from '../data/site';
 ---
 
@@ -30,6 +32,18 @@ import { bookings } from '../data/site';
       </div>
     ))}
   </dl>
+
+  <div class="student-quotes">
+    <h3>What students say</h3>
+    <ul>
+      {students.map(({ quote, name }) => (
+        <li class="grid columns">
+          <blockquote class="span-6-desktop">“{quote}”</blockquote>
+          <p class="span-6-desktop name">{name}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -47,8 +61,37 @@ import { bookings } from '../data/site';
   }
 
   dl,
-  dd {
+  dd,
+  ul,
+  blockquote {
     margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  /* While scripts run the ticker shows these, so they're for screen readers only. */
+  @media (scripting: enabled) {
+    .student-quotes {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .student-quotes li {
+    margin-bottom: 20px;
+  }
+
+  .name {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
   }
 
   /* On phones a question sits on its answer, with room before the next. */
@@ -62,7 +105,8 @@ import { bookings } from '../data/site';
     }
 
     /* One line each, like the home page lists. */
-    .question {
+    .question,
+    .student-quotes li {
       margin-bottom: 10px;
     }
   }
