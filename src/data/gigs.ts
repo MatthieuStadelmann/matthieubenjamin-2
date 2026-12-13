@@ -1,10 +1,12 @@
 import type { Gig } from './types';
+import { buildDay, toIsoDate } from '../utils/dates';
 
-/** Upcoming gigs. Leave empty to hide the "Next" list. */
-export const upcoming: Gig[] = [];
-
-/** Selected past gigs, newest first. */
-export const past: Gig[] = [
+/**
+ * Selected gigs, newest first: add new ones at the top. Each build sorts them
+ * by date: from the gig's day on it shows under "Next", the day after under
+ * "Past". With no upcoming gig the "Next" list is hidden.
+ */
+const gigs: Gig[] = [
   { date: '19.09.2026', event: 'SENSO NACHT, b2b James Cherry', venue: 'Sensorium', city: 'Berlin (DE)' },
   { date: '31.10.2025', event: 'BFF Vol.3, f2f Gioski', venue: 'Zoo', city: 'Geneva (CH)' },
   { date: '02.08.2024', event: 'ANIMAL FARM', venue: 'Giri', city: 'Berlin (DE)' },
@@ -29,3 +31,11 @@ export const past: Gig[] = [
   { date: '05.11.2021', event: 'Opening for Jeff Mills', venue: 'D! Club', city: 'Lausanne (CH)' },
   { date: '29.08.2021', event: 'Adroit Welcome Back Marathon, closing set', venue: 'Amboss Rampe', city: 'Zurich (CH)' },
 ];
+
+const isUpcoming = (gig: Gig) => toIsoDate(gig.date) >= buildDay;
+
+/** Soonest first. */
+export const upcoming = gigs.filter(isUpcoming).reverse();
+
+/** Newest first. */
+export const past = gigs.filter((gig) => !isUpcoming(gig));

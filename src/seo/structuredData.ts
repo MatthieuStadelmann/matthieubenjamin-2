@@ -4,18 +4,16 @@
  * Every node is linked by @id, so the releases, events and video all point to
  * the same artist, and the artist points to its profiles elsewhere (sameAs).
  */
-import { site, socials, musicPlatformProfiles, nextRelease, featuredSet } from '../data/site';
+import { site, socials, musicPlatformProfiles, featuredRelease, featuredSet } from '../data/site';
 import { label } from '../data/label';
 import { releases } from '../data/releases';
 import { upcoming } from '../data/gigs';
 import type { Gig, Release } from '../data/types';
+import { toIsoDate } from '../utils/dates';
 
 type Node = Record<string, unknown>;
 
 const idFor = (siteUrl: URL, name: string) => new URL(`#${name}`, siteUrl).href;
-
-/** DD.MM.YYYY → YYYY-MM-DD */
-const toIsoDate = (date: string) => date.split('.').reverse().join('-');
 
 /** Every page: the website, the artist and the label. */
 export function buildSiteGraph(siteUrl: URL): Node[] {
@@ -82,7 +80,7 @@ function buildReleaseNode(release: Release, siteUrl: URL, artistId: string): Nod
     name: release.title.replace(/\s*\([^)]*\)$/, ''),
     url: release.url,
     byArtist: { '@id': artistId },
-    datePublished: release.url === nextRelease.url ? toIsoDate(nextRelease.date) : release.year,
+    datePublished: release.url === featuredRelease.url ? toIsoDate(featuredRelease.date) : release.year,
     ...(release.kind === 'single' && { albumReleaseType: 'https://schema.org/SingleRelease' }),
     albumRelease: { '@type': 'MusicRelease', url: release.url, ...(recordLabel && { recordLabel }) },
   };

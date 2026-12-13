@@ -1,0 +1,27 @@
+# Rebuilds the live site every night, so whatever depends on the date stays
+# right without a commit: gigs move from "Next" to "Past", the opening screen
+# turns from "Pre-order" to "Out now" (see src/utils/dates.ts).
+#
+# It calls a Netlify build hook for the main branch, stored as the repository
+# secret NETLIFY_BUILD_HOOK.
+name: Nightly rebuild
+
+on:
+  schedule:
+    # 23:10 UTC: just past midnight in Berlin (00:10 in winter, 01:10 in summer).
+    - cron: '10 23 * * *'
+  workflow_dispatch: # "Run workflow" button, to test it by hand
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::Repository secret NETLIFY_BUILD_HOOK is missing."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$NETLIFY_BUILD_HOOK"

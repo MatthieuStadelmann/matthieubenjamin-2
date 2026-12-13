@@ -1,4 +1,5 @@
 import type { Url } from './types';
+import { buildDay, toIsoDate, toLongDate } from '../utils/dates';
 
 export const site = {
   name: 'Matthieu Benjamin',
@@ -30,14 +31,22 @@ export const musicPlatformProfiles: Url[] = [
   'https://music.apple.com/us/artist/matthieu-benjamin/1618735864',
 ];
 
-/** Opening screen: the next release. Remove or swap after release. */
-export const nextRelease = {
+/** Opening screen: the release it shows. Swap it for the next one when there is one. */
+export const featuredRelease = {
   title: 'Between the Devil and the Deep',
   label: 'Temporal Variation',
   catalog: 'TVDGTL002',
   date: '15.01.2027',
   url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' as Url,
 };
+
+/** From the release day on (at the next nightly build), the site says "out now"
+ *  instead of "pre-order". */
+export const isFeaturedReleaseOut = toIsoDate(featuredRelease.date) <= buildDay;
+
+const featuredReleaseSentence = isFeaturedReleaseOut
+  ? `Its latest release is his own EP, ${featuredRelease.title}, released on ${toLongDate(featuredRelease.date)}.`
+  : `Its next release is his own EP, ${featuredRelease.title}, out on ${toLongDate(featuredRelease.date)}.`;
 
 export const featuredSet = {
   title: 'Matthieu Benjamin | HÖR',
@@ -52,7 +61,7 @@ export const bio: string[] = [
   'Matthieu Benjamin is a Swiss techno DJ and producer based in Berlin. Driven by a search for rare and unconventional sounds, he plays and produces dark, atmospheric and psychedelic techno. His path took a decisive turn in 2019, when he started playing Swiss clubs and founded Temporal Variation.',
   'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
   'As a producer, he has released on Olympian, Newrhythmic, Illegal Alien, Anaøh, Immaterial.Archives, Eclectic Limited and Adroit, with close to 50 tracks out in a single year. His music has been played at Awakenings, Berghain, Fabric and Bassiani, and supported by Richie Hawtin, DVS1, Rødhåd, Adriana Lopez, Kr!z and Laurent Garnier.',
-  'Temporal Variation began as an event series and grew into a label run as a space for collaboration. Its next release is his own EP, Between the Devil and the Deep, out on 15 January 2027.',
+  `Temporal Variation began as an event series and grew into a label run as a space for collaboration. ${featuredReleaseSentence}`,
 ];
 
 export const supportedBy = [

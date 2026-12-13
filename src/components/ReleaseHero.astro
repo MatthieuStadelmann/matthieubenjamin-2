@@ -3,13 +3,16 @@
  * Opening screen: the Between the Devil and the Deep cover, rebuilt in live type
  * (ABC Areal Mono + the Temporal Variation logo) so it stays sharp at any size.
  */
-import { nextRelease } from '../data/site';
+import { featuredRelease as release, isFeaturedReleaseOut } from '../data/site';
+
+const status = isFeaturedReleaseOut ? 'Out now' : 'Next release';
+const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
 ---
 
 <section id="release" class="release">
-  <h2 class="sr-only">Next release: Matthieu Benjamin, {nextRelease.title}</h2>
+  <h2 class="sr-only">{status}: Matthieu Benjamin, {release.title}</h2>
 
-  <a class="hero" href={nextRelease.url} target="_blank" rel="noopener" aria-label={`Pre-order ${nextRelease.title} on Bandcamp`}>
+  <a class="hero" href={release.url} target="_blank" rel="noopener" aria-label={`${action} ${release.title} on Bandcamp`}>
     <div class="art" aria-hidden="true">
       <div class="mono name-a">MAT{'\n'}THI{'\n'}EU</div>
       <div class="mono name-b">BEN{'\n'}JAM{'\n'}IN</div>
@@ -21,10 +24,10 @@ import { nextRelease } from '../data/site';
   </a>
 
   <div class="grid caption full-rule">
-    <div class="span-2-desktop">Next release</div>
-    <div class="span-5-desktop">{nextRelease.title}</div>
-    <div class="span-3-desktop">{nextRelease.label} · {nextRelease.catalog} · {nextRelease.date}</div>
-    <div class="span-2-desktop align-right-desktop"><a href={nextRelease.url} target="_blank" rel="noopener">Pre-order on Bandcamp</a></div>
+    <div class="span-2-desktop">{status}</div>
+    <div class="span-5-desktop">{release.title}</div>
+    <div class="span-3-desktop">{release.label} · {release.catalog} · {release.date}</div>
+    <div class="span-2-desktop align-right-desktop"><a href={release.url} target="_blank" rel="noopener">{action} on Bandcamp</a></div>
   </div>
 </section>
 
