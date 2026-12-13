@@ -2,8 +2,8 @@
 /**
  * Production classes, three across like the label's records rather than two
  * columns of prose like About: the steps of a class, each its label over
- * Matthieu's words. Below, what students say, the same way: each quote over
- * the name that signs it, in mono, linked to their SoundCloud. Then the link
+ * Matthieu's words. Below, what students say: each quote over the name
+ * that signs it, followed by their label or club, in mono, linked to their SoundCloud. Then the link
  * to book a class, at the right edge. A smiley beside the title, whose hint
  * gives the practical facts. Phones: one under the other.
  */
@@ -26,10 +26,13 @@ const quoted = students.filter((s) => s.shownInSection);
 
   <h3 class="students-heading">What my students say</h3>
   <ul class="three-across">
-    {quoted.map(({ quote, name, url }) => (
+    {quoted.map(({ quote, name, url, tag }) => (
       <li>
         <blockquote>“{quote}”</blockquote>
-        <p class="name">{url ? <a href={url} target="_blank" rel="noopener">{name}</a> : name}</p>
+        <p class="signature">
+          <span class="name">{url ? <a href={url} target="_blank" rel="noopener">{name}</a> : name}</span>
+          <span class="tag"> · {tag}</span>
+        </p>
       </li>
     ))}
   </ul>
@@ -64,12 +67,22 @@ const quoted = students.filter((s) => s.shownInSection);
     margin: 0;
   }
 
-  /* Signed in mono, as the opening screen sets the name, right under the quote. */
-  .name {
+  /* Under the quote: the name in mono, as the opening screen sets his own,
+     then their label or club in small grey print, like the records' details
+     (Label). The dot belongs to the label: the mono font has no dot in the
+     middle. */
+  .signature {
     margin-top: 5px;
-    font-family: var(--font-mono);
     font-size: var(--text-sm);
+  }
+
+  .name {
+    font-family: var(--font-mono);
     letter-spacing: 0.02em;
+  }
+
+  .tag {
+    color: var(--muted);
   }
 
   /* Half again the gap between a list's groups (40px, Mixes, Discography):

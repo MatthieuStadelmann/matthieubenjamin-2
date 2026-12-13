@@ -1,6 +1,6 @@
 /** One-on-one production classes: what students said, quoted word for word from the Q&A posts on Instagram. */
 export interface Student {
-  /** Shown exactly as written, in the mono font: capitals, unless the artist styles it otherwise (art.ic, eaien). */
+  /** Shown exactly as written, in the mono font: as a name (Gioski), unless the artist styles it otherwise (ANouch, art.ic, eaien). */
   name: string;
   /** SoundCloud profile. Leave empty until known. */
   url: string;
@@ -36,27 +36,28 @@ export const classesSteps: { label: string; text: string }[] = [
 
 export const students: Student[] = [
   {
-    name: 'GIOSKI',
+    name: 'Gioski',
     url: 'https://soundcloud.com/gioskimusic',
     tag: 'Le Zoo',
     quote: 'Discovering a much more elegant workflow that changed how I approach music production.',
     shownInSection: true,
   },
   {
-    name: 'ANOUCH',
+    name: 'ANouch',
     url: 'https://soundcloud.com/anouchdj',
     tag: 'Electric Playground',
     quote: 'Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!',
     shownInSection: true,
   },
   {
-    name: 'PRISMAL',
+    name: 'Prismal',
     url: 'https://soundcloud.com/prismal',
     tag: '33 Records',
     quote: 'Each session allowed me to make huge leaps in my learning journey […]',
+    shownInSection: true,
   },
   {
-    name: 'POSIIR',
+    name: 'Posiir',
     url: 'https://soundcloud.com/anthony-riposi',
     tag: 'Nachtfalter',
     quote: 'Matthieu is an enthusiastic teacher who takes the time to show things off and explain how things work.',
