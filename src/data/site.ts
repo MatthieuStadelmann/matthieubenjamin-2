@@ -75,8 +75,3 @@ export const bio: string[] = [
   'As a producer, he has released on Olympian, Newrhythmic, Illegal Alien, Anaøh, Immaterial.Archives, Eclectic Limited and Adroit, with close to 50 tracks out in a single year. His music has been played at Awakenings, Berghain, Fabric and Bassiani, and supported by Richie Hawtin, DVS1, Rødhåd, Adriana Lopez, Kr!z and Laurent Garnier.',
   `Temporal Variation began as an event series and grew into a label run as a space for collaboration. ${featuredReleaseSentence}`,
 ];
-
-export const supportedBy = [
-  'Richie Hawtin', 'DJ Nobu', 'Rødhåd', 'Rene Wise', 'Ben Sims', 'Freddy K', 'DVS1', 'Psyk',
-  'Wata Igarashi', 'Setaoc Mass', 'Marcel Fengler', 'Mary Yuzovskaya', 'Adriana Lopez', 'Laurent Garnier',
-];

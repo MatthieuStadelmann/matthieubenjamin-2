@@ -233,13 +233,16 @@
     20% { transform: scale(1.25); }
   }
 
-  /* Section titles: white hairline + small label */
+  /* Section titles: white hairline + title, one step up from the text */
   .section {
     margin-bottom: 40px;
   }
 
+  /* One step up from the text, so a long one-pager scans by its sections. */
   .section-title {
     padding-block: 20px;
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
     border-top: 1px solid var(--rule);
   }
 
