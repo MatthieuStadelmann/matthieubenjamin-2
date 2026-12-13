@@ -7,6 +7,10 @@ export const site = {
     'Swiss techno DJ and producer based in Berlin. Founder of Temporal Variation. Dark, atmospheric and psychedelic techno.',
   email: 'info@matthieubenjamin.com',
   ogImage: '/images/og-between-the-devil.jpg',
+  /** For the structured data; the description says the same in words. */
+  genres: ['Techno', 'Dark techno', 'Psychedelic techno'],
+  nationality: 'Switzerland',
+  basedIn: { city: 'Berlin', country: 'DE' },
 };
 
 /** Footer links, in display order. */
@@ -15,6 +19,15 @@ export const socials: { label: string; url: Url }[] = [
   { label: 'Bandcamp', url: 'https://temporalvariation.bandcamp.com' },
   { label: 'Instagram', url: 'https://www.instagram.com/matthieubenjamin_' },
   { label: 'Resident Advisor', url: 'https://ra.co/dj/matthieubenjamin' },
+];
+
+/** Profiles on music platforms, not shown on the page: listed in the structured
+ *  data (with the footer links) so search engines and AI assistants know they
+ *  are the same artist as this site. */
+export const musicPlatformProfiles: Url[] = [
+  'https://www.beatport.com/artist/matthieu-benjamin/1051607',
+  'https://open.spotify.com/artist/2Z6vgh8GSqutnf3sS2UUCu',
+  'https://music.apple.com/us/artist/matthieu-benjamin/1618735864',
 ];
 
 /** Opening screen: the next release. Remove or swap after release. */
@@ -30,11 +43,14 @@ export const featuredSet = {
   title: 'Matthieu Benjamin | HÖR',
   subtitle: 'Live from HÖR Berlin, 10.12.2024',
   youtubeId: 'IzO_8uo7WBo',
+  /** From the YouTube page; Google needs both for video results. ISO 8601. */
+  uploadDate: '2024-12-10T12:04:47-08:00',
+  duration: 'PT54M11S',
 };
 
 export const bio: string[] = [
   'Matthieu Benjamin is a Swiss techno DJ and producer based in Berlin. Driven by a search for rare and unconventional sounds, he plays and produces dark, atmospheric and psychedelic techno. His path took a decisive turn in 2019, when he started playing Swiss clubs and founded Temporal Variation.',
-  'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin, and is a resident of the Zurich label Adroit. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
+  'Behind the decks, he has played D! Club, Folklor, Le Zoo, La Gravière, Nordstern, Hive and Zinkbad in Switzerland and Sensorium in Berlin. Along the way he has shared line-ups with Jeff Mills, Marcel Dettmann, Kobosil, Nastia, Len Faki, Freddy K, Helena Hauff and Oscar Mulero.',
   'As a producer, he has released on Olympian, Newrhythmic, Illegal Alien, Anaøh, Immaterial.Archives, Eclectic Limited and Adroit, with close to 50 tracks out in a single year. His music has been played at Awakenings, Berghain, Fabric and Bassiani, and supported by Richie Hawtin, DVS1, Rødhåd, Adriana Lopez, Kr!z and Laurent Garnier.',
   'Temporal Variation began as an event series and grew into a label run as a space for collaboration. Its next release is his own EP, Between the Devil and the Deep, out on 15 January 2027.',
 ];

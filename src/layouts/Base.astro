@@ -3,17 +3,24 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { buildSiteGraph } from '../seo/structuredData';
 
 interface Props {
   title?: string;
   description?: string;
   /** True on the one-pager: the header's section links stay in-page anchors. */
   home?: boolean;
+  /** Page-specific structured data, added to the site's (artist, label, website). */
+  structuredData?: Record<string, unknown>[];
 }
 
-const { title = site.title, description = site.description, home = true } = Astro.props;
+const { title = site.title, description = site.description, home = true, structuredData = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [...buildSiteGraph(Astro.site!), ...structuredData],
+};
 ---
 
 <!doctype html>
@@ -27,6 +34,7 @@ const ogImage = new URL(site.ogImage, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#000000" />
 
     <link rel="preload" href="/fonts/SuisseIntl-Regular-WebM.woff2" as="font" type="font/woff2" crossorigin />
@@ -39,14 +47,7 @@ const ogImage = new URL(site.ogImage, Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'MusicGroup',
-      name: site.name,
-      genre: 'Techno',
-      url: Astro.site?.toString(),
-      email: site.email,
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <div id="top" class="page">

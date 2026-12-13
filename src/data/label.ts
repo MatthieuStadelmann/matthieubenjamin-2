@@ -5,6 +5,7 @@ export const label = {
   name: 'Temporal Variation',
   intro: 'Founded in 2019 as an event series, Temporal Variation grew into a label run as a space for collaboration.',
   url: 'https://temporalvariation.bandcamp.com' as Url,
+  founded: '2019',
 };
 
 /** A record sold on the label's Bandcamp store (temporalvariation.bandcamp.com/merch). */
