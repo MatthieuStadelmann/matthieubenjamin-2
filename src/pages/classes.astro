@@ -1,15 +1,19 @@
 ---
 /**
- * Production classes, the full page: what they are, the common questions,
- * then a link to book one. What students say runs in the ticker under the
- * menu, pinned on this page.
- * The questions stay open, one hairline row each: the question in capitals on
- * the left third, the answer on the right, like the Le Bloc page of La
- * Gravière. Search engines get them as an FAQPage.
+ * Production classes, the full page, built like the About section on the home
+ * page: the section title, then what the classes are in two columns of plain
+ * text, in Matthieu's words. Below, the common questions, the question on the
+ * left and its answer in the right column. What students say runs in the
+ * ticker under the menu, pinned on this page, and the menu's booking button
+ * books a class here.
+ * Search engines get the questions as an FAQPage.
  */
 import Base from '../layouts/Base.astro';
-import { classesIntro, classesQuestions } from '../data/classes';
+import { classesIntro, classesPitch, classesQuestions } from '../data/classes';
 import { site } from '../data/site';
+
+/** The page's one action: the menu's button (sticky, so always in reach), and a text link after the pitch. */
+const classBooking = { label: 'Book a class', href: `mailto:${site.email}?subject=Production%20classes` };
 
 const faq = {
   '@type': 'FAQPage',
@@ -21,91 +25,63 @@ const faq = {
 };
 ---
 
-<Base title={`Production classes — ${site.name}`} description={`${classesIntro} With ${site.name}.`} home={false} structuredData={[faq]}>
+<Base title={`Production classes — ${site.name}`} description={`${classesIntro} With ${site.name}.`} home={false} structuredData={[faq]} booking={classBooking}>
   <section class="section">
     <h1 class="section-title full-rule">Production classes</h1>
+    <div class="grid columns pitch">
+      <p class="span-6-desktop">{classesPitch[0]}</p>
+      <div class="span-6-desktop">
+        <p>{classesPitch[1]}</p>
+        <p class="book-link"><a href={classBooking.href}>{classBooking.label}</a></p>
+      </div>
+    </div>
+  </section>
 
-    <p class="intro">{classesIntro}</p>
-
-    <h2 class="sr-only">Questions</h2>
-    <dl class="questions">
+  <section class="section">
+    <h2 class="section-title full-rule">Questions</h2>
+    <dl>
       {classesQuestions.map(({ question, answer }) => (
-        <div class="question full-rule">
-          <dt>{question}</dt>
-          <dd>{answer}</dd>
+        <div class="grid columns question">
+          <dt class="span-6-desktop">{question}</dt>
+          <dd class="span-6-desktop">{answer}</dd>
         </div>
       ))}
     </dl>
-
-    <p class="book-row">
-      <a class="book" href={`mailto:${site.email}?subject=Production%20classes`}>Book a class</a>
-    </p>
   </section>
 </Base>
 
 <style>
-  .intro {
-    margin-bottom: 30px;
+  /* The two columns and their gap, as in About; stacked on phones. */
+  .columns {
+    column-gap: 30px;
   }
 
-  /* Questions: hairline rows across the whole width, the question in capitals
-     (like the ticker) above its answer; on desktop the question takes the left
-     4 of the site's 12 columns and the answer the rest, on the same line. */
-  .questions {
-    margin: 10px 0 0;
+  .pitch > * + * {
+    margin-top: 30px;
   }
 
-  .question {
-    display: grid;
-    gap: 5px;
-    padding-block: 12px 20px;
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-    border-top: 1px solid var(--rule);
+  .book-link {
+    margin-top: 10px;
   }
 
-  .question:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  dt {
-    line-height: 1.15;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-  }
-
+  dl,
   dd {
-    max-width: 40em;
     margin: 0;
   }
 
+  /* On phones a question sits on its answer, with room before the next. */
+  .question {
+    margin-bottom: 20px;
+  }
+
   @media (width >= 1024px) {
+    .pitch > * + * {
+      margin-top: 0;
+    }
+
+    /* One line each, like the home page lists. */
     .question {
-      grid-template-columns: 4fr 8fr;
-      align-items: baseline;
-      gap: 0;
+      margin-bottom: 10px;
     }
-
-    dt {
-      padding-right: 30px;
-      font-size: calc(28rem / 18);
-    }
-  }
-
-  /* The page's one action: white and underlined from the start, where other
-     links are grey until hovered; grey on hover. */
-  .book-row {
-    margin-top: 30px;
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-  }
-
-  .book {
-    color: var(--fg);
-    text-decoration: underline;
-  }
-
-  .book:is(:hover, :focus-visible) {
-    color: var(--muted);
   }
 </style>

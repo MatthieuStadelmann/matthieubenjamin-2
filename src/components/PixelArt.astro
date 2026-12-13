@@ -1,0 +1,32 @@
+---
+/**
+ * Pixel art drawn from rows of text: one `#` per pixel, as a single path in
+ * the text colour, at a whole number of screen pixels per pixel with crisp
+ * edges, so no pixel blurs. Decorative: hidden from screen readers.
+ */
+interface Props {
+  rows: string[];
+  /** Screen pixels per pixel. */
+  scale?: number;
+}
+
+const { rows, scale = 2 } = Astro.props;
+
+const width = rows[0].length;
+const height = rows.length;
+const path = rows
+  .flatMap((row, y) => [...row].map((pixel, x) => (pixel === '#' ? `M${x} ${y}h1v1h-1z` : '')))
+  .join('');
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} width={width * scale} height={height * scale} aria-hidden="true">
+  <path d={path} />
+</svg>
+
+<style>
+  svg {
+    flex-shrink: 0;
+    fill: currentcolor;
+    shape-rendering: crispedges;
+  }
+</style>

@@ -10,7 +10,43 @@ export interface Student {
   quote: string;
 }
 
-export const classesIntro = 'One-on-one techno production classes in Ableton Live.';
+export const classesIntro = 'One-on-one techno production classes, online, in Ableton Live.';
+
+/**
+ * What the classes are, in Matthieu's own words and tone: two paragraphs, one
+ * per column on /classes/ (like About on the home page).
+ */
+export const classesPitch: string[] = [
+  'My workflow is all about reducing friction, so I can keep trying ideas. I show you the techniques I use to get started quickly, and how I sketch most of my tracks: a set of sounds I sample from my favorite machines and use in my template to build a first draft fast.',
+  'Then I show you how I set up my mixing template, to bring those ideas to life and achieve a professional sound. Once you have a few sketches, we mostly work on them together: mixing them and making them better, until they sound the way you want :)',
+];
+
+/**
+ * The questions on /classes/, in the order shown. Only facts Matthieu has
+ * confirmed; add his answers here as they come (session length…).
+ */
+export const classesQuestions: { question: string; answer: string }[] = [
+  {
+    question: 'What level do I need?',
+    answer: 'Beginner or intermediate.',
+  },
+  {
+    question: 'In which language?',
+    answer: 'French or English.',
+  },
+  {
+    question: 'Online or in person?',
+    answer: 'Online, one-on-one.',
+  },
+  {
+    question: 'Which software?',
+    answer: 'Ableton Live.',
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'Price on request.',
+  },
+];
 
 export const students: Student[] = [
   {
@@ -48,28 +84,5 @@ export const students: Student[] = [
     url: 'https://soundcloud.com/eaien',
     tag: 'KR Records',
     quote: 'Matthieu provided great insights into his production process, from creative ideation to technical mixing techniques. His demeanour was approachable, passionate and encouraging!',
-  },
-];
-
-/**
- * The questions on /classes/, in the order shown. Only facts Matthieu has
- * confirmed; add his answers here as they come (level, topics, session length…).
- */
-export const classesQuestions: { question: string; answer: string }[] = [
-  {
-    question: 'Online or in person?',
-    answer: 'Online, one-on-one.',
-  },
-  {
-    question: 'Which software?',
-    answer: 'Ableton Live.',
-  },
-  {
-    question: 'How much does it cost?',
-    answer: 'On request: write and you’ll get the price.',
-  },
-  {
-    question: 'How do I book?',
-    answer: 'By email, with “Book a class” below. Say where you’re at with production and what you’d like to work on.',
   },
 ];

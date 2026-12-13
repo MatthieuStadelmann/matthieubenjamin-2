@@ -1,13 +1,19 @@
 ---
 import ClassesTicker from './ClassesTicker.astro';
+import PixelHeart from './PixelHeart.astro';
 import { site } from '../data/site';
 
 interface Props {
   /** True on the one-pager: section links stay in-page anchors. */
   home?: boolean;
+  /** The menu's booking button, when a page has its own (Book a class on /classes/). */
+  booking?: { label: string; href: string };
 }
 
-const { home = true } = Astro.props;
+/** The site's main call to action: last in the menu, the white box with the pink pixel heart (global .booking). */
+const gigBooking = { label: 'Book me', href: `mailto:${site.email}?subject=Booking` };
+
+const { home = true, booking = gigBooking } = Astro.props;
 
 const base = home ? '' : '/';
 
@@ -24,9 +30,6 @@ const nav = [
   { label: 'Classes', href: '/classes/' },
   { label: 'Flyers', href: '/flyers/' },
 ];
-
-/** The site's main call to action: last in the menu, a white box. */
-const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking` };
 ---
 
 <header class="header">
@@ -34,9 +37,8 @@ const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking`
     <a class="brand" href={home ? '#top' : '/'}>{site.name}</a>
     <nav class="nav" aria-label="Primary">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="booking" href={booking.href}>{booking.label}</a>
+      <a class="booking" href={booking.href}>{booking.label}<PixelHeart /></a>
     </nav>
-    <a class="booking bar-booking" href={booking.href}>{booking.label}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="burger-bar top"></span>
       <span class="burger-bar mid"></span>
@@ -49,13 +51,14 @@ const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking`
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
     <ul>
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      <li><a class="booking" href={booking.href}>{booking.label}</a></li>
+      <li><a class="booking" href={booking.href}>{booking.label}<PixelHeart scale={3} /></a></li>
     </ul>
   </nav>
 </header>
 
 <style>
-  /* Stays at the top while the page scrolls, so Booking is always in reach.
+  /* Stays at the top while the page scrolls, so the menu (and Booking in it)
+     is always in reach.
      Below the mobile menu (20) and the burger (30). */
   .header {
     position: sticky;
@@ -91,39 +94,19 @@ const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking`
     text-decoration: underline;
   }
 
-  /* The site's main action: a white box with black text, the one filled
-     shape in the menu; light grey on hover. */
-  .booking {
-    color: var(--bg);
-    background: var(--fg);
-  }
-
+  /* Booking: the site's main action, styled in global.css; here only where
+     it sits. */
   .nav .booking {
     margin-left: 10px;
-    padding: 2px 12px;
-  }
-
-  /* Below 1024px the menu hides behind the burger, so Booking also sits in
-     the bar, clear of the burger (fixed, 44px wide, in the right corner). */
-  .bar-booking {
-    margin-left: auto;
-    margin-right: 48px;
-    padding: 0 10px;
-    font-size: calc(16rem / 18);
-    line-height: calc(26 / 16);
   }
 
   .mobile-menu .booking {
-    display: inline-block;
     margin-top: 10px;
-    padding: 0 12px;
+    padding-block: 0;
   }
 
-  .nav .booking:is(:hover, :focus-visible),
-  .bar-booking:is(:hover, :focus-visible),
-  .mobile-menu .booking:is(:hover, :focus-visible) {
-    color: var(--bg);
-    background: var(--muted);
+  /* The menu links underline on hover; the box doesn't. */
+  .nav .booking:is(:hover, :focus-visible) {
     text-decoration: none;
   }
 
@@ -164,8 +147,8 @@ const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking`
     inset: 0;
     padding: calc(var(--header-h) + 8px) var(--gutter) 24px;
     background: var(--bg);
-    font-size: calc(30rem / 18);
-    line-height: 1.2;
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
   }
 
   .mobile-menu li {
@@ -178,7 +161,6 @@ const booking = { label: 'Booking', href: `mailto:${site.email}?subject=Booking`
     }
 
     .burger,
-    .bar-booking,
     .mobile-menu {
       display: none;
     }

@@ -49,11 +49,13 @@
     --font: 'Suisse Int', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-mono: 'ABC Areal Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-    /* Type: rem follows the visitor's browser text size. The root is 18px at
-       the default size, so calc(20rem / 18) reads as "20px by default". */
-    --text-sm: calc(14rem / 18);
-    --text-lg: calc(20rem / 18);
-    --leading-lg: 1.4;
+    /* Type: three sizes, each about 1.4 times the one below. rem follows the
+       visitor's browser text size; the root is 20px at the default size, so
+       calc(28rem / 20) reads as "28px by default". Body text is the root size
+       and needs no token. */
+    --text-sm: calc(14rem / 20);
+    --text-xl: calc(28rem / 20);
+    --leading-xl: 1.2; /* Body and small text keep the root's 1.5. */
   }
 
   @media (width <= 700px) {
@@ -133,9 +135,9 @@
    ------------------------------------------------------------------ */
 @layer base {
   html {
-    /* 18px at the browser's default text size, and it grows with it. */
-    font-size: 112.5%;
-    line-height: calc(30 / 18); /* 30px lines */
+    /* 20px at the browser's default text size, and it grows with it. */
+    font-size: 125%;
+    line-height: 1.5; /* 30px lines */
     color: var(--fg);
     background: var(--bg);
     color-scheme: dark;
@@ -192,6 +194,38 @@
     grid-column: span 12;
   }
 
+  /* The site's main action (Book me in the menu, Book a class): a white box
+     with black text and a pink pixel heart (PixelHeart), the one filled shape
+     on the site; light grey on hover, while the heart beats. The heart takes
+     its colour from `color`: PixelArt fills with currentcolor. */
+  .booking {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    padding: 2px 12px;
+    color: var(--bg);
+    background: var(--fg);
+  }
+
+  .booking svg {
+    color: var(--pink);
+  }
+
+  .booking:is(:hover, :focus-visible) {
+    color: var(--bg);
+    background: var(--muted);
+    text-decoration: none;
+  }
+
+  .booking:is(:hover, :focus-visible) svg {
+    animation: heartbeat 0.8s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 40%, 100% { transform: scale(1); }
+    20% { transform: scale(1.25); }
+  }
+
   /* Section titles: white hairline + small label */
   .section {
     margin-bottom: 40px;
@@ -199,8 +233,6 @@
 
   .section-title {
     padding-block: 20px;
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
     border-top: 1px solid var(--rule);
   }
 
@@ -220,20 +252,9 @@
     margin-bottom: 10px;
   }
 
-  /* Prominent cell in a row: bigger on mobile, body size on desktop */
-  .prominent {
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-  }
-
   @media (width >= 1024px) {
     .row {
       margin-bottom: 0;
-    }
-
-    .prominent {
-      font-size: inherit;
-      line-height: inherit;
     }
   }
 }

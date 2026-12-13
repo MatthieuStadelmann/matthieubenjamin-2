@@ -12,9 +12,11 @@ interface Props {
   home?: boolean;
   /** Page-specific structured data, added to the site's (artist, label, website). */
   structuredData?: Record<string, unknown>[];
+  /** The menu's booking button, when the page has its own; Book me otherwise. */
+  booking?: { label: string; href: string };
 }
 
-const { title = site.title, description = site.description, home = true, structuredData = [] } = Astro.props;
+const { title = site.title, description = site.description, home = true, structuredData = [], booking } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
 const graph = {
@@ -51,7 +53,7 @@ const graph = {
   </head>
   <body>
     <div id="top" class="page">
-      <Header home={home} />
+      <Header home={home} booking={booking} />
       <main class="main">
         <slot />
       </main>

@@ -91,7 +91,6 @@ const seconds = Math.round(characters * 0.2);
     right: 0;
     display: flex;
     height: var(--ticker-h);
-    font-size: 1rem;
     line-height: 1.2;
     color: var(--fg);
     background: var(--pink);
@@ -156,7 +155,7 @@ const seconds = Math.round(characters * 0.2);
      around them. */
   .name {
     font-family: var(--font-mono);
-    font-size: calc(14rem / 18);
+    font-size: var(--text-sm);
     text-transform: none;
     letter-spacing: 0.02em;
   }
@@ -165,7 +164,7 @@ const seconds = Math.round(characters * 0.2);
   .close {
     flex-shrink: 0;
     width: 44px;
-    font-size: calc(24rem / 18);
+    font-size: var(--text-xl);
     line-height: 1;
   }
 

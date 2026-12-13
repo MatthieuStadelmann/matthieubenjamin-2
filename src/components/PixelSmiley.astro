@@ -1,9 +1,7 @@
 ---
-/**
- * Our own pixel smiley, 12 × 12, for the classes ticker. Drawn one `#` per
- * pixel as a single path in the text colour, at exactly 2px per pixel with
- * crisp edges, so no pixel blurs. Decorative: hidden from screen readers.
- */
+/** Our own pixel smiley, 12 × 12, for the classes ticker. */
+import PixelArt from './PixelArt.astro';
+
 const rows = [
   '....####....',
   '..##....##..',
@@ -18,22 +16,6 @@ const rows = [
   '..##....##..',
   '....####....',
 ];
-
-const width = rows[0].length;
-const height = rows.length;
-const path = rows
-  .flatMap((row, y) => [...row].map((pixel, x) => (pixel === '#' ? `M${x} ${y}h1v1h-1z` : '')))
-  .join('');
 ---
 
-<svg viewBox={`0 0 ${width} ${height}`} width={width * 2} height={height * 2} aria-hidden="true">
-  <path d={path} />
-</svg>
-
-<style>
-  svg {
-    flex-shrink: 0;
-    fill: currentcolor;
-    shape-rendering: crispedges;
-  }
-</style>
+<PixelArt rows={rows} />
