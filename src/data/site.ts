@@ -50,7 +50,7 @@ const featuredReleaseSentence = isFeaturedReleaseOut
 
 export const featuredSet = {
   title: 'Matthieu Benjamin | HÖR',
-  subtitle: 'Live from HÖR Berlin, 10.12.2024',
+  subtitle: 'Live from HÖR Berlin',
   youtubeId: 'IzO_8uo7WBo',
   /** From the YouTube page; Google needs both for video results. ISO 8601. */
   uploadDate: '2024-12-10T12:04:47-08:00',
