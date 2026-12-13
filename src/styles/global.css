@@ -309,8 +309,7 @@
     .align-right-desktop { text-align: right; }
   }
 
-  /* Hairlines run edge to edge, like the classes ticker between them; text
-     keeps its gutter. Use it inside an element padded by the gutter. */
+  /* Hairlines run edge to edge; text keeps its gutter. Use it inside an element padded by the gutter. */
   .full-rule {
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
@@ -325,11 +324,10 @@
     vertical-align: top;
   }
 
-  /* A bar that comes and goes as the page scrolls (the classes ticker, the
-     player dock): fades in over a quarter second while it slides 6px into
-     place, from above by default; --arrive-from: 6px brings it up from
-     below. Hidden also takes it out of the tab order. data-shown="true"
-     shows it. */
+  /* A bar that comes and goes (the player dock): fades in over a quarter
+     second while it slides 6px into place, from above by default;
+     --arrive-from: 6px brings it up from below. Hidden also takes it out of
+     the tab order. data-shown="true" shows it. */
   .arrives {
     visibility: hidden;
     opacity: 0;

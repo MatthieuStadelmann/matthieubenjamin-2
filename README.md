@@ -28,7 +28,7 @@ All content lives in typed data files — no need to touch the components:
 | `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'`, each title opens SoundCloud's player docked at the bottom of the screen (`PlayerDock`) |
 | `src/data/label.ts` | Temporal Variation intro and the vinyl on its Bandcamp store — photos in `public/images/vinyl/<slug>.webp` and `<slug>-back.webp` (900×900) |
 | `src/data/flyers.ts` | Gig flyers, newest first — images in `public/images/flyers/<slug>.webp` and `<slug>-thumb.webp`. A section of the home page, so a playing mix keeps going; the old `/flyers/` address redirects there (`netlify.toml`) |
-| `src/data/classes.ts` | Production classes: intro and pitch (two columns) in the Classes section, right after About on the home page (the ticker links to it) (`/classes/` redirects there); the student quotes run in the pink ticker under the menu |
+| `src/data/classes.ts` | Production classes: intro (the smiley's hint, search engines), steps and the quotes shown (`shownInSection`) in the Classes section, right after About on the home page (`/classes/` redirects there) |
 
 Lists render in the order of the arrays.
 
@@ -40,7 +40,7 @@ Lists render in the order of the arrays.
 
 ```
 src/
-  components/   Header, ClassesTicker, ReleaseHero, FeaturedSet, About, Label, Mixes, Dates, Discography, SupportSection, Classes, Flyers, Footer, PlayerDock, Section, ListGroup, Row, SectionMark, PixelArt + pixelIcons.ts (pixel-art icons)
+  components/   Header, ReleaseHero, FeaturedSet, About, Label, Mixes, Dates, Discography, SupportSection, Classes, Flyers, Footer, PlayerDock, Section, ListGroup, Row, SectionMark, PixelArt + pixelIcons.ts (pixel-art icons)
   data/         content (see above), each file with its own types; sections.ts (the menu's anchors)
   utils/        dates, the opening screen, one sound at a time, embedded players, …
   layouts/      Base.astro (meta, OG, fonts)

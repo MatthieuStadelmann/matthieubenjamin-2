@@ -8,17 +8,30 @@ export interface Student {
   tag: string;
   /** Their exact words; a cut is marked with […]. */
   quote: string;
+  /** Quoted in the Production classes section, under the steps. */
+  shownInSection?: boolean;
 }
 
-export const classesIntro = 'One-on-one techno production classes, online, in Ableton Live.';
+/** The practical facts in one line: the hint on the classes' smiley, and for search engines. */
+export const classesIntro = 'One-on-one techno production classes, online, in Ableton Live, in French or English.';
 
 /**
- * What the classes are, in Matthieu's own words and tone: two paragraphs, one
- * per column in the Production classes section (like About).
+ * How the classes go, in Matthieu's own words and tone, one step per row in
+ * the Production classes section: a one-word label, then what happens.
  */
-export const classesPitch: string[] = [
-  'My workflow is all about reducing friction, so I can keep trying ideas. I show you the techniques I use to get started quickly, and how I sketch most of my tracks: a set of sounds I sample from my favorite machines and use in my template to build a first draft fast.',
-  'Then I show you how I set up my mixing template, to bring those ideas to life and achieve a professional sound. Once you have a few sketches, we mostly work on them together: mixing them and making them better, until they sound the way you want :)',
+export const classesSteps: { label: string; text: string }[] = [
+  {
+    label: 'Sketch',
+    text: 'My workflow is all about reducing friction, so I can keep trying ideas. I show you the techniques I use to get started quickly, and how I sketch most of my tracks: a set of sounds I sample from my favorite machines and use in my template to build a first draft fast.',
+  },
+  {
+    label: 'Mix',
+    text: 'Then I show you how to make the right decisions from the beginning, like choosing the right sources, and how I set up my mixing template to bring those ideas to life and achieve a professional sound.',
+  },
+  {
+    label: 'Repeat',
+    text: 'Once you have a few sketches, we mostly work on them together: mixing them and making them better, until they sound the way you want :)',
+  },
 ];
 
 export const students: Student[] = [
@@ -27,12 +40,14 @@ export const students: Student[] = [
     url: 'https://soundcloud.com/gioskimusic',
     tag: 'Le Zoo',
     quote: 'Discovering a much more elegant workflow that changed how I approach music production.',
+    shownInSection: true,
   },
   {
     name: 'ANOUCH',
     url: 'https://soundcloud.com/anouchdj',
     tag: 'Electric Playground',
     quote: 'Honestly, I’ve needed it for a long time and regret not signing up for classes earlier!',
+    shownInSection: true,
   },
   {
     name: 'PRISMAL',
@@ -45,17 +60,20 @@ export const students: Student[] = [
     url: 'https://soundcloud.com/anthony-riposi',
     tag: 'Nachtfalter',
     quote: 'Matthieu is an enthusiastic teacher who takes the time to show things off and explain how things work.',
+    shownInSection: true,
   },
   {
     name: 'art.ic',
     url: 'https://soundcloud.com/arthur-morand-378456510',
     tag: 'BCCO',
     quote: 'I go from a track that sounds pretty good to a track that sounds great.',
+    shownInSection: true,
   },
   {
     name: 'eaien',
     url: 'https://soundcloud.com/eaien',
     tag: 'KR Records',
     quote: 'Matthieu provided great insights into his production process, from creative ideation to technical mixing techniques. His demeanour was approachable, passionate and encouraging!',
+    shownInSection: true,
   },
 ];

@@ -1,5 +1,4 @@
 ---
-import ClassesTicker from './ClassesTicker.astro';
 import PixelArt from './PixelArt.astro';
 import { menuSections } from '../data/sections';
 import { bookings, site } from '../data/site';
@@ -35,8 +34,6 @@ const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` 
       <span class="burger-bar bot"></span>
     </button>
   </div>
-
-  <ClassesTicker />
 
   <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
     <ul>
@@ -186,11 +183,25 @@ const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` 
   // (underlined). A section is in view once its top reaches the line just under
   // the sticky header (where the menu's links land it, plus some slack); none
   // is, above About or in a section the menu doesn't list (HÖR set, Support).
+  // A click on a menu link underlines it at once and holds it while the page
+  // scrolls there, instead of the underline hopping through every section on
+  // the way; once the page stops, the scroll leads again.
   const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"], .mobile-menu a[href^="#"]')];
 
   if (sectionLinks.length) {
     const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
     let queued = false;
+    /** While the page scrolls to a clicked link's section: when that scroll counts as over. */
+    let clickedScrollEnds: number | undefined;
+    /** No scroll for this long after a click and the page has arrived. */
+    const scrollSettledMs = 150;
+
+    const markCurrent = (sectionId: string) => {
+      for (const link of sectionLinks) {
+        if (link.hash === `#${sectionId}`) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    };
 
     const markSectionInView = () => {
       queued = false;
@@ -199,13 +210,26 @@ const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` 
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= line) inView = section.id;
       }
-      for (const link of sectionLinks) {
-        if (link.hash === `#${inView}`) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
+      markCurrent(inView);
     };
 
+    const waitForScrollToSettle = () => {
+      clearTimeout(clickedScrollEnds);
+      clickedScrollEnds = setTimeout(() => {
+        clickedScrollEnds = undefined;
+        markSectionInView();
+      }, scrollSettledMs);
+    };
+
+    for (const link of sectionLinks) {
+      link.addEventListener('click', () => {
+        markCurrent(link.hash.slice(1));
+        waitForScrollToSettle();
+      });
+    }
+
     addEventListener('scroll', () => {
+      if (clickedScrollEnds !== undefined) return waitForScrollToSettle();
       if (!queued) {
         queued = true;
         requestAnimationFrame(markSectionInView);

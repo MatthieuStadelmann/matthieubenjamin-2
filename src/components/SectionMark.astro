@@ -3,23 +3,28 @@
  * What a click on a section's titles does, once beside its title, in grey:
  * opens Bandcamp, opens SoundCloud, or plays here (headphones: the mixes, in
  * the player dock). One mark for the whole list instead of one per row.
- * Sections whose titles lead nowhere get none. (Nor would a title like
- * "Supported by": a logo after it reads as a sponsor.)
+ * Sections whose titles lead nowhere get none, except Production classes:
+ * its smiley says nothing to click, just that the classes are friendly. (Nor
+ * would a title like "Supported by" get one: a logo after it reads as a
+ * sponsor.)
  * Decorative for screen readers; the hint shows on hover.
  */
 import PixelArt from './PixelArt.astro';
 
 interface Props {
-  mark: 'bandcamp' | 'soundcloud' | 'headphones';
+  mark: 'bandcamp' | 'soundcloud' | 'headphones' | 'smiley';
   /** What the mark means here, e.g. "Every release opens on Bandcamp". */
   hint: string;
 }
 
 const { mark, hint } = Astro.props;
+
+/** The smiley is twice as tall as the other marks (12 pixels): drawn at 2, it stands as tall as they do at 3. */
+const scale = mark === 'smiley' ? 2 : 3;
 ---
 
 <span class="inline-mark section-mark" title={hint} aria-hidden="true">
-  <PixelArt icon={mark} scale={3} />
+  <PixelArt icon={mark} scale={scale} />
 </span>
 
 <style>

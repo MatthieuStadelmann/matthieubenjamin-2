@@ -51,7 +51,7 @@ export const pixelIcons = {
     '####..',
     '##....',
   ],
-  /** Our own smiley (12 × 12): opens each item of the classes ticker. */
+  /** Our own smiley (12 × 12): beside the Production classes title. */
   smiley: [
     '....####....',
     '..##....##..',
