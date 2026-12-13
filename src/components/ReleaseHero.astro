@@ -2,6 +2,9 @@
 /**
  * Opening screen: the Between the Devil and the Deep cover, rebuilt in live type
  * (ABC Areal Mono + the Temporal Variation logo) so it stays sharp at any size.
+ * The cover is only a picture: a tap meant to scroll never opens anything.
+ * The way to Bandcamp is the title in the caption, a grey link like the
+ * release titles in Discography.
  */
 import { featuredRelease as release, isFeaturedReleaseOut } from '../data/site';
 import { toIsoDate } from '../utils/dates';
@@ -13,7 +16,7 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
 <section id="release" class="release">
   <h2 class="sr-only">{status}: Matthieu Benjamin, {release.title}</h2>
 
-  <a class="hero" href={release.url} target="_blank" rel="noopener" aria-label={`${action} ${release.title} on Bandcamp`}>
+  <div class="hero">
     <div class="art" aria-hidden="true">
       <div class="mono name-a">MAT{'\n'}THI{'\n'}EU</div>
       <div class="mono name-b">BEN{'\n'}JAM{'\n'}IN</div>
@@ -22,12 +25,12 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
     <span class="logo-wrap" aria-hidden="true">
       <img class="logo" src="/images/temporal-variation-vertical.svg" alt="" width="237" height="1010" />
     </span>
-  </a>
+  </div>
 
   <div class="grid caption full-rule">
     <div class="span-2-desktop"><time datetime={toIsoDate(release.date)}>{release.date}</time></div>
-    <div class="span-5-desktop">{release.title}</div>
-    <div class="span-5-desktop align-right-desktop">{release.label}</div>
+    <div class="span-5-desktop caption-title"><a href={release.url} target="_blank" rel="noopener" aria-label={`${action} ${release.title} on Bandcamp`}>{release.title}</a></div>
+    <div class="span-5-desktop align-right-desktop caption-label">{release.label}</div>
   </div>
 </section>
 
@@ -49,8 +52,6 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
     height: var(--hero-h);
     padding: var(--pad-top) 0 var(--pad-bottom);
     overflow: hidden;
-    color: inherit;
-    text-decoration: none;
   }
 
   .art {
@@ -86,12 +87,29 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
     max-width: none;
   }
 
-  /* The global .caption: date, title, and the label against the right edge,
-     split like the lists (2 / 5 / 5). The cover above is the link to
-     Bandcamp. Here on the cover's rule, closer to it. */
+  /* The global .caption: date, the title (the link to Bandcamp), and the
+     label against the right edge, split like the lists (2 / 5 / 5). Here on
+     the cover's rule, closer to it. */
   .caption {
     padding-top: 6px;
     border-top: 1px solid var(--rule);
+  }
+
+  /* Until the grid stops stacking: one line, the date on the left and the
+     title, the link, on the right edge, with no rule: it sits right under
+     the cover like a caption under a picture. The label goes: the cover's
+     vertical logo says it. */
+  @media (width < 1024px) {
+    .caption {
+      display: flex;
+      gap: var(--gutter);
+      justify-content: space-between;
+      border-top: 0;
+    }
+
+    .caption-label {
+      display: none;
+    }
   }
 
   /* Phones: the hero becomes square, like the cover, with the logo running full height. */
