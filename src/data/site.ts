@@ -14,6 +14,18 @@ export const site = {
   basedIn: { city: 'Berlin', country: 'DE' },
 };
 
+/**
+ * What the menu's booking button can say: Book me (a gig) everywhere, Book a
+ * class on /classes/. Same inbox, the subject tells them apart. The button is
+ * always as wide as the longest label, so the menu doesn't shift between pages.
+ */
+export const bookings = {
+  gig: { label: 'Book me', href: `mailto:${site.email}?subject=Booking` },
+  classes: { label: 'Book a class', href: `mailto:${site.email}?subject=Production%20classes` },
+};
+
+export type Booking = (typeof bookings)[keyof typeof bookings];
+
 /** Footer links, in display order. */
 export const socials: { label: string; url: Url }[] = [
   { label: 'Soundcloud', url: 'https://soundcloud.com/matthieubenjamin' },

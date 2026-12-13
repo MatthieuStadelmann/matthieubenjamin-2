@@ -10,10 +10,10 @@
  */
 import Base from '../layouts/Base.astro';
 import { classesIntro, classesPitch, classesQuestions } from '../data/classes';
-import { site } from '../data/site';
+import { bookings, site } from '../data/site';
 
 /** The page's one action: the menu's button (sticky, so always in reach), and a text link after the pitch. */
-const classBooking = { label: 'Book a class', href: `mailto:${site.email}?subject=Production%20classes` };
+const classBooking = bookings.classes;
 
 const faq = {
   '@type': 'FAQPage',
@@ -32,7 +32,7 @@ const faq = {
       <p class="span-6-desktop">{classesPitch[0]}</p>
       <div class="span-6-desktop">
         <p>{classesPitch[1]}</p>
-        <p class="book-link"><a href={classBooking.href}>{classBooking.label}</a></p>
+        <p class="book-link"><a class="action-link" href={classBooking.href}>{classBooking.label}</a></p>
       </div>
     </div>
   </section>

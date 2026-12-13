@@ -26,7 +26,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 
   <div class="grid caption">
     <div class="span-7-desktop">{title} — {subtitle}</div>
-    <div class="span-5-desktop align-right-desktop"><a href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
+    <div class="span-5-desktop align-right-desktop"><a class="action-link" href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
   </div>
 </section>
 
@@ -69,15 +69,11 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
   }
 
   /* Small print under the video, like the caption under the release cover;
-     the link at body size, like every link on the site, on the same baseline. */
+     the link is an .action-link (body size), on the same baseline. */
   .caption {
     align-items: baseline;
     padding-top: 10px;
     font-size: var(--text-sm);
-  }
-
-  .caption a {
-    font-size: 1rem;
   }
 
   @media (width <= 700px) {

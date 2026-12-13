@@ -4,7 +4,7 @@ import type { Release } from './types';
 export const releases: Release[] = [
   // Albums & EPs
   { kind: 'ep', year: '2027', title: 'Between the Devil and the Deep', label: 'Temporal Variation', catalog: 'TVDGTL002', url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' },
-  { kind: 'ep', year: '2025', title: 'Sex Drive', label: 'Temporal Variation', catalog: 'TV003 · 12" vinyl', url: 'https://temporalvariation.bandcamp.com/album/sex-drive' },
+  { kind: 'ep', year: '2025', title: 'Sex Drive', label: 'Temporal Variation', catalog: 'TV003', url: 'https://temporalvariation.bandcamp.com/album/sex-drive' },
   { kind: 'ep', year: '2024', title: 'Olympian 55', label: 'Olympian', catalog: 'OLY055', url: 'https://modularz.bandcamp.com/album/olympian-55' },
   { kind: 'ep', year: '2024', title: 'Olympian 47 (split EP w/ Obscur)', label: 'Olympian', catalog: 'OLY047', url: 'https://modularz.bandcamp.com/album/olympian-47-2' },
   { kind: 'ep', year: '2023', title: 'Depraved EP', label: 'Adroit Recordings', catalog: 'ADT020', url: 'https://adroitrecordings.bandcamp.com/album/matthieu-benjamin-depraved' },

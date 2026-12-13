@@ -8,7 +8,7 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 
 <Base title={`Flyers — ${site.name}`} description={`Flyers from ${site.name}'s gigs since ${first}.`} home={false}>
   <section class="section">
-    <h1 class="section-title full-rule">Flyers</h1>
+    <h1 class="sr-only">Flyers</h1>
     <div class="flyers">
       {flyers.map((f, i) => (
         <a
@@ -47,16 +47,15 @@ const first = flyers[flyers.length - 1].date.slice(-4);
 </Base>
 
 <style>
-  h1 {
-    margin-bottom: 20px;
-  }
-
   /* Masonry: flyers only, each at its own shape. Without JavaScript the flyers
      flow in plain CSS columns; the script below re-deals them left to right
-     into the shortest column, so the newest stay at the top. */
+     into the shortest column, so the newest stay at the top. The page opens
+     on them, with no visible title (the menu says where we are), one gutter
+     below the menu, as between the columns. */
   .flyers {
     --cols: 3;
 
+    padding-top: var(--gutter);
     columns: var(--cols);
     column-gap: var(--gutter);
   }
