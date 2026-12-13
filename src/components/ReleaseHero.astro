@@ -87,14 +87,12 @@ const action = isFeaturedReleaseOut ? 'Buy' : 'Pre-order';
     max-width: none;
   }
 
-  /* Small print under the cover: date, title, label, then the action (which
-     says whether it's out yet; .action-link, so body size), all on one
-     baseline. The action gets 3 columns so it fits on one line. */
+  /* The global .caption: date, title, label, then the action (which says
+     whether it's out yet; .action-link, so body size). The action gets 3
+     columns so it fits on one line. Here on the cover's rule, closer to it. */
   .caption {
-    align-items: baseline;
     padding-top: 6px;
     border-top: 1px solid var(--rule);
-    font-size: var(--text-sm);
   }
 
   /* Phones: the hero becomes square, like the cover, with the logo running full height. */

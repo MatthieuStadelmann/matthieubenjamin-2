@@ -6,15 +6,15 @@
  * sitemap leaves it out.
  */
 import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
 import { site } from '../data/site';
 ---
 
 <Base title={`Page not found — ${site.name}`} description="This page doesn't exist." home={false}>
-  <section class="section">
-    <h1 class="section-title full-rule">Page not found</h1>
+  <Section title="Page not found" level={1}>
     <p>This page doesn't exist, or it moved.</p>
     <p class="home-link"><a class="action-link" href="/">Go to the home page</a></p>
-  </section>
+  </Section>
 </Base>
 
 <style>

@@ -1,27 +1,23 @@
 ---
+import Section from './Section.astro';
 import { bio } from '../data/site';
 
 const half = Math.ceil(bio.length / 2);
 const columns = [bio.slice(0, half), bio.slice(half)];
 ---
 
-<section id="about" class="section">
-  <h2 class="section-title full-rule">About</h2>
-  <div class="grid about">
+<Section id="about" title="About">
+  <div class="grid text-columns">
     {columns.map((paragraphs) => (
       <div class="span-6-desktop">
         {paragraphs.map((p) => <p>{p}</p>)}
       </div>
     ))}
   </div>
-</section>
+</Section>
 
 <style>
-  .about {
-    gap: 30px;
-  }
-
   p + p {
-    margin-top: 30px;
+    margin-top: var(--column-gap);
   }
 </style>

@@ -1,17 +1,20 @@
 ---
 /**
- * Pixel art drawn from rows of text: one `#` per pixel, as a single path in
- * the text colour, at a whole number of screen pixels per pixel with crisp
- * edges, so no pixel blurs. Decorative: hidden from screen readers.
+ * One of the pixel-art icons (pixelIcons.ts), as a single path in the text
+ * colour, at a whole number of screen pixels per pixel with crisp edges, so
+ * no pixel blurs. Decorative: hidden from screen readers.
  */
+import { pixelIcons, type PixelIcon } from './pixelIcons';
+
 interface Props {
-  rows: string[];
-  /** Screen pixels per pixel. */
+  icon: PixelIcon;
+  /** Screen pixels per pixel: 2 next to body text, 3 beside a section title or the big menu text. */
   scale?: number;
 }
 
-const { rows, scale = 2 } = Astro.props;
+const { icon, scale = 2 } = Astro.props;
 
+const rows = pixelIcons[icon];
 const width = rows[0].length;
 const height = rows.length;
 const path = rows

@@ -21,9 +21,9 @@ All content lives in typed data files — no need to touch the components:
 
 | File | What |
 |---|---|
-| `src/data/site.ts` | Name, email, socials, bio, next release (opening screen), featured HÖR set |
+| `src/data/site.ts` | Name, email, socials, bio, which release the opening screen shows (`featuredCatalog`), featured HÖR set |
 | `src/data/gigs.ts` | `upcoming` (shown as "Next" when not empty) and `past` (selected) dates |
-| `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to its Bandcamp page |
+| `src/data/releases.ts` | Discography — `kind: 'ep' \| 'single' \| 'compilation'`, every entry links to its Bandcamp page; the release on the opening screen also has its `date` |
 | `src/data/support.ts` | Mixes by other DJs featuring your tracks |
 | `src/data/mixes.ts` | Your own recordings — `kind: 'club' \| 'podcast'`, each title opens SoundCloud's player docked at the bottom of the screen (`PlayerDock`); `favourite: true` marks the sets one of which waits there, ready to play, on arrival |
 | `src/data/label.ts` | Temporal Variation intro and the vinyl on its Bandcamp store — photos in `public/images/vinyl/<slug>.webp` and `<slug>-back.webp` (900×900) |
@@ -34,14 +34,15 @@ Lists render in the order of the arrays.
 
 ### After the EP is out
 
-`src/components/ReleaseHero.astro` is the opening screen built from the *Between the Devil and the Deep* cover. Once the release has had its moment, remove `<ReleaseHero />` from `src/pages/index.astro` so the HÖR set leads the page again, or update `nextRelease` in `site.ts` for the next record.
+`src/components/ReleaseHero.astro` is the opening screen built from the *Between the Devil and the Deep* cover. Once the release has had its moment, remove `<ReleaseHero />` from `src/pages/index.astro` so the HÖR set leads the page again, or point `featuredCatalog` in `site.ts` at the next record (its entry in `releases.ts` needs a `date`).
 
 ## Structure
 
 ```
 src/
-  components/   Header, ClassesTicker, ReleaseHero, FeaturedSet, About, Label, Mixes, Dates, Discography, SupportSection, Classes, Flyers, Footer, PlayerDock, Row, SectionMark, Pixel* (pixel-art icons)
-  data/         content (see above) + types.ts
+  components/   Header, ClassesTicker, ReleaseHero, FeaturedSet, About, Label, Mixes, Dates, Discography, SupportSection, Classes, Flyers, Footer, PlayerDock, Section, ListGroup, Row, SectionMark, PixelArt + pixelIcons.ts (pixel-art icons)
+  data/         content (see above), each file with its own types; sections.ts (the menu's anchors)
+  utils/        dates, the opening screen, one sound at a time, embedded players, …
   layouts/      Base.astro (meta, OG, fonts)
   pages/        index.astro (the one page), 404.astro, llms.txt.ts
   styles/       global.css (tokens, 12-col grid, lists)

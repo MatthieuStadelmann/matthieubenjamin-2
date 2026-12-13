@@ -1,4 +1,5 @@
 import type { Url } from './types';
+import { releases } from './releases';
 import { buildDay, toIsoDate, toLongDate } from '../utils/dates';
 
 export const site = {
@@ -50,14 +51,15 @@ export const musicPlatformProfiles: { label: string; url: Url }[] = [
   { label: 'Apple Music', url: 'https://music.apple.com/us/artist/matthieu-benjamin/1618735864' },
 ];
 
-/** Opening screen: the release it shows. Swap it for the next one when there is one. */
-export const featuredRelease = {
-  title: 'Between the Devil and the Deep',
-  label: 'Temporal Variation',
-  catalog: 'TVDGTL002',
-  date: '15.01.2027',
-  url: 'https://temporalvariation.bandcamp.com/album/between-the-devil-and-the-deep-2' as Url,
-};
+/**
+ * Opening screen: the release it shows, found in releases.ts by its catalogue
+ * number; its entry there needs a `date`. Swap it for the next one when there
+ * is one.
+ */
+const featuredCatalog = 'TVDGTL002';
+const featured = releases.find((release) => release.catalog === featuredCatalog);
+if (!featured?.date) throw new Error(`site.ts: releases.ts has no release ${featuredCatalog} with a date`);
+export const featuredRelease = { ...featured, date: featured.date };
 
 /** From the release day on (at the next nightly build), the site says "out now"
  *  instead of "pre-order". */

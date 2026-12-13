@@ -7,9 +7,7 @@
  * "Supported by": a logo after it reads as a sponsor.)
  * Decorative for screen readers; the hint shows on hover.
  */
-import PixelBandcamp from './PixelBandcamp.astro';
-import PixelHeadphones from './PixelHeadphones.astro';
-import PixelSoundcloud from './PixelSoundcloud.astro';
+import PixelArt from './PixelArt.astro';
 
 interface Props {
   mark: 'bandcamp' | 'soundcloud' | 'headphones';
@@ -20,20 +18,14 @@ interface Props {
 const { mark, hint } = Astro.props;
 ---
 
-<span class="section-mark" title={hint} aria-hidden="true">
-  {mark === 'bandcamp' && <PixelBandcamp scale={3} />}
-  {mark === 'soundcloud' && <PixelSoundcloud scale={3} />}
-  {mark === 'headphones' && <PixelHeadphones scale={3} />}
+<span class="inline-mark section-mark" title={hint} aria-hidden="true">
+  <PixelArt icon={mark} scale={3} />
 </span>
 
 <style>
-  /* At the size of the title's letters, on its line. */
+  /* At the size of the title's letters, on its line (global .inline-mark). */
   .section-mark {
-    display: inline-flex;
-    align-items: center;
-    height: 1lh;
     margin-left: 12px;
-    vertical-align: top;
     color: var(--muted);
   }
 </style>

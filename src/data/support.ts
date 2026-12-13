@@ -1,4 +1,14 @@
-import type { Support } from './types';
+import type { Url } from './types';
+
+export interface Support {
+  year: string;
+  dj: string;
+  /** Mix, show or event. */
+  show: string;
+  /** Matthieu Benjamin track(s) played. */
+  track: string;
+  url: Url;
+}
 
 /** Selected mixes featuring Matthieu Benjamin tracks — newest first. */
 export const support: Support[] = [

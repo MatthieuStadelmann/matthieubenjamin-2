@@ -1,0 +1,13 @@
+---
+/** A list of Rows under its heading (Next, Singles, Podcasts…). */
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+---
+
+<h3>{heading}</h3>
+<ul class="list">
+  <slot />
+</ul>

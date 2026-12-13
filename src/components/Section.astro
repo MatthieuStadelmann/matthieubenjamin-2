@@ -1,0 +1,30 @@
+---
+/**
+ * A section of the page: its anchor, the title on a white hairline running
+ * edge to edge, and what a click on its list's titles does (SectionMark),
+ * then the content. The 404 page's title is its h1.
+ */
+import type { ComponentProps } from 'astro/types';
+import SectionMark from './SectionMark.astro';
+import type { SectionId } from '../data/sections';
+
+interface Props {
+  /** The anchor the menu links to; none on a page of its own (404). */
+  id?: SectionId;
+  title: string;
+  mark?: ComponentProps<typeof SectionMark>;
+  /** The page's own title (404) is an h1; a section of the home page is an h2. */
+  level?: 1 | 2;
+}
+
+const { id, title, mark, level = 2 } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+
+<section id={id} class="section">
+  <Heading class="section-title full-rule">
+    {title}
+    {mark && <SectionMark {...mark} />}
+  </Heading>
+  <slot />
+</section>

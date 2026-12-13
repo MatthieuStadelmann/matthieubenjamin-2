@@ -8,6 +8,7 @@
  * (oneSoundAtATime).
  * V2: drop a short muted loop at /public/video/hor-loop.mp4 and set `loop` below.
  */
+import Section from './Section.astro';
 import { featuredSet } from '../data/site';
 
 const { youtubeId, title, subtitle } = featuredSet;
@@ -16,8 +17,7 @@ const poster = '/images/hor-berlin-set.webp';
 const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 ---
 
-<section id="set" class="section">
-  <h2 class="section-title full-rule">HÖR set</h2>
+<Section id="set" title="HÖR set">
 
   <div class="player" data-youtube-id={youtubeId}>
     {loop
@@ -32,7 +32,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
     <div class="span-7-desktop">{title} — {subtitle}</div>
     <div class="span-5-desktop align-right-desktop"><a class="action-link" href={watchUrl} target="_blank" rel="noopener">Watch on YouTube</a></div>
   </div>
-</section>
+</Section>
 
 <style>
   .player {
@@ -72,14 +72,6 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
     background: color-mix(in srgb, var(--bg) 80%, transparent);
   }
 
-  /* Small print under the video, like the caption under the release cover;
-     the link is an .action-link (body size), on the same baseline. */
-  .caption {
-    align-items: baseline;
-    padding-top: 10px;
-    font-size: var(--text-sm);
-  }
-
   @media (width <= 700px) {
     .play {
       width: 64px;
@@ -90,6 +82,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
 
 <script>
   import { announceSoundStarted, onOtherSoundStarted } from '../utils/oneSoundAtATime';
+  import { onPlayerMessage, tellPlayer } from '../utils/playerFrame';
 
   /** Where the player loads from, and the only sender its messages are taken from. */
   const youtubeOrigin = 'https://www.youtube-nocookie.com';
@@ -110,7 +103,7 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
       player.replaceChildren(iframe);
       announceSoundStarted('video');
 
-      const tell = (message: object) => iframe.contentWindow?.postMessage(JSON.stringify(message), youtubeOrigin);
+      const tell = (message: object) => tellPlayer(iframe, youtubeOrigin, message);
       const pause = () => tell({ event: 'command', func: 'pauseVideo', args: [] });
 
       // The player only reports once asked to: ask until it answers.
@@ -128,15 +121,8 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
       let pauseOnStart = false;
       let lastState: number | undefined;
 
-      window.addEventListener('message', (event) => {
-        if (event.origin !== youtubeOrigin || event.source !== iframe.contentWindow) return;
+      onPlayerMessage<{ event?: string; info?: number | { playerState?: number } }>(iframe, youtubeOrigin, (data) => {
         answered = true;
-        let data: { event?: string; info?: number | { playerState?: number } };
-        try {
-          data = JSON.parse(event.data);
-        } catch {
-          return;
-        }
         const state = typeof data.info === 'number' ? data.info : data.info?.playerState;
         // Progress updates can repeat the state: only a change counts.
         if (state === undefined || state === lastState) return;

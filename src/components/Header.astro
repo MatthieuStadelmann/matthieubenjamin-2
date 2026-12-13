@@ -1,6 +1,7 @@
 ---
 import ClassesTicker from './ClassesTicker.astro';
-import PixelHeart from './PixelHeart.astro';
+import PixelArt from './PixelArt.astro';
+import { menuSections } from '../data/sections';
 import { bookings, site } from '../data/site';
 
 interface Props {
@@ -15,17 +16,7 @@ const booking = bookings.gig;
 
 const base = home ? '' : '/';
 
-const sections = [
-  { label: 'About', href: '#about' },
-  { label: 'Label', href: '#label' },
-  { label: 'Mixes', href: '#mixes' },
-  { label: 'Dates', href: '#dates' },
-  { label: 'Discography', href: '#discography' },
-  { label: 'Classes', href: '#classes' },
-  { label: 'Flyers', href: '#flyers' },
-];
-
-const nav = sections.map((item) => ({ ...item, href: base + item.href }));
+const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` }));
 ---
 
 <header class="header">
@@ -35,7 +26,7 @@ const nav = sections.map((item) => ({ ...item, href: base + item.href }));
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
       <a class="booking" href={booking.href}>
         {booking.label}
-        <PixelHeart />
+        <PixelArt icon="heart" />
       </a>
     </nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -53,7 +44,7 @@ const nav = sections.map((item) => ({ ...item, href: base + item.href }));
       <li>
         <a class="booking" href={booking.href}>
           {booking.label}
-          <PixelHeart scale={3} />
+          <PixelArt icon="heart" scale={3} />
         </a>
       </li>
     </ul>

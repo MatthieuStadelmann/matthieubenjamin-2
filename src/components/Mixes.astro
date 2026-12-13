@@ -1,31 +1,21 @@
 ---
+import ListGroup from './ListGroup.astro';
 import Row from './Row.astro';
-import SectionMark from './SectionMark.astro';
+import Section from './Section.astro';
 import { mixes } from '../data/mixes';
-import type { MixKind } from '../data/types';
+import { groupByKind } from '../utils/groupByKind';
 import { soundcloudPlayerUrl } from '../utils/soundcloudPlayerUrl';
 
-const groups: { kind: MixKind; label: string }[] = [
-  { kind: 'club', label: 'Club recordings' },
-  { kind: 'podcast', label: 'Podcasts' },
-];
+const groups = groupByKind(mixes, [
+  { kind: 'club', heading: 'Club recordings' },
+  { kind: 'podcast', heading: 'Podcasts' },
+]);
 ---
 
-<section id="mixes" class="section">
-  <h2 class="section-title full-rule">
-    Mixes
-    <SectionMark mark="headphones" hint="The mixes play here" />
-  </h2>
-
-  {groups.map(({ kind, label }) => {
-    const items = mixes.filter((m) => m.kind === kind);
-    return items.length > 0 && (
-      <>
-        <h3>{label}</h3>
-        <ul class="list">
-          {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} playerUrl={soundcloudPlayerUrl(m.url)} />)}
-        </ul>
-      </>
-    );
-  })}
-</section>
+<Section id="mixes" title="Mixes" mark={{ mark: 'headphones', hint: 'The mixes play here' }}>
+  {groups.map(({ heading, items }) => (
+    <ListGroup heading={heading}>
+      {items.map((m) => <Row first={m.year} title={m.title} href={m.url} third={m.where} fourth={m.length} playerUrl={soundcloudPlayerUrl(m.url)} />)}
+    </ListGroup>
+  ))}
+</Section>

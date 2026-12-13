@@ -8,6 +8,7 @@
  * a link puts its address in the browser's corner, right over the dock's
  * player; without JavaScript the thumbnails show, without the carousel.
  */
+import Section from './Section.astro';
 import { flyers } from '../data/flyers';
 
 /** The newest flyers that keep the first row, before the featured ones: a row on desktop. */
@@ -16,8 +17,7 @@ const rest = flyers.filter((f) => !f.featured);
 const inGridOrder = [...rest.slice(0, newestUpFront), ...flyers.filter((f) => f.featured), ...rest.slice(newestUpFront)];
 ---
 
-<section id="flyers" class="section">
-  <h2 class="section-title full-rule">Flyers</h2>
+<Section id="flyers" title="Flyers">
   <div class="flyers">
     {inGridOrder.map((f, i) => (
       <button
@@ -52,7 +52,8 @@ const inGridOrder = [...rest.slice(0, newestUpFront), ...flyers.filter((f) => f.
       <button class="lightbox-nav lightbox-next" type="button" aria-label="Next flyer">→</button>
     </div>
     <p class="lightbox-caption"></p>
-  </dialog></section>
+  </dialog>
+</Section>
 
 <style>
   /* Masonry: flyers only, each at its own shape. Without JavaScript the flyers

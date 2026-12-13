@@ -13,7 +13,7 @@
  * included; a new tab or a later visit shows it again. Without JavaScript it
  * never shows.
  */
-import PixelSmiley from './PixelSmiley.astro';
+import PixelArt from './PixelArt.astro';
 import { classesIntro, students } from '../data/classes';
 
 const topic = 'Student feedback:';
@@ -29,14 +29,14 @@ const characters = items.reduce((sum, item) => sum + item.topic.length + item.te
 const seconds = Math.round(characters * 0.2);
 ---
 
-<div class="ticker-bar" data-shown="false">
+<div class="ticker-bar arrives" data-shown="false">
   <a class="ticker" href="/#classes" aria-label="Production classes: what students say">
     <span class="track" style={`--duration: ${seconds}s`}>
       {copies.map((copy) => (
         <span class="copy" aria-hidden={copy > 0 ? 'true' : undefined}>
           {items.map((item) => (
             <span class="item">
-              <PixelSmiley />
+              <PixelArt icon="smiley" />
               {item.topic && <span>{item.topic}</span>}
               <span>{item.text}</span>
               {item.name && <span class="name">{item.name}</span>}
@@ -67,8 +67,8 @@ const seconds = Math.round(characters * 0.2);
 
   /* Hangs under the menu bar, over the page (nothing below moves when it
      arrives), edge to edge. Hidden until the script says the opening screen is
-     past; hidden also takes it out of the tab
-     order. Below the mobile menu. */
+     past, then it arrives (global .arrives), down from under the menu. Below
+     the mobile menu. */
   .ticker-bar {
     position: absolute;
     top: 100%;
@@ -79,16 +79,6 @@ const seconds = Math.round(characters * 0.2);
     line-height: 1.2;
     color: var(--fg);
     background: var(--pink);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-  }
-
-  .ticker-bar[data-shown='true'] {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
   }
 
   /* White capitals on the pink; hover only pauses it (below). */
@@ -180,45 +170,27 @@ const seconds = Math.round(characters * 0.2);
 </style>
 
 <script>
+  import { rememberDismissed, wasDismissed } from '../utils/dismissedForSession';
+  import { watchPastOpeningScreen } from '../utils/openingScreen';
+
   const bar = document.querySelector<HTMLElement>('.ticker-bar');
-  // sessionStorage lasts as long as the tab: that is "until the next visit".
-  const storageKey = 'classes-ticker-hidden';
+  /** The × hides the band until the next visit. */
+  const hiddenKey = 'classes-ticker-hidden';
 
-  const wasHidden = () => {
-    try {
-      return sessionStorage.getItem(storageKey) === '1';
-    } catch {
-      return false;
-    }
-  };
-
-  if (bar && wasHidden()) {
+  if (bar && wasDismissed(hiddenKey)) {
     bar.remove();
   } else if (bar) {
     const root = document.documentElement;
     root.classList.add('has-ticker');
 
-    // Past the opening screen: on the home page, once the release hero has
-    // gone up under the menu; elsewhere, after half a screen of scrolling.
-    const hero = document.getElementById('release');
-    const headerHeight = () => bar.offsetParent?.getBoundingClientRect().height ?? 0;
-    const update = () => {
-      const past = hero ? hero.getBoundingClientRect().bottom <= headerHeight() : window.scrollY > window.innerHeight / 2;
+    const showing = new AbortController();
+    watchPastOpeningScreen((past) => {
       bar.dataset.shown = String(past);
-    };
-
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    }, showing.signal);
 
     bar.querySelector('.close')?.addEventListener('click', () => {
-      try {
-        sessionStorage.setItem(storageKey, '1');
-      } catch {
-        // Storage blocked: hidden for this page only.
-      }
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      rememberDismissed(hiddenKey);
+      showing.abort();
       root.classList.remove('has-ticker');
       bar.remove();
     });

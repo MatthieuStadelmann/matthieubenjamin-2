@@ -1,4 +1,18 @@
-import type { Mix } from './types';
+import type { Url } from './types';
+
+export type MixKind = 'club' | 'podcast';
+
+export interface Mix {
+  year: string;
+  title: string;
+  /** Venue, event or podcast/label. */
+  where: string;
+  length: string;
+  kind: MixKind;
+  url: Url;
+  /** One of the favourites the player dock has ready to play on arrival, picked at random per visit. */
+  favourite?: boolean;
+}
 
 /**
  * Matthieu Benjamin's own recordings, newest first. `favourite`: one of them

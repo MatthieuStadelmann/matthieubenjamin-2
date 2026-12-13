@@ -1,32 +1,21 @@
 ---
+import ListGroup from './ListGroup.astro';
 import Row from './Row.astro';
-import SectionMark from './SectionMark.astro';
+import Section from './Section.astro';
 import { releases } from '../data/releases';
-import type { ReleaseKind } from '../data/types';
+import { groupByKind } from '../utils/groupByKind';
 
-const groups: { kind: ReleaseKind; label: string }[] = [
-  { kind: 'ep', label: 'Albums & EPs' },
-  { kind: 'single', label: 'Singles' },
-  { kind: 'compilation', label: 'Compilations' },
-];
+const groups = groupByKind(releases, [
+  { kind: 'ep', heading: 'Albums & EPs' },
+  { kind: 'single', heading: 'Singles' },
+  { kind: 'compilation', heading: 'Compilations' },
+]);
 ---
 
-<section id="discography" class="section">
-  <h2 class="section-title full-rule">
-    Discography
-    <SectionMark mark="bandcamp" hint="Every release opens on Bandcamp" />
-  </h2>
-
-  {groups.map(({ kind, label }) => {
-    const items = releases.filter((r) => r.kind === kind);
-    return items.length > 0 && (
-      <>
-        <h3>{label}</h3>
-        <ul class="list">
-          {items.map((r) => <Row first={r.year} title={r.title} href={r.url} third={r.label} fourth={r.catalog} />)}
-        </ul>
-      </>
-    );
-  })}
-</section>
-
+<Section id="discography" title="Discography" mark={{ mark: 'bandcamp', hint: 'Every release opens on Bandcamp' }}>
+  {groups.map(({ heading, items }) => (
+    <ListGroup heading={heading}>
+      {items.map((r) => <Row first={r.year} title={r.title} href={r.url} third={r.label} fourth={r.catalog} />)}
+    </ListGroup>
+  ))}
+</Section>

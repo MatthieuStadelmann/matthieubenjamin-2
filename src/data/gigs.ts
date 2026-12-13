@@ -1,5 +1,15 @@
-import type { Gig } from './types';
+import type { Url } from './types';
 import { buildDay, toIsoDate } from '../utils/dates';
+
+export interface Gig {
+  /** Display date, DD.MM.YYYY */
+  date: string;
+  /** Event name, optionally with the headliner ("Techno, w/ Helena Hauff"). */
+  event: string;
+  venue: string;
+  city: string;
+  url?: Url;
+}
 
 /**
  * Selected gigs, in any order (newest first reads best). Each build sorts them

@@ -1,27 +1,23 @@
 ---
+import ListGroup from './ListGroup.astro';
 import Row from './Row.astro';
+import Section from './Section.astro';
 import { upcoming, past } from '../data/gigs';
 import { toIsoDate } from '../utils/dates';
 ---
 
-<section id="dates" class="section">
-  <h2 class="section-title full-rule">Dates</h2>
-
+<Section id="dates" title="Dates">
   {upcoming.length > 0 && (
-    <>
-      <h3>Next</h3>
-      <ul class="list">
-        {upcoming.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
-      </ul>
-    </>
+    <ListGroup heading="Next">
+      {upcoming.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} href={g.url} third={g.venue} fourth={g.city} />)}
+    </ListGroup>
   )}
 
-  <h3>Past (selected)</h3>
-  <ul class="list">
+  <ListGroup heading="Past (selected)">
     {past.map((g) => <Row first={g.date} datetime={toIsoDate(g.date)} title={g.event} third={g.venue} fourth={g.city} />)}
-  </ul>
+  </ListGroup>
   <p class="flyers-link"><a class="action-link" href="#flyers">See the flyers</a></p>
-</section>
+</Section>
 
 <style>
   .flyers-link {

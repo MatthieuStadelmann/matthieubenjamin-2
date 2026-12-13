@@ -4,11 +4,10 @@
  * Every node is linked by @id, so the releases, events and video all point to
  * the same artist, and the artist points to its profiles elsewhere (sameAs).
  */
-import { site, socials, musicPlatformProfiles, featuredRelease, featuredSet } from '../data/site';
+import { site, socials, musicPlatformProfiles, featuredSet } from '../data/site';
 import { label } from '../data/label';
-import { releases } from '../data/releases';
-import { upcoming } from '../data/gigs';
-import type { Gig, Release } from '../data/types';
+import { releases, selfReleased, type Release } from '../data/releases';
+import { upcoming, type Gig } from '../data/gigs';
 import { toIsoDate } from '../utils/dates';
 import { classesIntro, classesQuestions } from '../data/classes';
 
@@ -96,7 +95,7 @@ function buildClassesFaqNode(): Node {
 function buildReleaseNode(release: Release, siteUrl: URL, artistId: string): Node {
   const recordLabel =
     release.label === label.name ? { '@id': idFor(siteUrl, 'label') }
-    : release.label === 'Self-released' ? undefined
+    : release.label === selfReleased ? undefined
     : { '@type': 'Organization', name: release.label };
 
   return {
@@ -105,7 +104,7 @@ function buildReleaseNode(release: Release, siteUrl: URL, artistId: string): Nod
     name: release.title.replace(/\s*\([^)]*\)$/, ''),
     url: release.url,
     byArtist: { '@id': artistId },
-    datePublished: release.url === featuredRelease.url ? toIsoDate(featuredRelease.date) : release.year,
+    datePublished: release.date ? toIsoDate(release.date) : release.year,
     ...(release.kind === 'single' && { albumReleaseType: 'https://schema.org/SingleRelease' }),
     albumRelease: { '@type': 'MusicRelease', url: release.url, ...(recordLabel && { recordLabel }) },
   };

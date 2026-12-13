@@ -1,4 +1,20 @@
-import type { Flyer } from './types';
+import type { Gig } from './gigs';
+
+/**
+ * A flyer in the Flyers section: the night it was for, said like a gig, and
+ * its image. Files live in public/images/flyers/<slug>.webp and
+ * <slug>-thumb.webp.
+ */
+export interface Flyer extends Pick<Gig, 'date' | 'event' | 'venue' | 'city'> {
+  slug: string;
+  /** Thumbnail size in pixels, so the grid doesn't jump while images load. */
+  width: number;
+  height: number;
+  /** Comes up high in the Flyers section, right after the newest row, whatever its date: the big nights (Jeff Mills). */
+  featured?: boolean;
+  /** Event series whose flyers look alike (e.g. GRANUM): the grid never stacks two of them. */
+  series?: string;
+}
 
 /** Flyers for the Flyers section, newest first; `featured` ones come up right after the newest row. */
 export const flyers: Flyer[] = [

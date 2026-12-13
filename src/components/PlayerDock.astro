@@ -16,7 +16,7 @@
  * strip's place. SoundCloud loads only when it's pressed. Close keeps the
  * dock away until the next visit (the tab's session).
  */
-import PixelPlay from './PixelPlay.astro';
+import PixelArt from './PixelArt.astro';
 import { mixes } from '../data/mixes';
 import { soundcloudPlayerUrl } from '../utils/soundcloudPlayerUrl';
 
@@ -25,10 +25,10 @@ const favourites = mixes
   .map((m) => ({ title: m.title, where: m.where, length: m.length, playerUrl: soundcloudPlayerUrl(m.url) }));
 ---
 
-<div id="player-dock" class="dock" data-open="false" data-favourites={JSON.stringify(favourites)}>
+<div id="player-dock" class="dock arrives" data-shown="false" data-favourites={JSON.stringify(favourites)}>
   <div class="stage" data-loaded="false" data-cued="false">
     <button class="cue" type="button">
-      <span class="cue-play"><PixelPlay /></span>
+      <span class="cue-play"><PixelArt icon="play" /></span>
       <span class="cue-title"></span>
       <span class="cue-meta"></span>
     </button>
@@ -67,19 +67,8 @@ const favourites = mixes
     background: var(--bg);
     border-top: 1px solid var(--rule);
 
-    /* Arrives like the classes ticker (ClassesTicker): fades in over a quarter
-       second while it slides 6px into place, here up from the bottom edge.
-       Invisible also takes it out of the tab order. */
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
-  }
-
-  .dock[data-open='true'] {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
+    /* Arrives like the classes ticker (global .arrives), up from the bottom edge. */
+    --arrive-from: 6px;
   }
 
   /* The placeholder, the waiting favourite and the player share one spot;
@@ -210,22 +199,18 @@ const favourites = mixes
 </style>
 
 <script>
+  import { rememberDismissed, wasDismissed } from '../utils/dismissedForSession';
   import { announceSoundStarted, onOtherSoundStarted } from '../utils/oneSoundAtATime';
+  import { watchPastOpeningScreen } from '../utils/openingScreen';
+  import { onPlayerMessage, tellPlayer } from '../utils/playerFrame';
 
   /** Where SoundCloud's player loads from. */
   const soundcloudOrigins = ['https://w.soundcloud.com', 'https://widget.sndcdn.com'];
   /** The player's own page: its messages come from there, ours go there. */
   const widgetOrigin = 'https://w.soundcloud.com';
 
-  // sessionStorage lasts as long as the tab: Close keeps the dock away "until the next visit".
+  /** Close keeps the dock away until the next visit. */
   const closedKey = 'player-dock-closed';
-  const wasClosed = () => {
-    try {
-      return sessionStorage.getItem(closedKey) === '1';
-    } catch {
-      return false;
-    }
-  };
 
   const dock = document.getElementById('player-dock');
   const stage = dock?.querySelector<HTMLElement>('.stage');
@@ -272,16 +257,9 @@ const favourites = mixes
     // player says it paused.
     let ready = false;
     let pauseOnStart = false;
-    const tell = (message: object) => player.contentWindow?.postMessage(JSON.stringify(message), widgetOrigin);
+    const tell = (message: object) => tellPlayer(player, widgetOrigin, message);
 
-    window.addEventListener('message', (event) => {
-      if (event.origin !== widgetOrigin || event.source !== player.contentWindow) return;
-      let data: { method?: string };
-      try {
-        data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-      } catch {
-        return;
-      }
+    onPlayerMessage<{ method?: string }>(player, widgetOrigin, (data) => {
       if (data.method === 'ready') {
         ready = true;
         tell({ method: 'addEventListener', value: 'play' });
@@ -315,7 +293,7 @@ const favourites = mixes
       loadingTitle.textContent = title;
       player.src = playerUrl;
       player.title = `${title} on SoundCloud`;
-      dock.dataset.open = 'true';
+      dock.dataset.shown = 'true';
       markCurrent(playerUrl);
     };
 
@@ -340,7 +318,7 @@ const favourites = mixes
     const favourites: { title: string; where: string; length: string; playerUrl: string }[] = JSON.parse(dock.dataset.favourites ?? '[]');
     const favourite = favourites[Math.floor(Math.random() * favourites.length)];
 
-    if (favourite && !wasClosed()) {
+    if (favourite && !wasDismissed(closedKey)) {
       stage.dataset.cued = 'true';
       cue.querySelector('.cue-title')!.textContent = favourite.title;
       cue.querySelector('.cue-meta')!.textContent = `${favourite.where} · ${favourite.length}`;
@@ -352,24 +330,15 @@ const favourites = mixes
         play(favourite.playerUrl, favourite.title);
       });
 
-      // Waiting, the dock shows only past the opening screen (once the release
-      // hero has gone up under the menu; without one, after half a screen of
-      // scrolling) and goes again when the visitor scrolls back up, so it
-      // never covers the cover's own links (Pre-order on Bandcamp). Once a mix
-      // plays it stays, wherever the page is; Close keeps it down.
-      const hero = document.getElementById('release');
-      const header = document.querySelector('.header');
+      // Waiting, the dock shows only past the opening screen and goes again
+      // when the visitor scrolls back up, so it never covers the cover's own
+      // links. Once a mix plays it stays, wherever the page is; Close keeps
+      // it down.
       const waiting = new AbortController();
-      const showPastTheCover = () => {
+      watchPastOpeningScreen((past) => {
         if (current) return waiting.abort();
-        const past = hero
-          ? hero.getBoundingClientRect().bottom <= (header?.getBoundingClientRect().height ?? 0)
-          : window.scrollY > window.innerHeight / 2;
-        dock.dataset.open = String(past);
-      };
-      showPastTheCover();
-      window.addEventListener('scroll', showPastTheCover, { passive: true, signal: waiting.signal });
-      window.addEventListener('resize', showPastTheCover, { signal: waiting.signal });
+        dock.dataset.shown = String(past);
+      }, waiting.signal);
       dock.addEventListener('dock-closed', () => waiting.abort(), { once: true });
     }
 
@@ -384,7 +353,7 @@ const favourites = mixes
     // bubble up here too, hence the target check.
     dock.addEventListener('transitionend', (event) => {
       if (stage.dataset.cued === 'true') return;
-      if (event.target === dock && event.propertyName === 'opacity' && dock.dataset.open === 'false') {
+      if (event.target === dock && event.propertyName === 'opacity' && dock.dataset.shown === 'false') {
         player.src = 'about:blank';
         ready = false;
         stage.dataset.loaded = 'false';
@@ -393,14 +362,10 @@ const favourites = mixes
     });
 
     close.addEventListener('click', () => {
-      dock.dataset.open = 'false';
+      dock.dataset.shown = 'false';
       markCurrent();
       dock.dispatchEvent(new Event('dock-closed'));
-      try {
-        sessionStorage.setItem(closedKey, '1');
-      } catch {
-        // Storage blocked: closed for this page only.
-      }
+      rememberDismissed(closedKey);
       // Back to what opened it, for keyboards, without scrolling the page back
       // up there: the visitor has usually moved on while listening.
       openedBy?.focus({ preventScroll: true });
