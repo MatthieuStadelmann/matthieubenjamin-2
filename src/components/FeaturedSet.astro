@@ -68,10 +68,16 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
     background: color-mix(in srgb, var(--bg) 80%, transparent);
   }
 
-  /* Small print under the video, like the caption under the release cover. */
+  /* Small print under the video, like the caption under the release cover;
+     the link at body size, like every link on the site, on the same baseline. */
   .caption {
+    align-items: baseline;
     padding-top: 10px;
     font-size: var(--text-sm);
+  }
+
+  .caption a {
+    font-size: 1rem;
   }
 
   @media (width <= 700px) {
