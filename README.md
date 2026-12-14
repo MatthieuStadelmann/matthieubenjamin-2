@@ -1,6 +1,6 @@
 # matthieubenjamin.com
 
-[![matthieubenjamin.com: the opening screen, with the name and the new EP in the site's monospace, and the Temporal Variation logo down the side](.github/screenshot.png)](https://matthieubenjamin.com)
+[![matthieubenjamin.com, the whole page: opening screen, HÖR set, About, Mixes, Dates, Discography, Supports, Temporal Variation, Production classes and Flyers](.github/screenshot.webp)](https://matthieubenjamin.com)
 
 Artist website of **Matthieu Benjamin** — techno DJ & producer, founder of Temporal Variation.
 
