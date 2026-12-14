@@ -275,9 +275,12 @@
   }
 
   /* Two columns of text side by side (About, Production classes), stacked
-     on phones with a line between them. */
+     on phones with a line between them. Only the space between rows: the
+     one between columns comes from .grid on desktop. On phones a column gap
+     would still add eleven gaps to the 12 empty columns (330px), wider than
+     a 320px screen, which then scrolls sideways. */
   .text-columns {
-    gap: var(--column-gap);
+    row-gap: var(--column-gap);
   }
 
   /* Small print in one line under a picture (the release cover, the HÖR set),

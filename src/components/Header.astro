@@ -165,17 +165,26 @@ const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` 
   const menu = document.getElementById('mobile-menu');
 
   if (button && menu) {
+    // The open menu covers the whole screen: what's behind it (the name, the
+    // page, the footer) goes inert, so Tab and screen readers stay in the menu
+    // and its Close button instead of wandering into a page nobody can see.
+    const behind = [...document.querySelectorAll<HTMLElement>('.brand, main, .footer')];
+
     const setOpen = (open: boolean) => {
       document.body.classList.toggle('nav-open', open);
       button.setAttribute('aria-expanded', String(open));
       button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.hidden = !open;
+      for (const element of behind) element.inert = open;
     };
 
     button.addEventListener('click', () => setOpen(menu.hidden));
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.hidden) setOpen(false);
+      if (event.key !== 'Escape' || menu.hidden) return;
+      setOpen(false);
+      // Back to the button that opened it, as from any menu.
+      button.focus();
     });
   }
 

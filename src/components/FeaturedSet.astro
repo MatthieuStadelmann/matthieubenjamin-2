@@ -99,6 +99,9 @@ const loop: string | undefined = undefined; // e.g. '/video/hor-loop.mp4'
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       player.replaceChildren(iframe);
+      // The button that had focus is gone: the player takes it, so a keyboard
+      // carries on from there (its own controls), not from the top of the page.
+      iframe.focus();
       announceSoundStarted('video');
 
       const tell = (message: object) => tellPlayer(iframe, youtubeOrigin, message);
