@@ -20,5 +20,6 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 
-# Commercial fonts (Suisse Int'l, ABC Areal) — licensed, not redistributable.
-# Copy them into public/fonts/ locally and on your host (see README).
+# Commercial fonts (Suisse Int'l, ABC Areal): licensed, not redistributable.
+# Downloaded before each build from a private repo (scripts/fetch-fonts.mjs).
+public/fonts/*.woff2

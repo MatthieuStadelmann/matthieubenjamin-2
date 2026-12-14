@@ -6,6 +6,7 @@
   "description": "Artist website of Matthieu Benjamin — techno DJ & producer, Temporal Variation.",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-fonts.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",

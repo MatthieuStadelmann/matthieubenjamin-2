@@ -55,11 +55,11 @@ Design principles carried over from the original WordPress theme: black backgrou
 
 ## Fonts & licences
 
-The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal Mono (Dinamo) — the latter trimmed to capitals, lowercase, space and full stop (opening screen, student names). If you add text in that font, regenerate the subset with fontTools from `ABCArealSuperfamilyVariable.ttf`: `fonttools varLib.instancer <font> MONO=100 wght=400 slnt=0 DRKM=0 -o mono.ttf`, then `pyftsubset mono.ttf --unicodes="U+0020,U+002E,U+0041-005A,U+0061-007A" --flavor=woff2 --layout-features="*"` (add the new characters to `--unicodes`). The font files are committed in `public/fonts/`, so **keep this repo private**. Check that your licences cover web use on this domain.
+The site uses two commercial fonts: Suisse Int'l Regular (Swiss Typefaces) and ABC Areal Mono (Dinamo) — the latter trimmed to capitals, lowercase, space and full stop (opening screen, student names). If you add text in that font, regenerate the subset with fontTools from `ABCArealSuperfamilyVariable.ttf`: `fonttools varLib.instancer <font> MONO=100 wght=400 slnt=0 DRKM=0 -o mono.ttf`, then `pyftsubset mono.ttf --unicodes="U+0020,U+002E,U+0041-005A,U+0061-007A" --flavor=woff2 --layout-features="*"` (add the new characters to `--unicodes`). The font files are not in this repo, which is public: they live in the private repo `matthieubenjamin-fonts`. Before each build, `scripts/fetch-fonts.mjs` (run as `prebuild`) downloads them into `public/fonts/` with `FONTS_TOKEN`, a fine-grained GitHub token that can only read that repo's contents, set on Netlify. On your own machine, keep a copy in `public/fonts/` (ignored by git) and nothing is downloaded. A clone without them still builds, in system fonts. Check that your licences cover web use on this domain.
 
 ## Deploying
 
-The output is plain static files, so any static host works. Recommended: **Cloudflare Pages**, **Netlify** or **Vercel** — connect this repo, build command `npm run build`, output directory `dist`, then point `matthieubenjamin.com` at it.
+The output is plain static files, so any static host works. Recommended: **Cloudflare Pages**, **Netlify** or **Vercel** — connect this repo, build command `npm run build`, output directory `dist`, set `FONTS_TOKEN` (see Fonts & licences), then point `matthieubenjamin.com` at it.
 
 ## Roadmap
 

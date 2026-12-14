@@ -1,8 +1,8 @@
 # Fonts
 
-Licensed font files used by the site:
+Licensed font files used by the site, not committed (the repo is public):
 
 - `SuisseIntl-Regular-WebM.woff2` (Swiss Typefaces)
-- `ABCArealMono-Regular-subset.woff2` (Dinamo, capitals + space only)
+- `ABCArealMono-Regular-subset.woff2` (Dinamo, a subset: capitals, lowercase, space, full stop)
 
-They are committed so Netlify can build the site. Keep the repo private.
+They come from the private repo `matthieubenjamin-fonts`: `scripts/fetch-fonts.mjs` downloads them here before each build (see the main README, Fonts & licences).
