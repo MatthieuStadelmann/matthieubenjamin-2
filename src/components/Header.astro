@@ -215,7 +215,7 @@ const nav = menuSections.map(({ id, label }) => ({ label, href: `${base}#${id}` 
 
     const waitForScrollToSettle = () => {
       clearTimeout(clickedScrollEnds);
-      clickedScrollEnds = setTimeout(() => {
+      clickedScrollEnds = window.setTimeout(() => {
         clickedScrollEnds = undefined;
         markSectionInView();
       }, scrollSettledMs);
