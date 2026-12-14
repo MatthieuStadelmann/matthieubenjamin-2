@@ -1,5 +1,7 @@
 # matthieubenjamin.com
 
+[![matthieubenjamin.com: the opening screen, with the name and the new EP in the site's monospace, and the Temporal Variation logo down the side](.github/screenshot.png)](https://matthieubenjamin.com)
+
 Artist website of **Matthieu Benjamin** — techno DJ & producer, founder of Temporal Variation.
 
 One static page built with [Astro](https://astro.build) + TypeScript. No framework runtime is shipped to the browser; the only JavaScript is the mobile menu, the click-to-load YouTube player, the docked SoundCloud player, the flyers (masonry and carousel) and the Pause button of the student quotes.
