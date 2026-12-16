@@ -32,6 +32,8 @@ const gigs: Gig[] = [
   { date: '17.02.2023', event: 'w/ Paranoid London (live)', venue: 'La Gravière', city: 'Geneva (CH)' },
   { date: '14.01.2023', event: 'Adroit x Zinkbad, w/ Henning Baer, MARRØN', venue: 'Zinkbad Eventhalle', city: 'Zurich (CH)' },
   { date: '11.11.2022', event: 'Techno, opening for Marcel Dettmann', venue: 'D! Club', city: 'Lausanne (CH)' },
+  { date: '15.10.2022', event: 'Adroit x OKE Basel, w/ Dicanio & Djamzer, Jacom, Jelena', venue: 'Offene Kirche Elisabethen', city: 'Basel (CH)' },
+  { date: '08.09.2022', event: 'Modular Festival, w/ Mike Väth', venue: 'Open air', city: 'Langnau im Emmental (CH)' },
   { date: '26.08.2022', event: 'Techno, w/ Dax J', venue: 'D! Club', city: 'Lausanne (CH)' },
   { date: '04.06.2022', event: '7 Years Adroit Weekender, w/ Stef Mendesidis (live), MARRØN', venue: 'Amboss Rampe', city: 'Zurich (CH)' },
   { date: '14.05.2022', event: 'INDUS, w/ Tim Tama', venue: 'Zoo', city: 'Geneva (CH)' },
