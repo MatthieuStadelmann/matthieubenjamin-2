@@ -25,6 +25,7 @@ export const flyers: Flyer[] = [
   { date: '01.06.2024', event: 'Bear\'lin Station 026, w/ Philippa Pacho', venue: 'Heat Club', city: 'Sion (CH)', slug: '2024-06-01-heat-club-bearlin-station', width: 800, height: 419 },
   { date: '03.05.2024', event: 'Techno, w/ Helena Hauff', venue: 'D! Club', city: 'Lausanne (CH)', slug: '2024-05-03-d-club-helena-hauff', width: 800, height: 417 },
   { date: '20.04.2024', event: 'Electron Festival, closing set w/ John Collins', venue: 'Sonic Meteor', city: 'Geneva (CH)', slug: '2024-04-20-electron-festival', width: 600, height: 850 },
+  { date: '22.03.2024', event: 'm4music Demotape Clinic, selected in Electronic', venue: 'Schiffbau', city: 'Zurich (CH)', slug: '2024-03-22-m4music-demotape-clinic', width: 400, height: 400 },
   { date: '23.02.2024', event: 'Mad Katz x Adroit, w/ Oscar Mulero', venue: 'Hive Club', city: 'Zurich (CH)', slug: '2024-02-23-hive-mad-katz-adroit', width: 800, height: 800 },
   { date: '01.12.2023', event: 'Temporal Variation, DJ set', venue: 'Music Sounds Better With Books', city: 'Lausanne (CH)', slug: '2023-12-01-msbwb-temporal-variation', width: 800, height: 800 },
   { date: '10.11.2023', event: 'Techno Legends, w/ Shed', venue: 'Le Zoo (Usine)', city: 'Geneva (CH)', slug: '2023-11-10-zoo-techno-legends', width: 800, height: 419 },
